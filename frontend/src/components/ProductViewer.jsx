@@ -27,50 +27,47 @@ const ProductViewer = ({ product }) => {
     }, [product.id]);
 
     return (
-        <div className='main-content'>
-            <div className="product-details-container">
-                <div className="product-photos">
-                    <div className="preview-window">
-                        {currentImage && (
-                            <img
-                                src={currentImage}
-                                alt="Active Product View"
-                                style={{
-                                    width: '100%',
-                                    height: 'auto',
-                                    objectFit: 'contain',
-                                }}
-                            />
-                        )}
-                    </div>
-
-                    <div className="photo-selector">
-                        {images.map((img, index) => (
-                            <img
-                                key={img}
-                                src={img}
-                                alt={`Thumbnail ${index + 1}`}
-                                onMouseEnter={() => setCurrentImage(img)}
-                                style={{
-                                    width: '80px',
-                                    height: '80px',
-                                    cursor: 'pointer',
-                                    border: currentImage === img
-                                        ? '2px solid #0057e7'
-                                        : '1px solid #ccc',
-                                    boxSizing: 'border-box',
-                                    objectFit: 'cover',
-                                }}
-                            />
-                        ))}
-                    </div>
+        <div className="product-details-container">
+            <div className="product-photos">
+                <div className="preview-window">
+                    {currentImage && (
+                        <img
+                            src={currentImage}
+                            alt="Active Product View"
+                            style={{
+                                width: '100%',
+                                height: 'auto',
+                                objectFit: 'contain',
+                            }}
+                        />
+                    )}
                 </div>
 
-                <ul>
-                    <h3>e</h3>
-                    <p>e</p>
-                </ul>
+                <div className="photo-selector">
+                    {images.map((img, index) => (
+                        <img
+                            key={img}
+                            src={img}
+                            alt={`Thumbnail ${index + 1}`}
+                            onMouseEnter={() => setCurrentImage(img)}
+                            style={{
+                                width: '80px',
+                                height: '80px',
+                                cursor: 'pointer',
+                                border: currentImage === img
+                                    ? '2px solid #0057e7'
+                                    : '1px solid #ccc',
+                                boxSizing: 'border-box',
+                                objectFit: 'cover',
+                            }}
+                        />
+                    ))}
+                </div>
             </div>
+        <div className="product-info">
+            <h3>{product.name}</h3>
+            <p>{product.description}</p>
+        </div>
         </div>
     );
 };

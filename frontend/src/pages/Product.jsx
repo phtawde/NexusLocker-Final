@@ -5,33 +5,38 @@ import Navbar from "../components/Navbar";
 import { apiRequest } from "../services/api.js";
 
 export default function Product() {
-  
-  // Get the productId from the url 
-
   const { id } = useParams();
-
-  // Link UI variables to JSX variables with useState, so that the UI
-  // will update when the JSX variable is updated.
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Execute sequence of events when page is requested
-
   useEffect(() => {
-    apiRequest(`/products/${id}`)
-    .then(setProduct)
-    .catch((err) => setError(err.message))
-    .finally(() => setLoading(false));
-  }, [id]);
+    let active = true;
 
-  // UI code block
+    setLoading(true);
+    setError("");
+    setProduct(null);
+
+    apiRequest(`/products/${id}`)
+      .then((data) => {
+        if (active) setProduct(data);
+      })
+      .catch((err) => {
+        if (active) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   return (
     <div>
       <Navbar />
-      <h1>Product</h1>
 
       {loading ? (
         <p>Loading...</p>
@@ -40,7 +45,18 @@ export default function Product() {
       ) : !product ? (
         <p>Product not found.</p>
       ) : (
-        <ProductViewer product={product} />
+        <main className="main-content product-page">
+          <ProductViewer product={product} />
+
+          <aside className="product-checkout-container">
+            <h1>
+              {new Intl.NumberFormat("en-US", {
+                style: "currency",
+                currency: "USD",
+              }).format(product.price)}
+            </h1>
+          </aside>
+        </main>
       )}
     </div>
   );

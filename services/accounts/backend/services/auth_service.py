@@ -52,6 +52,6 @@ def login(email, password):
     verified = check_password_hash(user.getPasswordHash(), password)
 
     if verified:
-        return email
+        return user
 
     return None

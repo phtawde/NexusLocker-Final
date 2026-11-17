@@ -1,9 +1,13 @@
 # API routes for user authentication related routes
 
-from flask import Blueprint, jsonify, request, session
+from flask import Blueprint, jsonify, request, make_response
 from backend.services import auth_service as auth
+from backend.services import session_service
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
+
+SESSION_COOKIE_NAME = "sessionId"
+SESSION_TTL_SECONDS = 60 * 60 * 24
 
 @auth_bp.post("/login")
 def login():
@@ -19,25 +23,34 @@ def login():
     if not isinstance(data, dict):
         return jsonify({"error": "Expected a JSON object."}), 400
 
-    email = auth.login(
+    user = auth.login(
         data.get("email"),
         data.get("password"),
     )
 
-    if email is None:
+    if user is None:
         return jsonify({
             "error": "Invalid email or password."
         }), 401
 
-    session.clear()
-    session["email"] = email
+    sessionId = session_service.createSession(user)
 
-    return jsonify({
+    response = make_response(jsonify({
         "message": "Login successful",
         "user": {
-            "email": email
+            "email": user.getEmail()
         }
-    }), 200
+    }))
+
+    response.set_cookie(
+        SESSION_COOKIE_NAME,
+        sessionId,
+        httponly=True,
+        samesite="Lax",
+        max_age=SESSION_TTL_SECONDS,
+    )
+
+    return response, 200
 
 
 @auth_bp.post("/register")

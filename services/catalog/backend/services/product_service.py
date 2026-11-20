@@ -1,5 +1,7 @@
-# Product-related service functions to bridge api functions to database functions,
-# ensuring the front-facing routes never touch the database
+# File: product_service.py
+# Description: Get and search products without directly touching the
+#              database
+# Author: Prashant Tawde, Seth Vruvides
 
 from backend.repositories.product_repo import search, getAll, getById
 from backend.errors import InvalidSearchFieldError

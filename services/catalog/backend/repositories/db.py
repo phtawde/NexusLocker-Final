@@ -1,3 +1,7 @@
+# File: db.py
+# Description: SQLite database connection
+# Author: Prashant Tawde
+
 import os
 import sqlite3
 

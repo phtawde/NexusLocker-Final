@@ -1,4 +1,7 @@
-# Functions to operate on the Product data in the database
+# File: product_repo.py
+# Description: Database operation functions to get and search
+#              products from the SQLite database
+# Author: Seth Vruvides, Spencer Brekke
 
 from backend.repositories.db import get_db
 from backend.models.product import Product

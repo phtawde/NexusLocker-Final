@@ -1,16 +1,20 @@
+# File: Dockerfile
+# Description: Orders docker build instructions
+# Author: Prashant Tawde
+
 FROM python:3.13-slim
 
-# Disable __pycache__ and print logs immediately.
+# Disable __pycache__ and print logs
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-# Install dependencies separately so code changes don't invalidate this layer.
+# Install dependencies separately
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Run the application as an unprivileged user.
+# Run app as an unprivileged user
 RUN useradd --create-home appuser \
     && mkdir /data \
     && chown appuser:appuser /data

@@ -1,4 +1,7 @@
-# Shared Node environment
+# File: Dockerfile
+# Description: Frontend docker build instructions
+# Author: Prashant Tawde
+
 FROM node:22-bookworm-slim AS base
 
 WORKDIR /app
@@ -8,7 +11,7 @@ RUN npm ci
 
 COPY . .
 
-# Development: Vite with live reload
+# Vite with live reload so the container doesn't need to be restarted for changes
 FROM base AS development
 
 EXPOSE 5173
@@ -20,7 +23,7 @@ FROM base AS build
 
 RUN npm run build
 
-# Production: serve the built files with Nginx
+# Serve the built files with Nginx
 FROM nginx:stable-alpine AS production
 
 COPY --from=build /app/dist/ /usr/share/nginx/html/

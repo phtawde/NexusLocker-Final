@@ -15,6 +15,6 @@
         "**/package-lock.json": true,
         "**/eslint.config.js": true,
         "**/.env.example": false,
-        "**/nginx.conf": true
+        "**/nginx.conf": false
     }
 }

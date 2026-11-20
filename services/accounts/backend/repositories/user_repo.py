@@ -1,4 +1,6 @@
-# Functions to operate on the User data in the database
+# File: user_repo.py
+# Description: Get and add users to the SQLite database
+# Author: Jose Espitia
 
 from backend.repositories.db import get_db
 from backend.models.user import User

@@ -1,23 +1,22 @@
-# API routes for user authentication related routes
+# File: auth_route.py
+# Description: Expose Auth API Endpoints and route them to
+#              the proccessing layer
+# Author: Prashant Tawde
 
-from flask import Blueprint, jsonify, request, make_response
+from flask import Blueprint, current_app, jsonify, request, make_response
+
 from backend.services import auth_service as auth
 from backend.services import session_service
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 
 SESSION_COOKIE_NAME = "sessionId"
-SESSION_TTL_SECONDS = 60 * 60 * 24
+SESSION_TTL = 60 * 60 * 24
+
 
 @auth_bp.post("/login")
 def login():
-
-    # Check credentials and log user in
-    # Route: POST /api/auth/login
-    # Response: 200: JSON success object
-    #           400: Malformed/Invalid JSON
-    #           401: Invalid credentials
-
+    # Validate credentials and create a Redis-backed session.
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
@@ -29,38 +28,37 @@ def login():
     )
 
     if user is None:
-        return jsonify({
-            "error": "Invalid email or password."
-        }), 401
+        return jsonify({"error": "Invalid email or password."}), 401
 
-    sessionId = session_service.createSession(user)
+    session_service.deleteSession(
+        request.cookies.get(SESSION_COOKIE_NAME)
+    )
+
+    userSession = session_service.createSession(user)
 
     response = make_response(jsonify({
         "message": "Login successful",
         "user": {
             "email": user.getEmail()
         }
-    }))
+    }), 200)
 
     response.set_cookie(
         SESSION_COOKIE_NAME,
-        sessionId,
+        userSession.getId(),
         httponly=True,
+        secure=current_app.config.get("SESSION_COOKIE_SECURE", False),
         samesite="Lax",
-        max_age=SESSION_TTL_SECONDS,
+        max_age=SESSION_TTL,
+        path="/",
     )
 
-    return response, 200
+    return response
 
 
 @auth_bp.post("/register")
 def register():
-
-    # Register new user
-    # Route: POST /api/auth/register
-    # Response: 201: JSON success object
-    #           400: Malformed/Invalid JSON; Failed registration
-
+    # Validate registration data and create an account.
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
@@ -88,27 +86,39 @@ def register():
 
 @auth_bp.post("/logout")
 def logout():
+    # Delete the Redis session and clear its browser cookie.
+    session_service.deleteSession(
+        request.cookies.get(SESSION_COOKIE_NAME)
+    )
 
-    # Log out of user session
-    # Route: POST /api/auth/logout
-    # Response: 200: JSON success object
-
-    session.clear()
-
-    return jsonify({
+    response = make_response(jsonify({
         "message": "Logout successful."
-    }), 200
+    }), 200)
+
+    response.delete_cookie(
+        SESSION_COOKIE_NAME,
+        path="/",
+        secure=current_app.config.get("SESSION_COOKIE_SECURE", False),
+        httponly=True,
+        samesite="Lax",
+    )
+
+    return response
 
 
 @auth_bp.get("/me")
 def current_user():
+    # Return the identity associated with a valid session.
+    userSession = session_service.getSession(
+        request.cookies.get(SESSION_COOKIE_NAME)
+    )
 
-    # Get current logged in user
-    # Route: POST /api/auth/me
-    # Response: 200: JSON user object
+    response = make_response(jsonify({
+        "user": {
+            "email": userSession.getEmail()
+        } if userSession else None
+    }), 200)
 
-    email = session.get("email")
+    response.headers["Cache-Control"] = "no-store"
 
-    return jsonify({
-        "user": {"email": email} if email else None
-    }), 200
+    return response

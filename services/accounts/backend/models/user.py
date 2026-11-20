@@ -1,4 +1,6 @@
-# User class
+# File: user.py
+# Description: User object built from SQLite table
+# Author: Spencer Brekke
 
 class User:
     def __init__(self, email, firstName, lastName, isAdmin, passwordHash):

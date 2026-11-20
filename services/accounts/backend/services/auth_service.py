@@ -1,5 +1,6 @@
-# User-related service functions to bridge api functions to database functions,
-# ensuring the front-facing routes never touch the database
+# File: auth_service.py
+# Description: Proccess registration and login requests
+# Author: Prashant Tawde
 
 from backend.models.user import User
 from werkzeug.security import generate_password_hash, check_password_hash

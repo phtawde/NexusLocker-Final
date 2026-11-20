@@ -1,3 +1,7 @@
+# File: redis_db.py
+# Description: Redis database connection
+# Author: Prashant Tawde
+
 import os
 import redis
 

@@ -38,12 +38,20 @@ services:
     environment:
       DATABASE_PATH: /data/catalog.db
       INTERNAL_API_TOKEN: "${INTERNAL_API_TOKEN:?Set INTERNAL_API_TOKEN in .env}"
+      MONGO_HOST: mongodb
+      MONGO_PORT: "27017"
+      MONGO_DATABASE: nexus_catalog
+      MONGO_USERNAME: catalog_app
+      MONGO_PASSWORD: "${MONGO_CATALOG_PASSWORD:?Set MONGO_CATALOG_PASSWORD}"
     volumes:
       - ./services/catalog/backend:/app/backend
       - ./services/catalog/database:/app/database:ro
       - catalog_data:/data
     ports:
       - "127.0.0.1:8202:8000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
 
   orders:
     build: ./services/orders
@@ -86,9 +94,37 @@ services:
       - orders
       - frontend
 
+  mongodb:
+    image: mongo:8.0
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "${MONGO_ROOT_USERNAME:?Set MONGO_ROOT_USERNAME}"
+      MONGO_INITDB_ROOT_PASSWORD: "${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD}"
+      MONGO_CATALOG_PASSWORD: "${MONGO_CATALOG_PASSWORD:?Set MONGO_CATALOG_PASSWORD}"
+    volumes:
+      - mongodb_data:/data/db
+      - type: bind
+        source: ./mongodb/init.js
+        target: /docker-entrypoint-initdb.d/init.js
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "quit(db.adminCommand({ ping: 1 }).ok ? 0 : 1)"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
 volumes:
   accounts_data:
   catalog_data:
   orders_data:
   frontend_node_modules:
   redis_data:
+  mongodb_data:

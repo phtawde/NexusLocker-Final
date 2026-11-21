@@ -2,13 +2,14 @@
 
 from backend.models.order import Order
 
+# Seth
 def addOrder(Cart):
 
     # Insert the passed Cart object's data into a new row in the order table
     
     return bool
 
-
+# Seth
 def getById(orderId):
 
     # Check the order table in the database for a row with a matching orderId,
@@ -16,7 +17,7 @@ def getById(orderId):
 
     return Order
 
-
+# Seth
 def getByEmail(email):
 
     # Check the order table in the database for a row with a matching email,
@@ -24,7 +25,7 @@ def getByEmail(email):
 
     return Order
 
-
+# Seth
 def updateOrderDb(orderId, Order):
 
     # Find the row in the order table with the specified orderId and insert the data
@@ -32,7 +33,7 @@ def updateOrderDb(orderId, Order):
 
     return bool
 
-
+# Seth
 def deleteOrderDb(orderId):
 
     # Find the row in the order table with the specified orderId and delete the row

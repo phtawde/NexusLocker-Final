@@ -10,7 +10,7 @@
         "**/.dockerignore":true,
         "**/Dockerfile": false,
         "**/requirements.txt": false,
-        "**/vite.config.js": false,
+        "**/vite.config.js": true,
         "**/package.json": true,
         "**/package-lock.json": true,
         "**/eslint.config.js": true,

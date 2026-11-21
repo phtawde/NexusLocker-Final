@@ -3,6 +3,7 @@
 
 from backend.clients.catalog_client import reserveInventory, commitReservation
 
+# Spencer
 def validateCart(Cart):
 
     # Check cart to validate items, stock and prices
@@ -13,7 +14,7 @@ def validateCart(Cart):
 
     return bool
 
-
+# Spencer
 def checkout(email):
 
     # Get user's cart and checkout out using validateCart and repo functions
@@ -23,7 +24,7 @@ def checkout(email):
 
     return bool
 
-
+# Spencer
 def addToCart(product, amount, userId):
 
     # Get user's cart, add the amount of the specified product to the Cart object,

@@ -27,13 +27,7 @@ def search():
 
     query = request.args.get("q", "").strip()
 
-    if not query:
-        return jsonify([])
-
-    ref_products = searchProducts("description", query)
-    products = [item.getDict() for item in ref_products]
-
-    return jsonify(products)
+    return jsonify(searchCatalog(query))
 
 
 
@@ -46,8 +40,12 @@ def product(product_id):
     # Response: 200: JSON object of product details
     #           404: JSON error object if non-existent
 
-    ref_product = getProductById(product_id)
-    return jsonify(ref_product.getDict())
+    try:
+        details = getProductDetails(product_id)
+    except ProductNotFoundError:
+        return jsonify({"error": "Product not found"}), 404
+
+    return jsonify(details)
 
 
 @products_bp.get("")

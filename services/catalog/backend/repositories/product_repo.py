@@ -6,6 +6,7 @@
 from backend.repositories.db import get_db
 from backend.models.product import Product
 from backend.errors import ProductNotFoundError
+from backend.repositories.mongo import products as mongo_products
 
 def getAll():
 
@@ -91,3 +92,17 @@ def search(field, query):
 
         products.append(product)
     return products
+
+def getMetadata(product_id):
+    return mongo_products.find_one(
+        {"product_id": product_id},
+        {
+            "_id": 0,
+            "catalog_key": 1,
+            "brand": 1,
+            "bullet_points": 1,
+            "specs": 1,
+            "compatibility_notes": 1,
+            "variants": 1,
+        },
+    ) or {}

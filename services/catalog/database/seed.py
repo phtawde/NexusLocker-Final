@@ -4,6 +4,10 @@ import sqlite3
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+from backend.repositories.mongo import products as mongo_products
+from backend.clients.meilisearch_client import client, products_index
+
+
 SEED_DIR = Path(__file__).resolve().parent
 JSON_FILE = SEED_DIR / "products.json"
 SCHEMA_FILE = SEED_DIR / "schema.sql"
@@ -11,7 +15,6 @@ DATABASE = Path(os.environ["DATABASE_PATH"])
 
 
 def load_products():
-    # Load either a JSON list or {"products": [...]}.
     with JSON_FILE.open("r", encoding="utf-8") as infile:
         data = json.load(infile)
 
@@ -22,19 +25,31 @@ def load_products():
         raise ValueError("products.json must contain a products list.")
 
     products = []
+    seen_keys = set()
 
     for index, product in enumerate(data, start=1):
         if not isinstance(product, dict):
             raise ValueError(f"Product {index} must be an object.")
 
-        name = product.get("productName")
+        key = product.get("catalog_key")
+        name = product.get("name") or product.get("productName")
         description = product.get("description", "")
         category = product.get("category", "")
         stock = product.get("stock", 0)
         date_added = product.get("dateAdded")
 
+        if not isinstance(key, str) or not key.strip():
+            raise ValueError(f"Product {index} needs a catalog_key.")
+
+        key = key.strip()
+
+        if key in seen_keys:
+            raise ValueError(f"Duplicate catalog_key: {key}")
+
+        seen_keys.add(key)
+
         if not isinstance(name, str) or not name.strip():
-            raise ValueError(f"Product {index} needs a productName.")
+            raise ValueError(f"Product {index} needs a name.")
 
         if not isinstance(description, str) or not isinstance(category, str):
             raise ValueError(
@@ -47,8 +62,8 @@ def load_products():
             )
 
         try:
-            price = Decimal(str(product["price"]))
-        except (KeyError, InvalidOperation, ValueError):
+            price = Decimal(str(product.get("price", 0)))
+        except (InvalidOperation, ValueError):
             raise ValueError(
                 f"Product {index} needs a valid price."
             ) from None
@@ -71,16 +86,94 @@ def load_products():
                     f"Product {index}: dateAdded must be a nonempty string."
                 )
 
-        products.append((
-            name.strip(),
-            description,
-            category,
-            int(cents),
-            stock,
-            date_added,
-        ))
+        specs = product.get("specs", {})
+        variants = product.get("variants", [])
+
+        if not isinstance(specs, dict):
+            raise ValueError(f"Product {index}: specs must be an object.")
+
+        if not isinstance(variants, list):
+            raise ValueError(f"Product {index}: variants must be a list.")
+
+        for variant in variants:
+            if (
+                not isinstance(variant, dict)
+                or not isinstance(variant.get("color"), str)
+                or not variant["color"].strip()
+            ):
+                raise ValueError(
+                    f"Product {index}: each variant needs a color."
+                )
+
+        products.append({
+            **product,
+            "catalog_key": key,
+            "name": name.strip(),
+            "description": description,
+            "category": category,
+            "price_cents": int(cents),
+            "stock": stock,
+            "date_added": date_added,
+            "specs": specs,
+            "variants": variants,
+        })
 
     return products
+
+
+def wait_for_task(task):
+    result = client.wait_for_task(
+        task.task_uid,
+        timeout_in_ms=120000,
+    )
+
+    if result.status != "succeeded":
+        raise RuntimeError(
+            f"Meilisearch task failed: {result.error}"
+        )
+
+
+def prepare_database(connection):
+    table_exists = connection.execute("""
+        SELECT 1
+        FROM sqlite_master
+        WHERE type = 'table' AND name = 'products'
+    """).fetchone()
+
+    # Run the schema only when initializing a new database.
+    if not table_exists:
+        connection.executescript(
+            SCHEMA_FILE.read_text(encoding="utf-8")
+        )
+
+    columns = {
+        row["name"]
+        for row in connection.execute("PRAGMA table_info(products)")
+    }
+
+    with connection:
+        if "catalog_key" not in columns:
+            connection.execute(
+                "ALTER TABLE products ADD COLUMN catalog_key TEXT"
+            )
+
+        connection.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_products_catalog_key
+            ON products(catalog_key)
+        """)
+
+    unlinked = connection.execute("""
+        SELECT COUNT(*)
+        FROM products
+        WHERE catalog_key IS NULL OR TRIM(catalog_key) = ''
+    """).fetchone()[0]
+
+    if unlinked:
+        raise ValueError(
+            f"{unlinked} existing products have no catalog_key. "
+            "Assign their matching JSON catalog keys before importing "
+            "to avoid creating duplicate listings."
+        )
 
 
 def main():
@@ -88,44 +181,127 @@ def main():
     DATABASE.parent.mkdir(parents=True, exist_ok=True)
 
     connection = sqlite3.connect(DATABASE)
+    connection.row_factory = sqlite3.Row
 
     try:
-        connection.executescript(
-            SCHEMA_FILE.read_text(encoding="utf-8")
-        )
+        prepare_database(connection)
 
-        with connection:
-            # Initial import only: prevent repeated product duplication.
-            existing_count = connection.execute(
-                "SELECT COUNT(*) FROM products"
-            ).fetchone()[0]
+        mongo_products.create_index("product_id", unique=True)
+        mongo_products.create_index("catalog_key", unique=True)
 
-            if existing_count:
-                raise ValueError(
-                    "Products table is not empty. "
-                    "Skipping seed to avoid duplicate products "
-                    "or overwriting inventory."
-                )
+        search_documents = []
 
-            connection.executemany(
-                """
-                INSERT INTO products (
-                    name,
-                    description,
-                    category,
-                    price_cents,
-                    stock,
-                    date_added
-                )
-                VALUES (
-                    ?, ?, ?, ?, ?,
-                    COALESCE(?, CURRENT_TIMESTAMP)
-                )
-                """,
-                products,
+        for product in products:
+            # Only update descriptive fields on existing products.
+            # Their IDs, prices, stock, and dates remain unchanged.
+            with connection:
+                connection.execute("""
+                    INSERT INTO products (
+                        catalog_key,
+                        name,
+                        description,
+                        category,
+                        price_cents,
+                        stock,
+                        date_added
+                    )
+                    VALUES (
+                        ?, ?, ?, ?, ?, ?,
+                        COALESCE(?, CURRENT_TIMESTAMP)
+                    )
+                    ON CONFLICT(catalog_key) DO UPDATE SET
+                        name = excluded.name,
+                        description = excluded.description,
+                        category = excluded.category
+                """, (
+                    product["catalog_key"],
+                    product["name"],
+                    product["description"],
+                    product["category"],
+                    product["price_cents"],
+                    product["stock"],
+                    product["date_added"],
+                ))
+
+                row = connection.execute("""
+                    SELECT product_id, price_cents, stock
+                    FROM products
+                    WHERE catalog_key = ?
+                """, (product["catalog_key"],)).fetchone()
+
+            metadata = {
+                "product_id": row["product_id"],
+                "catalog_key": product["catalog_key"],
+                "name": product["name"],
+                "brand": product.get("brand", ""),
+                "category": product["category"],
+                "description": product["description"],
+                "bullet_points": product.get("bullet_points", []),
+                "specs": product["specs"],
+                "compatibility_notes": product.get(
+                    "compatibility_notes", []
+                ),
+                "variants": product["variants"],
+                "source_paths": product.get("source_paths", []),
+            }
+
+            mongo_products.replace_one(
+                {"product_id": row["product_id"]},
+                metadata,
+                upsert=True,
             )
 
-        print(f"Inserted {len(products)} products from {JSON_FILE.name}.")
+            search_documents.append({
+                "product_id": row["product_id"],
+                "catalog_key": product["catalog_key"],
+                "name": product["name"],
+                "brand": metadata["brand"],
+                "category": product["category"],
+                "description": product["description"],
+                "bullet_points": metadata["bullet_points"],
+                "specs": product["specs"],
+                "colors": [
+                    variant["color"]
+                    for variant in product["variants"]
+                ],
+                "price_cents": row["price_cents"],
+                "stock": row["stock"],
+            })
+
+        if search_documents:
+            wait_for_task(
+                products_index.add_documents(
+                    search_documents,
+                    primary_key="product_id",
+                )
+            )
+
+            wait_for_task(
+                products_index.update_settings({
+                    "searchableAttributes": [
+                        "name",
+                        "brand",
+                        "category",
+                        "description",
+                        "bullet_points",
+                        "specs",
+                        "colors",
+                    ],
+                    "filterableAttributes": [
+                        "brand",
+                        "category",
+                        "colors",
+                        "price_cents",
+                        "stock",
+                    ],
+                    "sortableAttributes": ["price_cents"],
+                })
+            )
+
+        print(
+            f"Imported {len(products)} products into SQLite, "
+            "MongoDB, and Meilisearch."
+        )
 
     finally:
         connection.close()

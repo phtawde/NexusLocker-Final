@@ -3,8 +3,10 @@
 #              database
 # Author: Prashant Tawde, Seth Vruvides
 
-from backend.repositories.product_repo import search, getAll, getById
-from backend.errors import InvalidSearchFieldError
+from backend.repositories.product_repo import getMetadata
+from backend.repositories.product_repo import search, getAll, getById, getMetadata
+from backend.errors import InvalidSearchFieldError, ProductNotFoundError
+
 
 def searchProducts(field, query):
 
@@ -51,3 +53,30 @@ def getAllProducts():
     products = getAll()
 
     return products 
+
+def getProductDetails(product_id):
+    product = getById(product_id)
+
+    details = product.getDict()
+    details.update(getMetadata(product_id))
+
+    return details
+
+def searchCatalog(query):
+    query = query.strip()
+
+    if not query:
+        return []
+
+    results = products_index.search(query, {"limit": 20})
+
+    products = []
+
+    for hit in results["hits"]:
+        try:
+            # Return current SQLite prices and stock.
+            product = getById(hit["product_id"])
+        except ProductNotFoundError:
+            continue
+
+        products.append(product.getDict())

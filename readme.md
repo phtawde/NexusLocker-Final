@@ -198,6 +198,23 @@ After changing environment variables or port mappings in Compose, recreate the a
 docker compose up -d accounts
 ```
 
+### Naming Conventions
+Follow the naming convention scheme below.
+
+| Item | Convention | Example |
+|---|---|---|
+| Python files and modules | snake_case | `product_service.py` |
+| Classes | PascalCase | `Product`, `ProductNotFoundError` |
+| Python functions and methods | camelCase | `getById()`, `getProductDetails()` |
+| Python variables and parameters | camelCase | `productId`, `catalogKey` |
+| Internal helpers | Leading underscore + camelCase | `_getDetails()`, `_makeProduct()` |
+| Constants | UPPER_SNAKE_CASE | `_DETAIL_FIELDS`, `DATABASE_PATH` |
+| Database columns and MongoDB fields | snake_case | `product_id`, `catalog_key` |
+| API JSON fields | snake_case | `"product_id"`, `"source_paths"` |
+| Flask route-handler functions | snake_case | `get_product()` |
+| React components | PascalCase | `ProductViewer` |
+| JavaScript functions and variables | camelCase | `selectedVariant`, `addToCart()` |
+
 ### Frontend Dependencies
 
 Install a frontend package inside the running container:

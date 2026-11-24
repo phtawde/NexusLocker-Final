@@ -229,7 +229,7 @@ def main():
                     WHERE catalog_key = ?
                 """, (product["catalog_key"],)).fetchone()
 
-            metadata = {
+            details = {
                 "product_id": row["product_id"],
                 "catalog_key": product["catalog_key"],
                 "name": product["name"],
@@ -247,7 +247,7 @@ def main():
 
             mongo_products.replace_one(
                 {"product_id": row["product_id"]},
-                metadata,
+                details,
                 upsert=True,
             )
 
@@ -255,10 +255,10 @@ def main():
                 "product_id": row["product_id"],
                 "catalog_key": product["catalog_key"],
                 "name": product["name"],
-                "brand": metadata["brand"],
+                "brand": details["brand"],
                 "category": product["category"],
                 "description": product["description"],
-                "bullet_points": metadata["bullet_points"],
+                "bullet_points": details["bullet_points"],
                 "specs": product["specs"],
                 "colors": [
                     variant["color"]

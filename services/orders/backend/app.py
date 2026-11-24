@@ -1,6 +1,6 @@
 from flask import Flask
 from backend.routes.checkout_route import checkout_bp
-from backend.routes.orders_route import orders_bp
+from backend.routes.order_route import orders_bp
 
 app = Flask(__name__)
 

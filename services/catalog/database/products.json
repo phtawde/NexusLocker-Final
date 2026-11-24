@@ -1,15 +1,10 @@
 {
-  "schema_version": "2.0",
-  "catalog_name": "NexusLocker ASUS Demo Product Catalog",
-  "prepared_date": "2026-11-16",
-  "language": "en-US",
-  "record_count": 129,
   "products": [
     {
       "catalog_key": "asus-marshmallow-mouse-md100",
       "source_paths": [
-        "Accessories/Marshmallow Mouse MD100 Philip Colbert Edition",
-        "Accessories/Marshmallow Mouse Steven Harrington Edition"
+        "Marshmallow Mouse MD100 Philip Colbert Edition",
+        "Marshmallow Mouse Steven Harrington Edition"
       ],
       "name": "ASUS Marshmallow Mouse MD100",
       "brand": "ASUS",
@@ -18,7 +13,7 @@
       "bullet_points": [
         "Compact portable mouse design.",
         "Choose a Philip Colbert or Steven Harrington artwork finish.",
-        "Shared representative hardware configuration across cosmetic finishes."
+        "Connect over Bluetooth or use the included 2.4 GHz USB receiver."
       ],
       "specs": {
         "sensor": "Optical",
@@ -37,14 +32,14 @@
           "variant_key": "asus-marshmallow-mouse-md100-philip-colbert",
           "color": "Philip Colbert artwork",
           "source_paths": [
-            "Accessories/Marshmallow Mouse MD100 Philip Colbert Edition"
+            "Marshmallow Mouse MD100 Philip Colbert Edition"
           ]
         },
         {
           "variant_key": "asus-marshmallow-mouse-md100-steven-harrington",
           "color": "Steven Harrington artwork",
           "source_paths": [
-            "Accessories/Marshmallow Mouse Steven Harrington Edition"
+            "Marshmallow Mouse Steven Harrington Edition"
           ]
         }
       ]
@@ -52,9 +47,9 @@
     {
       "catalog_key": "rog-azoth",
       "source_paths": [
-        "Accessories/ROG Azoth Gaming Keyboard"
+        "ROG Azoth Gaming Keyboard"
       ],
-      "name": "ROG Azoth",
+      "name": "ROG Azoth Gaming Keyboard",
       "brand": "ASUS",
       "category": "Keyboards",
       "description": "Customize your desktop with a compact mechanical keyboard built for gaming and everyday typing. ROG Azoth combines a cushioned gasket mount, hot-swappable switches and an OLED status display with flexible wired and wireless connections.",
@@ -88,7 +83,7 @@
     {
       "catalog_key": "rog-cetra-true-wireless",
       "source_paths": [
-        "Accessories/ROG Cetra True Wireless"
+        "ROG Cetra True Wireless"
       ],
       "name": "ROG Cetra True Wireless",
       "brand": "ASUS",
@@ -117,7 +112,7 @@
     {
       "catalog_key": "rog-cetra-true-wireless-pro",
       "source_paths": [
-        "Accessories/ROG Cetra True Wireless Pro"
+        "ROG Cetra True Wireless Pro"
       ],
       "name": "ROG Cetra True Wireless Pro",
       "brand": "ASUS",
@@ -142,7 +137,7 @@
     {
       "catalog_key": "rog-chakram",
       "source_paths": [
-        "Accessories/ROG Chakram"
+        "ROG Chakram"
       ],
       "name": "ROG Chakram",
       "brand": "ASUS",
@@ -157,11 +152,11 @@
         "sensor": "Optical",
         "maximum_dpi": 16000,
         "connectivity": [
+          "USB",
           "Bluetooth",
           "2.4 GHz RF"
         ],
-        "buttons": 3,
-        "battery": "1 x AA",
+        "battery": "Built-in rechargeable battery",
         "polling_rate_hz": 1000,
         "wireless_charging": "5 W Qi",
         "weight_without_cable_g": 121.6
@@ -172,7 +167,7 @@
     {
       "catalog_key": "rog-delta-s-core",
       "source_paths": [
-        "Accessories/ROG Delta S Core"
+        "ROG Delta S Core"
       ],
       "name": "ROG Delta S Core",
       "brand": "ASUS",
@@ -200,7 +195,7 @@
     {
       "catalog_key": "rog-delta-s-wireless",
       "source_paths": [
-        "Accessories/ROG Delta S Wireless"
+        "ROG Delta S Wireless"
       ],
       "name": "ROG Delta S Wireless",
       "brand": "ASUS",
@@ -229,9 +224,9 @@
     {
       "catalog_key": "rog-harpe-ace-aim-lab-edition",
       "source_paths": [
-        "Accessories/ROG Harpe Ace Aim Lab Edition Gaming Mouse"
+        "ROG Harpe Ace Aim Lab Edition Gaming Mouse"
       ],
-      "name": "ROG Harpe Ace Aim Lab Edition",
+      "name": "ROG Harpe Ace Aim Lab Edition Gaming Mouse",
       "brand": "ASUS",
       "category": "Mice",
       "description": "Refine your aim with a lightweight gaming mouse developed with Aim Lab. ROG Harpe Ace combines a precise optical sensor with an ambidextrous shape and flexible connectivity.",
@@ -249,7 +244,7 @@
           "2.4 GHz RF"
         ],
         "buttons": 5,
-        "battery": "1 x AA",
+        "battery": "Built-in rechargeable battery",
         "weight_g": 54,
         "polling_rate_hz": 1000
       },
@@ -259,9 +254,9 @@
     {
       "catalog_key": "rog-hone-ace-aim-lab-edition",
       "source_paths": [
-        "Accessories/ROG Hone Ace Aim Lab Edition Gaming Mouse Pad"
+        "ROG Hone Ace Aim Lab Edition Gaming Mouse Pad"
       ],
-      "name": "ROG Hone Ace Aim Lab Edition",
+      "name": "ROG Hone Ace Aim Lab Edition Gaming Mouse Pad",
       "brand": "ASUS",
       "category": "Mouse Pads",
       "description": "Give your mouse a consistent tracking surface with ROG Hone Ace Aim Lab Edition. Its hybrid cloth surface and measurement markings support controlled movement and aim-training exercises.",
@@ -287,34 +282,39 @@
     {
       "catalog_key": "rog-strix-flare-ii-a",
       "source_paths": [
-        "Accessories/ROG Strix Flare II A"
+        "ROG Strix Flare II A"
       ],
       "name": "ROG Strix Flare II Animate",
       "brand": "ASUS",
       "category": "Keyboards",
-      "description": "ROG Strix Flare II A is a keyboards product with a representative configuration for the NexusLocker demonstration catalog.",
+      "description": "A full-size wired mechanical keyboard with a customizable AniMe Matrix LED display. Hot-swappable switches let you change the typing feel, and dedicated metal media controls keep volume and playback within reach.",
       "bullet_points": [
-        "Keyboards for the NexusLocker demo storefront.",
-        "Representative specifications included for browsing and filtering."
+        "Up to 8,000 Hz USB polling.",
+        "Customizable AniMe Matrix LED display.",
+        "Hot-swappable mechanical switches.",
+        "Detachable wrist rest with a light diffuser."
       ],
       "specs": {
         "layout": "Full-size",
-        "switch_type": "Mechanical linear",
         "connectivity": [
           "USB"
         ],
         "lighting": "Per-key RGB",
-        "polling_rate_hz": 1000
+        "polling_rate_hz": 8000,
+        "hot_swappable_switches": true,
+        "secondary_display": "AniMe Matrix LED"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "ASUS offers different switch and keyboard-layout options. The abbreviated asset folder is treated as the Animate model."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-smarto-mouse-md200",
       "source_paths": [
-        "Accessories/SmartO Mouse MD200"
+        "SmartO Mouse MD200"
       ],
-      "name": "ASUS SmartO Mouse MD200",
+      "name": "SmartO Mouse MD200",
       "brand": "ASUS",
       "category": "Mice",
       "description": "Work comfortably with the ASUS SmartO Mouse MD200. Wireless connectivity and programmable controls help streamline everyday navigation and repeated tasks.",
@@ -346,9 +346,9 @@
     {
       "catalog_key": "asus-zenbeam-l2",
       "source_paths": [
-        "Accessories/ZenBeam L2"
+        "ZenBeam L2"
       ],
-      "name": "ASUS ZenBeam L2",
+      "name": "ZenBeam L2",
       "brand": "ASUS",
       "category": "Projectors",
       "description": "Bring a big-screen experience to different rooms with the portable ZenBeam L2. Native Full HD projection, automatic image adjustments and an integrated speaker make it easy to set up entertainment.",
@@ -377,7 +377,7 @@
     {
       "catalog_key": "asus-expertbook-b9-oled-b9403cva",
       "source_paths": [
-        "Commercial/ASUS ExpertBook B9 OLED (B9403CVA)"
+        "ASUS ExpertBook B9 OLED (B9403CVA)"
       ],
       "name": "ASUS ExpertBook B9 OLED (B9403CVA)",
       "brand": "ASUS",
@@ -390,11 +390,6 @@
         "FHD infrared camera with privacy shutter."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Pro",
         "model": "B9403CVA",
         "display": {
           "size_inches": 14,
@@ -407,13 +402,15 @@
         "processor_family": "13th Gen Intel Core",
         "thunderbolt_4_ports": 2
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-expertcenter-pn42",
       "source_paths": [
-        "Commercial/ASUS ExpertCenter PN42"
+        "ASUS ExpertCenter PN42"
       ],
       "name": "ASUS ExpertCenter PN42",
       "brand": "ASUS",
@@ -426,27 +423,27 @@
         "2.5Gb Ethernet; optional second port."
       ],
       "specs": {
-        "cpu": "Intel N100",
-        "memory_gb": 8,
-        "storage_gb": 256,
-        "gpu": "Integrated Intel graphics",
-        "operating_system": "Windows 11 Pro",
-        "processor": "Intel N100",
         "cooling": "Fanless",
         "memory_type": "DDR4-3200",
         "memory_slots": 1,
         "maximum_memory_gb": 16,
-        "storage_interface": "M.2 NVMe PCIe 3.0"
+        "storage_interface": "M.2 NVMe PCIe 3.0",
+        "processor_options": [
+          "Intel N100",
+          "Intel N200"
+        ]
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-chromebook-cm34-flip-cm3401",
       "source_paths": [
-        "Commercial/Chromebook CM34 Flip"
+        "Chromebook CM34 Flip"
       ],
-      "name": "ASUS Chromebook CM34 Flip (CM3401)",
+      "name": "Chromebook CM34 Flip",
       "brand": "ASUS",
       "category": "Chromebooks",
       "description": "Move between work and touch-based tasks with the Chromebook CM34 Flip. Its convertible design and taller display provide a flexible workspace for browsing, documents and entertainment.",
@@ -456,10 +453,6 @@
         "ChromeOS for cloud workflows."
       ],
       "specs": {
-        "cpu": "AMD Ryzen 3 7320C",
-        "gpu": "Integrated Radeon graphics",
-        "memory_gb": 8,
-        "storage_gb": 256,
         "operating_system": "ChromeOS",
         "model_family": "CM3401",
         "display": {
@@ -469,18 +462,19 @@
             1200
           ],
           "touch": true
-        },
-        "processor": "Ryzen 3 7320C"
+        }
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-chromebook-cx1-series",
       "source_paths": [
-        "Commercial/Chromebook CX1 Models"
+        "Chromebook CX1 Models"
       ],
-      "name": "ASUS Chromebook CX1 Series",
+      "name": "Chromebook CX1 Models",
       "brand": "ASUS",
       "category": "Chromebooks",
       "description": "Handle browsing, documents and streaming with the ASUS Chromebook CX1 family. Different screen sizes let you choose a compact travel companion or a larger everyday workspace.",
@@ -490,23 +484,19 @@
         "Portable designs for work and study."
       ],
       "specs": {
-        "cpu": "Intel Core i3-1215U",
-        "gpu": "Integrated graphics",
-        "memory_gb": 8,
-        "storage_gb": 256,
-        "operating_system": "ChromeOS",
-        "display_size_inches": 15.6,
-        "screen_size_inches": 11.6
+        "operating_system": "ChromeOS"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-chromebook-flip-cx5-cx5601",
       "source_paths": [
-        "Commercial/Chromebook Flip CX5 (CX5601)"
+        "Chromebook Flip CX5 (CX5601)"
       ],
-      "name": "ASUS Chromebook Flip CX5 (CX5601)",
+      "name": "Chromebook Flip CX5 (CX5601)",
       "brand": "ASUS",
       "category": "Chromebooks",
       "description": "Expand your ChromeOS workspace with a large convertible Chromebook. Flip CX5 pairs a 16-inch display with a 360-degree hinge for flexible work and presentation modes.",
@@ -517,10 +507,6 @@
         "USB-C display output and power delivery."
       ],
       "specs": {
-        "cpu": "Intel Core i3-1215U",
-        "gpu": "Integrated graphics",
-        "memory_gb": 8,
-        "storage_gb": 256,
         "operating_system": "ChromeOS",
         "model_family": "CX5601",
         "display": {
@@ -534,15 +520,17 @@
         "memory_up_to_gb": 16,
         "ssd_up_to_gb": 512
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-chromebook-flip-cx5501",
       "source_paths": [
-        "Commercial/Chromebook Flip CX5501"
+        "Chromebook Flip CX5501"
       ],
-      "name": "ASUS Chromebook Flip CX5501",
+      "name": "Chromebook Flip CX5501",
       "brand": "ASUS",
       "category": "Chromebooks",
       "description": "Enjoy a larger screen and flexible positioning with this convertible Chromebook family. Its Intel platform and USB-C connectivity support everyday productivity and entertainment.",
@@ -552,24 +540,22 @@
         "USB-C display output and charging."
       ],
       "specs": {
-        "cpu": "Intel Core i3-1215U",
-        "gpu": "Integrated graphics",
-        "memory_gb": 8,
-        "storage_gb": 256,
         "operating_system": "ChromeOS",
         "display_size_inches": 15.6,
         "model_family": "CX5501",
         "processor_family": "11th Gen Intel Core"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-chromebook-vibe-cx34-flip-cx3401fba",
       "source_paths": [
-        "Commercial/Chromebook Vibe CX34 Flip (CX3401FBA)"
+        "Chromebook Vibe CX34 Flip (CX3401FBA)"
       ],
-      "name": "ASUS Chromebook Vibe CX34 Flip (CX3401FBA)",
+      "name": "Chromebook Vibe CX34 Flip (CX3401FBA)",
       "brand": "ASUS",
       "category": "Chromebooks",
       "description": "Combine ChromeOS productivity with a responsive gaming-oriented screen. Chromebook Vibe CX34 Flip offers a convertible touchscreen design and Intel Core processing.",
@@ -579,10 +565,6 @@
         "16:10 display."
       ],
       "specs": {
-        "cpu": "Intel Core i3-1215U",
-        "gpu": "Integrated graphics",
-        "memory_gb": 8,
-        "storage_gb": 256,
         "operating_system": "ChromeOS",
         "model": "CX3401FBA",
         "display": {
@@ -595,13 +577,15 @@
           "touch": true
         }
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-expertbook-b5-series",
       "source_paths": [
-        "Commercial/ExperBook B5 series"
+        "ExperBook B5 series"
       ],
       "name": "ASUS ExpertBook B5 Series",
       "brand": "ASUS",
@@ -613,159 +597,19 @@
         "Professional configuration choices."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Pro",
-        "display_size_inches": 15.6,
         "product_family": "ExpertBook B5"
       },
-      "compatibility_notes": [],
-      "variants": []
-    },
-    {
-      "catalog_key": "asus-expertbook-b7-flip",
-      "source_paths": [
-        "Commercial/ExperBook B7 Flip"
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "name": "ASUS ExpertBook B7 Flip",
-      "brand": "ASUS",
-      "category": "Business Laptops",
-      "description": "Work across laptop and touch-based workflows with the ExpertBook B7 Flip family. Its convertible format is designed for professionals who need flexible viewing and input options.",
-      "bullet_points": [
-        "14-inch convertible business laptop.",
-        "Touchscreen configurations.",
-        "Business connectivity and security options."
-      ],
-      "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Pro",
-        "display_size_inches": 14,
-        "model_family": "B7402",
-        "form_factor": "Convertible"
-      },
-      "compatibility_notes": [],
-      "variants": []
-    },
-    {
-      "catalog_key": "asus-expertbook-b2-b2502c",
-      "source_paths": [
-        "Commercial/ExpertBook B2 (B2502C, B2502F)"
-      ],
-      "name": "ASUS ExpertBook B2 (B2502C)",
-      "brand": "ASUS",
-      "category": "Business Laptops",
-      "description": "Support everyday office workflows with a practical 15.6-inch business laptop. The clamshell design provides a familiar workspace for documents and communication.",
-      "bullet_points": [
-        "15.6-inch business laptop.",
-        "Intel Core configuration options.",
-        "Thunderbolt 4 and wired Ethernet."
-      ],
-      "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Pro",
-        "display_size_inches": 15.6,
-        "model_family": "B2502C",
-        "form_factor": "Clamshell"
-      },
-      "compatibility_notes": [],
-      "variants": []
-    },
-    {
-      "catalog_key": "asus-expertbook-b2-flip-b2502f",
-      "source_paths": [
-        "Commercial/ExpertBook B2 (B2502C, B2502F)"
-      ],
-      "name": "ASUS ExpertBook B2 Flip (B2502F)",
-      "brand": "ASUS",
-      "category": "Business Laptops",
-      "description": "Support everyday office workflows with a practical 15.6-inch business laptop. The Flip version adds flexible touch-based use.",
-      "bullet_points": [
-        "15.6-inch business laptop.",
-        "Intel Core configuration options.",
-        "Thunderbolt 4 and wired Ethernet.",
-        "Convertible touchscreen design."
-      ],
-      "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Pro",
-        "display_size_inches": 15.6,
-        "model_family": "B2502F",
-        "form_factor": "Convertible"
-      },
-      "compatibility_notes": [],
-      "variants": []
-    },
-    {
-      "catalog_key": "asus-expertbook-b3-flip-b3402fba",
-      "source_paths": [
-        "Commercial/ExpertBook B3 Flip (B3402FBA)"
-      ],
-      "name": "ASUS ExpertBook B3 Flip (B3402FBA)",
-      "brand": "ASUS",
-      "category": "Business Laptops",
-      "description": "Adapt to work, presentations and note-taking with ExpertBook B3 Flip. Its convertible format supports flexible use in classrooms and professional environments.",
-      "bullet_points": [
-        "360-degree convertible design.",
-        "12th-generation Intel Core platform.",
-        "Optional garaged stylus."
-      ],
-      "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Pro",
-        "display_size_inches": 15.6,
-        "model": "B3402FBA",
-        "processor_family": "12th Gen Intel Core",
-        "form_factor": "Convertible"
-      },
-      "compatibility_notes": [],
-      "variants": []
-    },
-    {
-      "catalog_key": "asus-expertbook-b9-b9400",
-      "source_paths": [
-        "Commercial/ExpertBook B9 (B9400)"
-      ],
-      "name": "ASUS ExpertBook B9 (B9400)",
-      "brand": "ASUS",
-      "category": "Business Laptops",
-      "description": "Keep your work setup portable with the ExpertBook B9 family. Its compact business design combines a 14-inch display with professional connectivity for travel and office use.",
-      "bullet_points": [
-        "14-inch business laptop family.",
-        "Portable design for mobile work.",
-        "Thunderbolt-equipped configurations."
-      ],
-      "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Pro",
-        "display_size_inches": 14,
-        "model_family": "B9400"
-      },
-      "compatibility_notes": [],
       "variants": []
     },
     {
       "catalog_key": "asus-expertcenter-d7-sff",
       "source_paths": [
-        "Commercial/ExpertCenter D7 SFF"
+        "ExpertCenter D7 SFF"
       ],
-      "name": "ASUS ExpertCenter D7 SFF",
+      "name": "ExpertCenter D7 SFF",
       "brand": "ASUS",
       "category": "Business Desktops",
       "description": "Reduce desk-space demands with the ExpertCenter D7 SFF family. Its small enclosure supports everyday office computing and peripheral connectivity.",
@@ -775,23 +619,20 @@
         "Wired networking and peripheral connectivity."
       ],
       "specs": {
-        "cpu": "Intel Core i5-13400",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "gpu": "Integrated Intel graphics",
-        "operating_system": "Windows 11 Pro",
         "product_family": "ExpertCenter D7 SFF",
         "form_factor": "Small form factor"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-expertcenter-e500-g9",
       "source_paths": [
-        "Commercial/ExpertCenter E500 G9"
+        "ExpertCenter E500 G9"
       ],
-      "name": "ASUS ExpertCenter E500 G9",
+      "name": "ExpertCenter E500 G9",
       "brand": "ASUS",
       "category": "Workstations",
       "description": "Build a professional desktop workspace around ExpertCenter E500 G9. The workstation platform offers expandable storage, professional graphics options and dual high-speed Ethernet connections.",
@@ -802,11 +643,6 @@
         "Three M.2 sockets."
       ],
       "specs": {
-        "cpu": "Intel Core i7-13700",
-        "memory_gb": 32,
-        "storage_gb": 1000,
-        "gpu": "NVIDIA GeForce RTX 4070",
-        "operating_system": "Windows 11 Pro",
         "cpu_socket": "LGA1700",
         "chipset": "Intel W680",
         "memory_slots": 4,
@@ -816,14 +652,16 @@
         "ethernet": "2 x 2.5GbE"
       },
       "compatibility_notes": [
-        "ECC depends on CPU and memory support."
+        "ECC depends on CPU and memory support.",
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
       "variants": []
     },
     {
       "catalog_key": "asus-zenbook-14x-oled-ux3404",
       "source_paths": [
-        "Consumer PC/ASUS Zenbook 14X OLED (UX3404)"
+        "ASUS Zenbook 14X OLED (UX3404) Black",
+        "ASUS Zenbook 14X OLED (UX3404) White"
       ],
       "name": "ASUS Zenbook 14X OLED (UX3404)",
       "brand": "ASUS",
@@ -836,11 +674,6 @@
         "Thunderbolt 4 connectivity."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 14.5,
         "model_family": "UX3404",
         "display_resolution": [
@@ -850,20 +683,22 @@
         "display_panel": "OLED",
         "processor_family": "13th Gen Intel Core H-series"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": [
         {
           "variant_key": "asus-zenbook-14x-oled-ux3404-black",
           "color": "Black",
           "source_paths": [
-            "Consumer PC/ASUS Zenbook 14X OLED (UX3404)/BLACk"
+            "ASUS Zenbook 14X OLED (UX3404) Black"
           ]
         },
         {
           "variant_key": "asus-zenbook-14x-oled-ux3404-white",
           "color": "White",
           "source_paths": [
-            "Consumer PC/ASUS Zenbook 14X OLED (UX3404)/White"
+            "ASUS Zenbook 14X OLED (UX3404) White"
           ]
         }
       ]
@@ -871,7 +706,7 @@
     {
       "catalog_key": "asus-zenbook-pro-16x-oled-ux7602bz",
       "source_paths": [
-        "Consumer PC/ASUS Zenbook Pro 16X OLED (UX7602BZ)"
+        "ASUS Zenbook Pro 16X OLED (UX7602BZ)"
       ],
       "name": "ASUS Zenbook Pro 16X OLED (UX7602BZ)",
       "brand": "ASUS",
@@ -886,8 +721,6 @@
       "specs": {
         "cpu": "Intel Core i9-13905H",
         "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
         "operating_system": "Windows 11 Home",
         "model": "UX7602BZ",
         "display": {
@@ -902,15 +735,17 @@
         },
         "battery_wh": 96
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify memory and SSD capacity against the full retail SKU."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-vivobook-13-slate-oled",
       "source_paths": [
-        "Consumer PC/Vivobook 13 Slate OLED"
+        "Vivobook 13 Slate OLED"
       ],
-      "name": "ASUS Vivobook 13 Slate OLED",
+      "name": "Vivobook 13 Slate OLED",
       "brand": "ASUS",
       "category": "Laptops",
       "description": "Move between entertainment, browsing and handwritten ideas with Vivobook 13 Slate OLED. The detachable design combines a compact OLED touchscreen with flexible input options.",
@@ -920,11 +755,6 @@
         "Stylus-capable display."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display": {
           "size_inches": 13.3,
           "resolution": [
@@ -936,49 +766,48 @@
         },
         "form_factor": "Detachable 2-in-1"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-vivobook-15-oled-x1505z-family",
       "source_paths": [
-        "Consumer PC/Vivobook 15X OLED X1505Z"
+        "Vivobook 15X OLED X1505Z"
       ],
-      "name": "ASUS Vivobook 15 OLED (X1505Z family)",
+      "name": "ASUS Vivobook 15 OLED (X1505Z)",
       "brand": "ASUS",
       "category": "Laptops",
       "description": "Enjoy a vivid everyday workspace with this OLED Vivobook family. A practical keyboard, slim-bezel screen and webcam privacy features support studying, documents and entertainment.",
       "bullet_points": [
         "15.6-inch OLED configurations.",
-        "Up to 2.8K 120 Hz OLED panel options.",
+        "Full HD OLED display option.",
         "180-degree lay-flat hinge.",
         "Physical webcam shield."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 15.6,
         "model_prefix": "X1505Z",
         "oled_panel": {
           "resolution": [
-            2880,
-            1620
+            1920,
+            1080
           ],
-          "refresh_rate_hz": 120
+          "refresh_rate_hz": 60
         }
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-vivobook-16-oled-x1605z-family",
       "source_paths": [
-        "Consumer PC/Vivobook 16 OLED X1605Z"
+        "Vivobook 16 OLED X1605Z"
       ],
-      "name": "ASUS Vivobook 16 OLED (X1605Z family)",
+      "name": "Vivobook 16 OLED X1605Z",
       "brand": "ASUS",
       "category": "Laptops",
       "description": "Give documents and entertainment more room with Vivobook 16 OLED. The family offers a taller display format and practical everyday controls for work, study and streaming.",
@@ -989,23 +818,21 @@
         "Webcam privacy shield."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 16,
         "model_prefix": "X1605Z",
         "display_aspect_ratio": "16:10",
         "panel_for_requested_listing": "OLED"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-vivobook-pro-15x-oled-k6501",
       "source_paths": [
-        "Consumer PC/Vivobook Pro 15X OLED (K6501, M6501)"
+        "Vivobook Pro 15X OLED (K6501) Black",
+        "Vivobook Pro 15X OLED (K6501) White"
       ],
       "name": "ASUS Vivobook Pro 15X OLED (K6501)",
       "brand": "ASUS",
@@ -1018,11 +845,6 @@
         "DDR5 memory platform."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Up to GeForce RTX 3060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 15.6,
         "model_family": "K6501",
         "processor_family": "12th Gen Intel Core H-series",
@@ -1035,71 +857,22 @@
           "refresh_rate_hz": 120
         }
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": [
         {
           "variant_key": "asus-vivobook-pro-15x-oled-k6501-black",
           "color": "Black",
           "source_paths": [
-            "Consumer PC/Vivobook Pro 15X OLED (K6501, M6501)/black"
+            "Vivobook Pro 15X OLED (K6501) Black"
           ]
         },
         {
           "variant_key": "asus-vivobook-pro-15x-oled-k6501-white",
           "color": "White",
           "source_paths": [
-            "Consumer PC/Vivobook Pro 15X OLED (K6501, M6501)/white"
-          ]
-        }
-      ]
-    },
-    {
-      "catalog_key": "asus-vivobook-pro-15x-oled-m6501",
-      "source_paths": [
-        "Consumer PC/Vivobook Pro 15X OLED (K6501, M6501)"
-      ],
-      "name": "ASUS Vivobook Pro 15X OLED (M6501)",
-      "brand": "ASUS",
-      "category": "Laptops",
-      "description": "Bring creative projects to a vibrant OLED workspace with Vivobook Pro 15X OLED. Discrete graphics options and performance-focused cooling support editing, design and multitasking.",
-      "bullet_points": [
-        "15.6-inch OLED configurations.",
-        "2.8K 120 Hz OLED panel option.",
-        "Discrete NVIDIA graphics options.",
-        "DDR5 memory platform."
-      ],
-      "specs": {
-        "cpu": "AMD Ryzen 7 6800H",
-        "gpu": "Up to GeForce RTX 3070 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
-        "display_size_inches": 15.6,
-        "model_family": "M6501",
-        "processor_family": "AMD Ryzen 6000 H-series",
-        "oled_display": {
-          "size_inches": 15.6,
-          "resolution": [
-            2880,
-            1620
-          ],
-          "refresh_rate_hz": 120
-        }
-      },
-      "compatibility_notes": [],
-      "variants": [
-        {
-          "variant_key": "asus-vivobook-pro-15x-oled-m6501-black",
-          "color": "Black",
-          "source_paths": [
-            "Consumer PC/Vivobook Pro 15X OLED (K6501, M6501)/black"
-          ]
-        },
-        {
-          "variant_key": "asus-vivobook-pro-15x-oled-m6501-white",
-          "color": "White",
-          "source_paths": [
-            "Consumer PC/Vivobook Pro 15X OLED (K6501, M6501)/white"
+            "Vivobook Pro 15X OLED (K6501) White"
           ]
         }
       ]
@@ -1107,9 +880,9 @@
     {
       "catalog_key": "asus-vivobook-s-15-oled-bape-edition",
       "source_paths": [
-        "Consumer PC/Vivobook S 15 OLED BAPE Edition"
+        "Vivobook S 15 OLED BAPE Edition"
       ],
-      "name": "ASUS Vivobook S 15 OLED BAPE Edition",
+      "name": "Vivobook S 15 OLED BAPE Edition",
       "brand": "ASUS",
       "category": "Laptops",
       "description": "Combine streetwear-inspired design with everyday performance in the Vivobook S 15 OLED BAPE Edition. Exclusive camouflage detailing and a matching accessory theme give this OLED laptop a distinctive look.",
@@ -1120,7 +893,7 @@
         "Coordinated accessory bundle."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
+        "cpu": "Intel Core i9-13900H",
         "gpu": "Integrated Intel graphics",
         "memory_gb": 16,
         "operating_system": "Windows 11 Home",
@@ -1139,7 +912,8 @@
           "memory_gb": 16,
           "ssd_tb": 1
         },
-        "official_color": "Midnight Black"
+        "official_color": "Midnight Black",
+        "storage_gb": 1000
       },
       "compatibility_notes": [],
       "variants": []
@@ -1147,9 +921,9 @@
     {
       "catalog_key": "asus-vivobook-s-16-flip-oled",
       "source_paths": [
-        "Consumer PC/Vivobook S 16 Flip OLED"
+        "Vivobook S 16 Flip OLED"
       ],
-      "name": "ASUS Vivobook S 16 Flip OLED",
+      "name": "Vivobook S 16 Flip OLED",
       "brand": "ASUS",
       "category": "Laptops",
       "description": "Work, sketch and present with a flexible large-screen convertible. Vivobook S 16 Flip OLED offers a touch-oriented workspace that adapts to different tasks.",
@@ -1159,24 +933,21 @@
         "Stylus-capable display options."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 16,
         "form_factor": "Convertible",
         "requested_panel": "OLED"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-zenbook-14x-oled-space-edition-ux5401zas",
       "source_paths": [
-        "Consumer PC/Zenbook 14X OLED Space Edition (UX5401ZAS)"
+        "Zenbook 14X OLED Space Edition (UX5401ZAS)"
       ],
-      "name": "ASUS Zenbook 14X OLED Space Edition (UX5401ZAS)",
+      "name": "Zenbook 14X OLED Space Edition (UX5401ZAS)",
       "brand": "ASUS",
       "category": "Laptops",
       "description": "Celebrate space-inspired design with a distinctive OLED laptop. Zenbook 14X OLED Space Edition combines a productive touchscreen with a customizable companion display on the lid.",
@@ -1187,11 +958,6 @@
         "12th-generation Intel Core H-series options."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "model": "UX5401ZAS",
         "main_display": {
           "size_inches": 14,
@@ -1206,15 +972,17 @@
         "secondary_display": "3.5-inch ZenVision OLED",
         "color": "Zero-G Titanium"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-zenbook-17-fold-oled-ux9702",
       "source_paths": [
-        "Consumer PC/Zenbook 17 Fold OLED (UX9702)"
+        "Zenbook 17 Fold OLED (UX9702)"
       ],
-      "name": "ASUS Zenbook 17 Fold OLED (UX9702)",
+      "name": "Zenbook 17 Fold OLED (UX9702)",
       "brand": "ASUS",
       "category": "Laptops",
       "description": "Expand your workspace with a foldable OLED PC that changes shape to suit the task. Zenbook 17 Fold OLED opens into a large touchscreen and folds into a more compact format for travel.",
@@ -1247,9 +1015,9 @@
     {
       "catalog_key": "asus-zenbook-pro-14-duo-oled-ux8402",
       "source_paths": [
-        "Consumer PC/Zenbook Pro 14 Duo OLED (UX8402)"
+        "Zenbook Pro 14 Duo OLED (UX8402)"
       ],
-      "name": "ASUS Zenbook Pro 14 Duo OLED (UX8402)",
+      "name": "Zenbook Pro 14 Duo OLED (UX8402)",
       "brand": "ASUS",
       "category": "Laptops",
       "description": "Keep tools and content in view with Zenbook Pro 14 Duo OLED. The main OLED touchscreen and secondary ScreenPad Plus provide a flexible dual-display layout for creative work and multitasking.",
@@ -1260,11 +1028,6 @@
         "Intel Core and NVIDIA graphics configurations."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "model_family": "UX8402",
         "main_display": {
           "size_inches": 14.5,
@@ -1284,15 +1047,17 @@
           "panel": "IPS-level"
         }
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-zenbook-pro-15-flip-oled-up6502",
       "source_paths": [
-        "Consumer PC/Zenbook Pro 15 Flip OLED (UP6502)"
+        "Zenbook Pro 15 Flip OLED (UP6502)"
       ],
-      "name": "ASUS Zenbook Pro 15 Flip OLED (UP6502)",
+      "name": "Zenbook Pro 15 Flip OLED (UP6502)",
       "brand": "ASUS",
       "category": "Laptops",
       "description": "Switch between typing, sketching and presentation modes with Zenbook Pro 15 Flip OLED. Its convertible touchscreen and multimedia-focused design support flexible creative work.",
@@ -1303,11 +1068,6 @@
         "Intel Arc A370M graphics option."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "model_family": "UP6502",
         "display": {
           "size_inches": 15.6,
@@ -1321,15 +1081,17 @@
         },
         "form_factor": "Convertible"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-zenbook-pro-17-um6702",
       "source_paths": [
-        "Consumer PC/Zenbook Pro 17 (UM6702)"
+        "Zenbook Pro 17 (UM6702)"
       ],
-      "name": "ASUS Zenbook Pro 17 (UM6702)",
+      "name": "Zenbook Pro 17 (UM6702)",
       "brand": "ASUS",
       "category": "Laptops",
       "description": "Give creative applications and multitasking more room with Zenbook Pro 17. The large-screen laptop family pairs AMD Ryzen processing with optional discrete graphics.",
@@ -1340,24 +1102,22 @@
         "GeForce RTX 3050 graphics option."
       ],
       "specs": {
-        "cpu": "AMD Ryzen 7 6800H",
-        "gpu": "Integrated Radeon graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 17.3,
         "model_family": "UM6702",
         "panel_type": "IPS",
         "processor_family": "AMD Ryzen 6000 H-series",
         "battery_wh": 76
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-zenbook-s-13-oled",
       "source_paths": [
-        "Consumer PC/Zenbook S 13 OLED"
+        "Zenbook S 13 OLED Black",
+        "Zenbook S 13 OLED Grey"
       ],
       "name": "ASUS Zenbook S 13 OLED",
       "brand": "ASUS",
@@ -1369,28 +1129,25 @@
         "Multiple processor generations available."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "Integrated Intel graphics",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 13.3,
         "display_panel": "OLED"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": [
         {
           "variant_key": "asus-zenbook-s-13-oled-black",
           "color": "Black",
           "source_paths": [
-            "Consumer PC/Zenbook S 13 OLED/black"
+            "Zenbook S 13 OLED Black"
           ]
         },
         {
           "variant_key": "asus-zenbook-s-13-oled-grey",
           "color": "Grey",
           "source_paths": [
-            "Consumer PC/Zenbook S 13 OLED/grey"
+            "Zenbook S 13 OLED Grey"
           ]
         }
       ]
@@ -1398,7 +1155,7 @@
     {
       "catalog_key": "asus-proart-station-pd5-pd500te",
       "source_paths": [
-        "Desktop/ASUS ProArt Station PD5 (PD500TE)"
+        "ASUS ProArt Station PD5 (PD500TE)"
       ],
       "name": "ASUS ProArt Station PD5 (PD500TE)",
       "brand": "ASUS",
@@ -1411,25 +1168,22 @@
         "Multi-zone cooling design."
       ],
       "specs": {
-        "cpu": "Intel Core i7-13700",
-        "memory_gb": 32,
-        "storage_gb": 1000,
-        "gpu": "NVIDIA GeForce RTX 4070",
-        "operating_system": "Windows 11 Pro",
         "model": "PD500TE",
         "chipset": "Intel B760",
         "memory_type": "DDR4-3200",
         "maximum_memory_gb": 128
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-strix-g13ch",
       "source_paths": [
-        "Desktop/ROG G13CH"
+        "ROG G13CH"
       ],
-      "name": "ROG Strix G13CH",
+      "name": "ROG G13CH",
       "brand": "ASUS",
       "category": "Gaming Desktops",
       "description": "Build a gaming setup around a practical tower desktop with Intel Core processing and NVIDIA graphics options. ROG Strix G13CH provides room for storage and memory expansion.",
@@ -1439,26 +1193,23 @@
         "NVIDIA GeForce graphics configurations."
       ],
       "specs": {
-        "cpu": "Intel Core i7-13700",
-        "memory_gb": 32,
-        "storage_gb": 1000,
-        "gpu": "NVIDIA GeForce RTX 4070",
-        "operating_system": "Windows 11 Pro",
         "model_family": "G13CH",
         "chipset": "Intel B760",
         "memory_slots": 4,
         "memory_type": "DDR4",
         "maximum_memory_gb": 64
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-strix-g16ch",
       "source_paths": [
-        "Desktop/ROG G16CH"
+        "ROG G16CH"
       ],
-      "name": "ROG Strix G16CH",
+      "name": "ROG G16CH",
       "brand": "ASUS",
       "category": "Gaming Desktops",
       "description": "Take on games and everyday multitasking with a performance-focused tower desktop. ROG Strix G16CH offers Intel Core and NVIDIA GeForce configurations with gaming-oriented styling.",
@@ -1468,24 +1219,21 @@
         "Discrete NVIDIA graphics configurations."
       ],
       "specs": {
-        "cpu": "Intel Core i7-13700",
-        "memory_gb": 32,
-        "storage_gb": 1000,
-        "gpu": "NVIDIA GeForce RTX 4070",
-        "operating_system": "Windows 11 Pro",
         "model_family": "G16CH",
         "chipset": "Intel B760",
         "memory_type": "DDR4",
         "memory_slots": 4,
         "maximum_memory_gb": 64
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-g22ch",
       "source_paths": [
-        "Desktop/ROG G22CH"
+        "ROG G22CH"
       ],
       "name": "ROG G22CH",
       "brand": "ASUS",
@@ -1497,21 +1245,18 @@
         "NVIDIA GeForce RTX graphics options."
       ],
       "specs": {
-        "cpu": "Intel Core i7-13700",
-        "memory_gb": 32,
-        "storage_gb": 1000,
-        "gpu": "NVIDIA GeForce RTX 4070",
-        "operating_system": "Windows 11 Pro",
         "model_family": "G22CH",
         "form_factor": "Small form factor"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-be24ecsbt",
       "source_paths": [
-        "Displays/ASUS BE24ECSBT"
+        "ASUS BE24ECSBT"
       ],
       "name": "ASUS BE24ECSBT",
       "brand": "ASUS",
@@ -1542,7 +1287,7 @@
     {
       "catalog_key": "asus-proart-display-pa279crv",
       "source_paths": [
-        "Displays/ASUS ProArt Display PA279CRV"
+        "ASUS ProArt Display PA279CRV"
       ],
       "name": "ASUS ProArt Display PA279CRV",
       "brand": "ASUS",
@@ -1573,9 +1318,9 @@
     {
       "catalog_key": "rog-swift-oled-pg49wcd",
       "source_paths": [
-        "Displays/ASUS ROG Swift OLED PG49WCD"
+        "ASUS ROG Swift OLED PG49WCD"
       ],
-      "name": "ROG Swift OLED PG49WCD",
+      "name": "ASUS ROG Swift OLED PG49WCD",
       "brand": "ASUS",
       "category": "Monitors",
       "description": "Surround your games and multitasking with a super-ultrawide OLED workspace. PG49WCD combines a curved QD-OLED panel with fast response and convenient device switching.",
@@ -1604,9 +1349,9 @@
     {
       "catalog_key": "asus-proart-display-pa147cdv",
       "source_paths": [
-        "Displays/ProArt Display PA147CDV"
+        "ProArt Display PA147CDV"
       ],
-      "name": "ASUS ProArt Display PA147CDV",
+      "name": "ProArt Display PA147CDV",
       "brand": "ASUS",
       "category": "Monitors",
       "description": "Keep creative controls close with a wide touchscreen companion display. PA147CDV pairs ASUS Dial integration with a compact screen for tool panels, timelines and supporting content.",
@@ -1638,7 +1383,7 @@
     {
       "catalog_key": "rog-swift-360hz-pg27aqn",
       "source_paths": [
-        "Displays/ROG Swift 360Hz PG27AQN"
+        "ROG Swift 360Hz PG27AQN"
       ],
       "name": "ROG Swift 360Hz PG27AQN",
       "brand": "ASUS",
@@ -1672,7 +1417,7 @@
     {
       "catalog_key": "rog-swift-oled-pg27aqdm",
       "source_paths": [
-        "Displays/ROG Swift OLED PG27AQDM"
+        "ROG Swift OLED PG27AQDM"
       ],
       "name": "ROG Swift OLED PG27AQDM",
       "brand": "ASUS",
@@ -1704,45 +1449,9 @@
       "variants": []
     },
     {
-      "catalog_key": "rog-swift-oled-pg42uq",
-      "source_paths": [
-        "Displays/ROG Swift OLED PG42UQ and PG48UQ"
-      ],
-      "name": "ROG Swift OLED PG42UQ",
-      "brand": "ASUS",
-      "category": "Monitors",
-      "description": "Bring large-screen 4K OLED gaming to your desk. PG42UQ combines deep blacks, a fast response and high-refresh connectivity for an expansive viewing experience.",
-      "bullet_points": [
-        "4K OLED panel.",
-        "Up to 138 Hz with overclocking.",
-        "0.1 ms GTG response.",
-        "DisplayPort and HDMI 2.1 connectivity."
-      ],
-      "specs": {
-        "display_size_inches": 41.5,
-        "panel_type": "WOLED",
-        "resolution": [
-          3840,
-          2160
-        ],
-        "maximum_refresh_rate_hz": 138,
-        "response_time_gtg_ms": 0.1,
-        "maximum_refresh_requires_overclock": true,
-        "inputs": [
-          "DisplayPort 1.4 DSC",
-          "2 x HDMI 2.1",
-          "2 x HDMI 2.0"
-        ]
-      },
-      "compatibility_notes": [
-        "138 Hz is an overclocked mode; supported timing depends on input and hardware."
-      ],
-      "variants": []
-    },
-    {
       "catalog_key": "rog-swift-oled-pg48uq",
       "source_paths": [
-        "Displays/ROG Swift OLED PG42UQ and PG48UQ"
+        "ROG Swift OLED PG48UQ"
       ],
       "name": "ROG Swift OLED PG48UQ",
       "brand": "ASUS",
@@ -1778,7 +1487,7 @@
     {
       "catalog_key": "rog-swift-pg32uqxr",
       "source_paths": [
-        "Displays/ROG Swift PG32UQXR"
+        "ROG Swift PG32UQXR"
       ],
       "name": "ROG Swift PG32UQXR",
       "brand": "ASUS",
@@ -1811,7 +1520,7 @@
     {
       "catalog_key": "rog-swift-pro-pg248qp",
       "source_paths": [
-        "Displays/ROG Swift Pro PG248QP"
+        "ROG Swift Pro PG248QP"
       ],
       "name": "ROG Swift Pro PG248QP",
       "brand": "ASUS",
@@ -1846,9 +1555,9 @@
     {
       "catalog_key": "asus-tuf-gaming-vg27aqml1a",
       "source_paths": [
-        "Displays/TUF Gaming VG27AQML1A"
+        "TUF Gaming VG27AQML1A"
       ],
-      "name": "ASUS TUF Gaming VG27AQML1A",
+      "name": "TUF Gaming VG27AQML1A",
       "brand": "ASUS",
       "category": "Monitors",
       "description": "Enjoy sharp QHD gaming with a fast IPS panel and flexible refresh-rate support. VG27AQML1A pairs an ergonomic stand with motion-focused gaming features.",
@@ -1882,9 +1591,9 @@
     {
       "catalog_key": "asus-zenscreen-go-mb16awp",
       "source_paths": [
-        "Displays/ZenScreen Go MB16AWP"
+        "ZenScreen Go MB16AWP"
       ],
-      "name": "ASUS ZenScreen Go MB16AWP",
+      "name": "ZenScreen Go MB16AWP",
       "brand": "ASUS",
       "category": "Monitors",
       "description": "Extend your workspace away from the desk with a portable wireless monitor. MB16AWP combines a built-in battery with wired and wireless display options.",
@@ -1917,9 +1626,9 @@
     {
       "catalog_key": "asus-zenscreen-oled-mq16ah",
       "source_paths": [
-        "Displays/ZenScreen OLED MQ16AH"
+        "ZenScreen OLED MQ16AH"
       ],
-      "name": "ASUS ZenScreen OLED MQ16AH",
+      "name": "ZenScreen OLED MQ16AH",
       "brand": "ASUS",
       "category": "Monitors",
       "description": "Carry a vivid OLED second screen for work and entertainment. MQ16AH combines portable Full HD viewing with broad color coverage and flexible connection options.",
@@ -1950,7 +1659,7 @@
     {
       "catalog_key": "rog-strix-xg49wcr",
       "source_paths": [
-        "Gaming PC/ROG Strix XG49WCR"
+        "ROG Strix XG49WCR"
       ],
       "name": "ROG Strix XG49WCR",
       "brand": "ASUS",
@@ -1986,9 +1695,9 @@
     {
       "catalog_key": "asus-zenscreen-mb16qhg",
       "source_paths": [
-        "ZenScreen/ZenScreen MB16QHG, MB17AHG"
+        "ZenScreen MB16QHG"
       ],
-      "name": "ASUS ZenScreen MB16QHG",
+      "name": "ZenScreen MB16QHG",
       "brand": "ASUS",
       "category": "Monitors",
       "description": "Expand your mobile workspace with a sharp, high-refresh portable display. MB16QHG combines a taller screen format with flexible placement and laptop connectivity.",
@@ -2019,9 +1728,9 @@
     {
       "catalog_key": "asus-zenscreen-mb17ahg",
       "source_paths": [
-        "ZenScreen/ZenScreen MB16QHG, MB17AHG"
+        "ZenScreen MB17AHG"
       ],
-      "name": "ASUS ZenScreen MB17AHG",
+      "name": "ZenScreen MB17AHG",
       "brand": "ASUS",
       "category": "Monitors",
       "description": "Bring a larger second screen on the move with ZenScreen MB17AHG. Its portable IPS panel offers smooth Full HD viewing for work, video and compatible games.",
@@ -2051,7 +1760,7 @@
     {
       "catalog_key": "rog-flow-x16-gv601",
       "source_paths": [
-        "Gaming PC/ROG Flow X16 (GV601)"
+        "ROG Flow X16 (GV601)"
       ],
       "name": "ROG Flow X16 (GV601)",
       "brand": "ASUS",
@@ -2063,22 +1772,19 @@
         "Discrete NVIDIA graphics options."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 16,
         "model_family": "GV601",
         "form_factor": "Convertible"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-flow-z13-gz301",
       "source_paths": [
-        "Gaming PC/ROG Flow Z13 (GZ301)"
+        "ROG Flow Z13 (GZ301)"
       ],
       "name": "ROG Flow Z13 (GZ301)",
       "brand": "ASUS",
@@ -2090,22 +1796,19 @@
         "Intel Core and NVIDIA graphics options by generation."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 13.4,
         "model_family": "GZ301",
         "form_factor": "Detachable gaming tablet"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-flow-z13-acrnm-rmt02",
       "source_paths": [
-        "Gaming PC/ROG Flow Z13-ACRNM RMT02"
+        "ROG Flow Z13-ACRNM RMT02"
       ],
       "name": "ROG Flow Z13-ACRNM RMT02",
       "brand": "ASUS",
@@ -2138,35 +1841,9 @@
       "variants": []
     },
     {
-      "catalog_key": "rog-strix-g16",
-      "source_paths": [
-        "Gaming PC/ROG Strix G 16 18"
-      ],
-      "name": "ROG Strix G16",
-      "brand": "ASUS",
-      "category": "Gaming Laptops",
-      "description": "Build a responsive mobile gaming setup around the Strix G16. Its large display and gaming-focused platform offer room for immersive play and everyday multitasking.",
-      "bullet_points": [
-        "16-inch gaming laptop family.",
-        "High-refresh display options.",
-        "Intel Core and NVIDIA GeForce configurations."
-      ],
-      "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
-        "display_size_inches": 16,
-        "product_family": "ROG Strix G16"
-      },
-      "compatibility_notes": [],
-      "variants": []
-    },
-    {
       "catalog_key": "rog-strix-g18",
       "source_paths": [
-        "Gaming PC/ROG Strix G 16 18"
+        "ROG Strix G18"
       ],
       "name": "ROG Strix G18",
       "brand": "ASUS",
@@ -2178,21 +1855,18 @@
         "Intel Core and NVIDIA GeForce configurations."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 18,
         "product_family": "ROG Strix G18"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-strix-g17",
       "source_paths": [
-        "Gaming PC/ROG Strix G17"
+        "ROG Strix G17"
       ],
       "name": "ROG Strix G17",
       "brand": "ASUS",
@@ -2204,22 +1878,19 @@
         "High-refresh panel options."
       ],
       "specs": {
-        "cpu": "AMD Ryzen 7 6800H",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 17.3,
         "processor_brand": "AMD Ryzen",
         "gpu_family": "NVIDIA GeForce"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-strix-g35ca",
       "source_paths": [
-        "Gaming PC/ROG Strix G35CA"
+        "ROG Strix G35CA"
       ],
       "name": "ROG Strix G35CA",
       "brand": "ASUS",
@@ -2231,26 +1902,23 @@
         "Discrete NVIDIA GeForce RTX configurations."
       ],
       "specs": {
-        "cpu": "Intel Core i7-13700",
-        "memory_gb": 32,
-        "storage_gb": 1000,
-        "gpu": "NVIDIA GeForce RTX 4070",
-        "operating_system": "Windows 11 Pro",
         "model_family": "G35CA",
         "chipset": "Intel Z790",
         "memory_type": "DDR5",
         "memory_slots": 4,
         "maximum_memory_gb": 64
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-strix-scar-16",
       "source_paths": [
-        "Gaming PC/ROG Strix Scar 16 18"
+        "ROG Strix Scar 16"
       ],
-      "name": "ROG Strix SCAR 16",
+      "name": "ROG Strix Scar 16",
       "brand": "ASUS",
       "category": "Gaming Laptops",
       "description": "Take on demanding games with the ROG Strix SCAR 16 family. A large high-refresh screen and performance-focused components support immersive mobile play.",
@@ -2260,49 +1928,20 @@
         "Discrete NVIDIA GeForce RTX graphics."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 16,
         "product_family": "ROG Strix SCAR 16"
       },
-      "compatibility_notes": [],
-      "variants": []
-    },
-    {
-      "catalog_key": "rog-strix-scar-18",
-      "source_paths": [
-        "Gaming PC/ROG Strix Scar 16 18"
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "name": "ROG Strix SCAR 18",
-      "brand": "ASUS",
-      "category": "Gaming Laptops",
-      "description": "Take on demanding games with the ROG Strix SCAR 18 family. A large high-refresh screen and performance-focused components support immersive mobile play.",
-      "bullet_points": [
-        "18-inch gaming laptop family.",
-        "Intel Core HX processor configurations.",
-        "Discrete NVIDIA GeForce RTX graphics."
-      ],
-      "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
-        "display_size_inches": 18,
-        "product_family": "ROG Strix SCAR 18"
-      },
-      "compatibility_notes": [],
       "variants": []
     },
     {
       "catalog_key": "rog-strix-scar-17-se-g733",
       "source_paths": [
-        "Gaming PC/ROG Strix Scar 17 SE (G733)"
+        "ROG Strix Scar 17 SE (G733)"
       ],
-      "name": "ROG Strix SCAR 17 SE (G733)",
+      "name": "ROG Strix Scar 17 SE (G733)",
       "brand": "ASUS",
       "category": "Gaming Laptops",
       "description": "Bring desktop-class ambitions to a large-screen gaming laptop. Strix SCAR 17 SE combines an Intel HX processor with high-end mobile graphics in a performance-focused design.",
@@ -2314,21 +1953,20 @@
       "specs": {
         "cpu": "Intel Core i9-12950HX",
         "gpu": "GeForce RTX 3080 Ti Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 17.3,
         "model_family": "G733CX",
         "generation": 2022,
         "gpu_memory_gb": 16
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify memory, storage and operating system against the full G733CX SKU."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-zephyrus-duo-16",
       "source_paths": [
-        "Gaming PC/ROG Zephyrus Duo 16"
+        "ROG Zephyrus Duo 16"
       ],
       "name": "ROG Zephyrus Duo 16",
       "brand": "ASUS",
@@ -2340,24 +1978,21 @@
         "AMD Ryzen and NVIDIA GeForce configurations."
       ],
       "specs": {
-        "cpu": "AMD Ryzen 7 6800H",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
-        "display_size_inches": 15.6,
+        "display_size_inches": 16,
         "main_display_size_inches": 16,
         "secondary_display": "ScreenPad Plus",
         "processor_brand": "AMD Ryzen",
         "gpu_family": "NVIDIA GeForce"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-zephyrus-g14-ga402",
       "source_paths": [
-        "Gaming PC/ROG Zephyrus G14 (GA402)"
+        "ROG Zephyrus G14 (GA402)"
       ],
       "name": "ROG Zephyrus G14 (GA402)",
       "brand": "ASUS",
@@ -2369,22 +2004,19 @@
         "Compact format for mobile use."
       ],
       "specs": {
-        "cpu": "AMD Ryzen 7 6800H",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 14,
         "model_family": "GA402",
         "processor_brand": "AMD Ryzen"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-zephyrus-m16-gu603",
       "source_paths": [
-        "Gaming PC/ROG Zephyrus M16 (GU603)"
+        "ROG Zephyrus M16 (GU603)"
       ],
       "name": "ROG Zephyrus M16 (GU603)",
       "brand": "ASUS",
@@ -2396,25 +2028,22 @@
         "Discrete NVIDIA GeForce graphics options."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 16,
         "model_family": "GU603",
         "processor_brand": "Intel Core",
         "gpu_family": "NVIDIA GeForce"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-tuf-dash-f15",
       "source_paths": [
-        "Gaming PC/TUF Dash F15"
+        "TUF Dash F15"
       ],
-      "name": "ASUS TUF Dash F15",
+      "name": "TUF Dash F15",
       "brand": "ASUS",
       "category": "Gaming Laptops",
       "description": "Bring gaming performance to a portable everyday setup with TUF Dash F15. The family pairs a 15.6-inch screen with Intel processing and discrete NVIDIA graphics.",
@@ -2424,24 +2053,21 @@
         "NVIDIA GeForce RTX graphics."
       ],
       "specs": {
-        "cpu": "Intel Core i5-1235U",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 15.6,
         "processor_brand": "Intel Core",
         "gpu_family": "NVIDIA GeForce RTX"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-tuf-gaming-a15-fa507",
       "source_paths": [
-        "Gaming PC/TUF Gaming A15 (FA507)"
+        "TUF Gaming A15 (FA507)"
       ],
-      "name": "ASUS TUF Gaming A15 (FA507)",
+      "name": "TUF Gaming A15 (FA507)",
       "brand": "ASUS",
       "category": "Gaming Laptops",
       "description": "Build a versatile mobile gaming setup with ASUS TUF Gaming A15 (FA507). AMD Ryzen processing and discrete graphics configurations pair with a high-refresh display family for work and play.",
@@ -2451,25 +2077,22 @@
         "NVIDIA GeForce RTX graphics options."
       ],
       "specs": {
-        "cpu": "AMD Ryzen 7 6800H",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 15.6,
         "model_family": "FA507",
         "processor_brand": "AMD Ryzen",
         "gpu_family": "NVIDIA GeForce RTX"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-tuf-gaming-a17-fa707",
       "source_paths": [
-        "Gaming PC/TUF Gaming A17 (FA707)"
+        "TUF Gaming A17 (FA707)"
       ],
-      "name": "ASUS TUF Gaming A17 (FA707)",
+      "name": "TUF Gaming A17 (FA707)",
       "brand": "ASUS",
       "category": "Gaming Laptops",
       "description": "Build a versatile mobile gaming setup with ASUS TUF Gaming A17 (FA707). AMD Ryzen processing and discrete graphics configurations pair with a high-refresh display family for work and play.",
@@ -2479,25 +2102,22 @@
         "NVIDIA GeForce RTX graphics options."
       ],
       "specs": {
-        "cpu": "AMD Ryzen 7 6800H",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 17.3,
         "model_family": "FA707",
         "processor_brand": "AMD Ryzen",
         "gpu_family": "NVIDIA GeForce RTX"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "asus-tuf-gaming-a16-advantage-edition",
       "source_paths": [
-        "Gaming PC/TUF Gaming A16 Advantage Edition"
+        "TUF Gaming A16 Advantage Edition"
       ],
-      "name": "ASUS TUF Gaming A16 Advantage Edition",
+      "name": "TUF Gaming A16 Advantage Edition",
       "brand": "ASUS",
       "category": "Gaming Laptops",
       "description": "Enjoy an all-AMD mobile gaming platform with a taller screen. TUF Gaming A16 Advantage Edition pairs Ryzen processing with Radeon graphics in a versatile gaming laptop.",
@@ -2508,47 +2128,53 @@
         "FreeSync Premium display options."
       ],
       "specs": {
-        "cpu": "AMD Ryzen 7 6800H",
-        "gpu": "Radeon RX 7600S",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
         "display_size_inches": 16,
         "model_family": "FA617",
         "aspect_ratio": "16:10",
-        "gpu_memory_gb": 8
+        "gpu_memory_gb": 8,
+        "processor_options": [
+          "AMD Ryzen 7 7735HS",
+          "AMD Ryzen 9 7940HS"
+        ],
+        "gpu_options": [
+          "AMD Radeon RX 7600S",
+          "AMD Radeon RX 7700S"
+        ]
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
-      "catalog_key": "asus-tuf-gaming-f15-a15",
+      "catalog_key": "asus-tuf-gaming-f15",
       "source_paths": [
-        "Gaming PC/TUF Gaming F15, A15"
+        "TUF Gaming F15"
       ],
-      "name": "ASUS TUF Gaming F15 (Demo Configuration)",
+      "name": "ASUS TUF Gaming F15",
       "brand": "ASUS",
       "category": "Gaming Laptops",
-      "description": "ASUS TUF Gaming F15 / A15 is a gaming laptops product with a representative configuration for the NexusLocker demonstration catalog.",
+      "description": "A 15.6-inch gaming laptop family that pairs Intel Core processors with dedicated NVIDIA GeForce graphics. Choose a configuration based on the games you play and the display refresh rate you want.",
       "bullet_points": [
-        "Gaming Laptops for the NexusLocker demo storefront.",
-        "Representative specifications included for browsing and filtering."
+        "15.6-inch display.",
+        "Intel Core processor options.",
+        "Dedicated NVIDIA GeForce graphics.",
+        "High-refresh display options vary by model."
       ],
       "specs": {
-        "cpu": "AMD Ryzen 7 6800H",
-        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "operating_system": "Windows 11 Home",
-        "display_size_inches": 15.6
+        "display_size_inches": 15.6,
+        "processor_brand": "Intel Core",
+        "gpu_family": "NVIDIA GeForce"
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "The CPU, GPU, display, memory and storage depend on the FX506 or FX507 model and its full SKU."
+      ],
       "variants": []
     },
     {
       "catalog_key": "prime-x670e-pro-wifi",
       "source_paths": [
-        "Motherboards/PRIME X670E-PRO WIFI"
+        "PRIME X670E-PRO WIFI"
       ],
       "name": "PRIME X670E-PRO WIFI",
       "brand": "ASUS",
@@ -2581,7 +2207,7 @@
     {
       "catalog_key": "prime-z790-p-d4",
       "source_paths": [
-        "Motherboards/PRIME Z790-P D4"
+        "PRIME Z790-P D4"
       ],
       "name": "PRIME Z790-P D4",
       "brand": "ASUS",
@@ -2613,7 +2239,7 @@
     {
       "catalog_key": "proart-x670e-creator-wifi",
       "source_paths": [
-        "Motherboards/ProArt X670E-CREATOR WIFI"
+        "ProArt X670E-CREATOR WIFI"
       ],
       "name": "ProArt X670E-CREATOR WIFI",
       "brand": "ASUS",
@@ -2649,7 +2275,7 @@
     {
       "catalog_key": "proart-z790-creator-wifi",
       "source_paths": [
-        "Motherboards/ProArt Z790-CREATOR WIFI"
+        "ProArt Z790-CREATOR WIFI"
       ],
       "name": "ProArt Z790-CREATOR WIFI",
       "brand": "ASUS",
@@ -2685,7 +2311,7 @@
     {
       "catalog_key": "rog-crosshair-x670e-extreme",
       "source_paths": [
-        "Motherboards/ROG CROSSHAIR X670E EXTREME"
+        "ROG CROSSHAIR X670E EXTREME"
       ],
       "name": "ROG CROSSHAIR X670E EXTREME",
       "brand": "ASUS",
@@ -2715,7 +2341,7 @@
     {
       "catalog_key": "rog-crosshair-x670e-gene",
       "source_paths": [
-        "Motherboards/ROG CROSSHAIR X670E GENE"
+        "ROG CROSSHAIR X670E GENE"
       ],
       "name": "ROG CROSSHAIR X670E GENE",
       "brand": "ASUS",
@@ -2745,7 +2371,7 @@
     {
       "catalog_key": "rog-crosshair-x670e-hero",
       "source_paths": [
-        "Motherboards/ROG CROSSHAIR X670E HERO"
+        "ROG CROSSHAIR X670E HERO"
       ],
       "name": "ROG CROSSHAIR X670E HERO",
       "brand": "ASUS",
@@ -2775,7 +2401,7 @@
     {
       "catalog_key": "rog-maximus-z790-apex",
       "source_paths": [
-        "Motherboards/ROG MAXIMUS Z790 APEX"
+        "ROG MAXIMUS Z790 APEX"
       ],
       "name": "ROG MAXIMUS Z790 APEX",
       "brand": "ASUS",
@@ -2806,7 +2432,7 @@
     {
       "catalog_key": "rog-maximus-z790-extreme",
       "source_paths": [
-        "Motherboards/ROG MAXIMUS Z790 EXTREME"
+        "ROG MAXIMUS Z790 EXTREME"
       ],
       "name": "ROG MAXIMUS Z790 EXTREME",
       "brand": "ASUS",
@@ -2837,7 +2463,7 @@
     {
       "catalog_key": "rog-strix-x670e-a-gaming-wifi",
       "source_paths": [
-        "Motherboards/ROG STRIX X670E-A GAMING WIFI"
+        "ROG STRIX X670E-A GAMING WIFI"
       ],
       "name": "ROG STRIX X670E-A GAMING WIFI",
       "brand": "ASUS",
@@ -2868,7 +2494,7 @@
     {
       "catalog_key": "rog-strix-x670e-e-gaming-wifi",
       "source_paths": [
-        "Motherboards/ROG STRIX X670E-E GAMING WIFI"
+        "ROG STRIX X670E-E GAMING WIFI"
       ],
       "name": "ROG STRIX X670E-E GAMING WIFI",
       "brand": "ASUS",
@@ -2899,7 +2525,7 @@
     {
       "catalog_key": "rog-strix-x670e-f-gaming-wifi",
       "source_paths": [
-        "Motherboards/ROG STRIX X670E-F GAMING WIFI"
+        "ROG STRIX X670E-F GAMING WIFI"
       ],
       "name": "ROG STRIX X670E-F GAMING WIFI",
       "brand": "ASUS",
@@ -2930,7 +2556,7 @@
     {
       "catalog_key": "tuf-gaming-x670e-plus-wifi",
       "source_paths": [
-        "Motherboards/TUF GAMING X670E-PLUS WIFI"
+        "TUF GAMING X670E-PLUS WIFI"
       ],
       "name": "TUF GAMING X670E-PLUS WIFI",
       "brand": "ASUS",
@@ -2960,7 +2586,7 @@
     {
       "catalog_key": "tuf-gaming-z790-plus-wifi",
       "source_paths": [
-        "Motherboards/TUF GAMING Z790-PLUS WIFI"
+        "TUF GAMING Z790-PLUS WIFI"
       ],
       "name": "TUF GAMING Z790-PLUS WIFI",
       "brand": "ASUS",
@@ -2990,7 +2616,7 @@
     {
       "catalog_key": "asus-expertwifi-ebm68",
       "source_paths": [
-        "Networking/ASUS ExpertWiFi EBM68"
+        "ASUS ExpertWiFi EBM68"
       ],
       "name": "ASUS ExpertWiFi EBM68",
       "brand": "ASUS",
@@ -3032,7 +2658,7 @@
     {
       "catalog_key": "asus-expertwifi-ebr63",
       "source_paths": [
-        "Networking/ASUS ExpertWiFi EBR63"
+        "ASUS ExpertWiFi EBR63"
       ],
       "name": "ASUS ExpertWiFi EBR63",
       "brand": "ASUS",
@@ -3071,7 +2697,7 @@
     {
       "catalog_key": "asus-rt-be96u",
       "source_paths": [
-        "Networking/ASUS RT-BE96U"
+        "ASUS RT-BE96U"
       ],
       "name": "ASUS RT-BE96U",
       "brand": "ASUS",
@@ -3115,9 +2741,9 @@
     {
       "catalog_key": "asus-zenwifi-ax-hybrid-xc5",
       "source_paths": [
-        "Networking/ASUS ZenWiFi Hybrid XC5"
+        "ASUS ZenWiFi Hybrid XC5"
       ],
-      "name": "ASUS ZenWiFi AX Hybrid XC5",
+      "name": "ASUS ZenWiFi Hybrid XC5",
       "brand": "ASUS",
       "category": "Networking",
       "description": "Extend wireless coverage using existing coaxial wiring with ZenWiFi AX Hybrid XC5. The hybrid mesh platform combines Wi-Fi 6 with MoCA backhaul for suitable homes.",
@@ -3153,9 +2779,9 @@
     {
       "catalog_key": "asus-mini-pc-pl64",
       "source_paths": [
-        "Networking/Mini PC PL64"
+        "Mini PC PL64"
       ],
-      "name": "ASUS Mini PC PL64",
+      "name": "Mini PC PL64",
       "brand": "ASUS",
       "category": "Mini PCs",
       "description": "Deploy a compact PC for office tasks, displays or embedded workflows. PL64 offers Intel processor configurations and flexible memory and storage choices in a space-saving format.",
@@ -3165,22 +2791,25 @@
         "M.2 PCIe NVMe storage support."
       ],
       "specs": {
-        "cpu": "Intel Core i5-13400",
-        "memory_gb": 16,
-        "storage_gb": 512,
-        "gpu": "Integrated Intel graphics",
-        "operating_system": "Windows 11 Pro",
         "model_family": "PL64",
         "memory_type": "DDR4-3200 SO-DIMM",
-        "storage_interface": "M.2 PCIe 4.0 NVMe"
+        "storage_interface": "M.2 PCIe 4.0 NVMe",
+        "processor_options": [
+          "Intel Celeron 7305",
+          "Intel Core i3-1215U",
+          "Intel Core i5-1235U",
+          "Intel Core i7-1255U"
+        ]
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
+      ],
       "variants": []
     },
     {
       "catalog_key": "rog-rapture-gt-axe11000",
       "source_paths": [
-        "Networking/ROG Rapture GT-AXE11000"
+        "ROG Rapture GT-AXE11000"
       ],
       "name": "ROG Rapture GT-AXE11000",
       "brand": "ASUS",
@@ -3222,7 +2851,7 @@
     {
       "catalog_key": "rog-rapture-gt-axe16000",
       "source_paths": [
-        "Networking/ROG Rapture GT-AXE16000"
+        "ROG Rapture GT-AXE16000"
       ],
       "name": "ROG Rapture GT-AXE16000",
       "brand": "ASUS",
@@ -3266,7 +2895,7 @@
     {
       "catalog_key": "rog-rapture-gt-be98",
       "source_paths": [
-        "Networking/ROG Rapture GT-BE98"
+        "ROG Rapture GT-BE98"
       ],
       "name": "ROG Rapture GT-BE98",
       "brand": "ASUS",
@@ -3312,7 +2941,8 @@
     {
       "catalog_key": "rog-rapture-gt6",
       "source_paths": [
-        "Networking/ROG Rapture GT6"
+        "ROG Rapture GT6 Black",
+        "ROG Rapture GT6 White"
       ],
       "name": "ROG Rapture GT6",
       "brand": "ASUS",
@@ -3326,7 +2956,6 @@
       ],
       "specs": {
         "pack_size": 2,
-        "color": "Black",
         "wifi_standard": "Wi-Fi 6",
         "speed_class": "AX10000",
         "bands_ghz": [
@@ -3345,15 +2974,29 @@
         }
       },
       "compatibility_notes": [
-        "Wi-Fi speed classes are theoretical aggregate link rates across bands, not the speed of one device or an internet connection. Actual speed depends on clients, interference, setup and service.",
-        "6 GHz and wide-channel availability depend on regional regulations and compatible client hardware."
+        "Wi-Fi speed classes are theoretical aggregate link rates across bands, not the speed of one device or an internet connection. Actual speed depends on clients, interference, setup and service."
       ],
-      "variants": []
+      "variants": [
+        {
+          "variant_key": "rog-rapture-gt6-black",
+          "color": "Black",
+          "source_paths": [
+            "ROG Rapture GT6 Black"
+          ]
+        },
+        {
+          "variant_key": "rog-rapture-gt6-white",
+          "color": "White",
+          "source_paths": [
+            "ROG Rapture GT6 White"
+          ]
+        }
+      ]
     },
     {
       "catalog_key": "rog-archer-backpack-15-6",
       "source_paths": [
-        "Lifestyle/ROG Archer Backpack 15.6"
+        "ROG Archer Backpack 15.6"
       ],
       "name": "ROG Archer Backpack 15.6",
       "brand": "ASUS",
@@ -3369,7 +3012,7 @@
         "color": "Black",
         "material": "Polyester",
         "capacity_liters": 16,
-        "device_fit_inches": 14,
+        "device_fit_inches": 15.6,
         "dimensions_cm": [
           43,
           30,
@@ -3394,7 +3037,7 @@
     {
       "catalog_key": "rog-archer-messenger-14",
       "source_paths": [
-        "Lifestyle/ROG Archer Messenger 14"
+        "ROG Archer Messenger 14"
       ],
       "name": "ROG Archer Messenger 14",
       "brand": "ASUS",
@@ -3423,7 +3066,8 @@
     {
       "catalog_key": "rog-gravity-hoodie",
       "source_paths": [
-        "Lifestyle/ROG Gravity Hoodie"
+        "ROG Gravity Hoodie Black",
+        "ROG Gravity Hoodie Blue"
       ],
       "name": "ROG Gravity Hoodie",
       "brand": "ASUS",
@@ -3437,34 +3081,48 @@
       ],
       "specs": {
         "garment_type": "Hoodie",
-        "size": "XS",
-        "color": "Black",
         "material": "Cotton/polyester blend",
         "closure": "Pullover",
         "fabric": "French terry"
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [
+        {
+          "variant_key": "rog-gravity-hoodie-black",
+          "color": "Black",
+          "source_paths": [
+            "ROG Gravity Hoodie Black"
+          ]
+        },
+        {
+          "variant_key": "rog-gravity-hoodie-blue",
+          "color": "Blue Grey",
+          "source_paths": [
+            "ROG Gravity Hoodie Blue"
+          ]
+        }
+      ]
     },
     {
       "catalog_key": "rog-pixel-game",
       "source_paths": [
-        "Lifestyle/ROG Pixel Game"
+        "ROG Pixel Game"
       ],
       "name": "ROG Pixel Game Jacket",
       "brand": "ASUS",
       "category": "Apparel",
-      "description": "ROG Pixel Game is a apparel product with a representative configuration for the NexusLocker demonstration catalog.",
+      "description": "A zip-front jacket with retro 8-bit graphics and heavyweight French terry fleece. The roomy adjustable hood fits over a headset.",
       "bullet_points": [
-        "Apparel for the NexusLocker demo storefront.",
-        "Representative specifications included for browsing and filtering."
+        "Retro pixel-art print.",
+        "Heavyweight French terry fleece.",
+        "Adjustable headset-friendly hood.",
+        "Front zipper."
       ],
       "specs": {
         "garment_type": "Jacket",
-        "size": "L",
-        "color": "Black",
-        "material": "Cotton/polyester blend",
-        "closure": "Full zip"
+        "fabric": "Heavyweight French terry fleece",
+        "closure": "Front zip",
+        "hood": "Adjustable"
       },
       "compatibility_notes": [],
       "variants": []
@@ -3472,9 +3130,9 @@
     {
       "catalog_key": "rog-aeroactive-cooler-6",
       "source_paths": [
-        "Phones/AeroActive Cooler 6"
+        "AeroActive Cooler 6"
       ],
-      "name": "ROG AeroActive Cooler 6",
+      "name": "AeroActive Cooler 6",
       "brand": "ASUS",
       "category": "Phone Accessories",
       "description": "Add active cooling and extra physical controls to a compatible ROG Phone. AeroActive Cooler 6 attaches to the handset for gaming sessions and convenient additional inputs.",
@@ -3505,9 +3163,9 @@
     {
       "catalog_key": "rog-kunai-3-gamepad",
       "source_paths": [
-        "Phones/Kunai 3 Gamepad"
+        "Kunai 3 Gamepad"
       ],
-      "name": "ROG Kunai 3 Gamepad",
+      "name": "Kunai 3 Gamepad",
       "brand": "ASUS",
       "category": "Phone Accessories",
       "description": "Bring physical controls to compatible mobile games with the ROG Kunai 3 Gamepad. Its controller design supports wired and wireless play for a more console-like experience.",
@@ -3534,7 +3192,7 @@
     {
       "catalog_key": "rog-phone-6",
       "source_paths": [
-        "Phones/ROG Phone 6"
+        "ROG Phone 6"
       ],
       "name": "ROG Phone 6",
       "brand": "ASUS",
@@ -3568,7 +3226,7 @@
     {
       "catalog_key": "rog-phone-6-pro",
       "source_paths": [
-        "Phones/ROG Phone 6 Pro"
+        "ROG Phone 6 Pro"
       ],
       "name": "ROG Phone 6 Pro",
       "brand": "ASUS",
@@ -3603,9 +3261,9 @@
     {
       "catalog_key": "rog-phone-6-glass-screen-protector",
       "source_paths": [
-        "Phones/ROG Phone 6 Glass Protector"
+        "ROG Phone 6 Glass Protector"
       ],
-      "name": "ROG Phone 6 Glass Screen Protector",
+      "name": "ROG Phone 6 Glass Protector",
       "brand": "ASUS",
       "category": "Phone Accessories",
       "description": "Help protect a compatible ROG Phone screen from everyday surface wear with a clear tempered-glass protector. Its slim profile is designed for the ROG Phone 6 accessory lineup.",
@@ -3632,10 +3290,10 @@
     {
       "catalog_key": "asus-zenfone-9",
       "source_paths": [
-        "Phones/Zenfone 9 Midnight Black",
-        "Phones/Zenfone 9 Moonlight White",
-        "Phones/Zenfone 9 Starry Blue",
-        "Phones/Zenfone 9 Sunset Red"
+        "Zenfone 9 Midnight Black",
+        "Zenfone 9 Moonlight White",
+        "Zenfone 9 Starry Blue",
+        "Zenfone 9 Sunset Red"
       ],
       "name": "ASUS Zenfone 9",
       "brand": "ASUS",
@@ -3673,28 +3331,28 @@
           "variant_key": "asus-zenfone-9-midnight-black",
           "color": "Midnight Black",
           "source_paths": [
-            "Phones/Zenfone 9 Midnight Black"
+            "Zenfone 9 Midnight Black"
           ]
         },
         {
           "variant_key": "asus-zenfone-9-moonlight-white",
           "color": "Moonlight White",
           "source_paths": [
-            "Phones/Zenfone 9 Moonlight White"
+            "Zenfone 9 Moonlight White"
           ]
         },
         {
           "variant_key": "asus-zenfone-9-starry-blue",
           "color": "Starry Blue",
           "source_paths": [
-            "Phones/Zenfone 9 Starry Blue"
+            "Zenfone 9 Starry Blue"
           ]
         },
         {
           "variant_key": "asus-zenfone-9-sunset-red",
           "color": "Sunset Red",
           "source_paths": [
-            "Phones/Zenfone 9 Sunset Red"
+            "Zenfone 9 Sunset Red"
           ]
         }
       ]
@@ -3702,80 +3360,61 @@
     {
       "catalog_key": "rog-strix-1000g-02",
       "source_paths": [
-        "PSUs/ROG-STRIX 1000G-02"
+        "ROG-STRIX 1000G-02"
       ],
-      "name": "ROG-STRIX 1000G-02",
+      "name": "ROG Strix 1000W Gold",
       "brand": "ASUS",
       "category": "Power Supplies",
-      "description": "ROG-STRIX 1000G-02 is a power supplies product with a representative configuration for the NexusLocker demonstration catalog.",
+      "description": "A fully modular 1,000 W desktop power supply with 80 PLUS Gold certification. ROG heatsinks help cool the unit, and its fan can stop under light loads.",
       "bullet_points": [
-        "Power Supplies for the NexusLocker demo storefront.",
-        "Representative specifications included for browsing and filtering."
+        "1,000 W rated output.",
+        "80 PLUS Gold efficiency certification.",
+        "Fully modular cabling.",
+        "Axial-tech fan with a low-load fan-stop mode."
       ],
       "specs": {
+        "model": "ROG-STRIX-1000G",
         "rated_output_w": 1000,
         "form_factor": "ATX",
         "efficiency_rating": "80 PLUS Gold",
-        "modular": true,
-        "fan_size_mm": 120,
-        "input_voltage": "100–240 V AC"
+        "modular": true
       },
-      "compatibility_notes": [],
+      "compatibility_notes": [
+        "The folder suffix is treated as an asset label for the ROG-STRIX-1000G. Verify the label and connector requirements for the exact unit."
+      ],
       "variants": []
     },
     {
-      "catalog_key": "sfx-l-power-supply",
+      "catalog_key": "tuf-gaming-power-supply",
       "source_paths": [
-        "PSUs/SFX-L"
+        "TUF Gaming Power Supply"
       ],
-      "name": "SFX-L 850W Power Supply (Demo Configuration)",
+      "name": "ASUS TUF Gaming Power Supply",
       "brand": "ASUS",
       "category": "Power Supplies",
-      "description": "SFX-L Power Supply is a power supplies product with a representative configuration for the NexusLocker demonstration catalog.",
+      "description": "The TUF Gaming desktop power supply family includes multiple wattages and efficiency tiers. Choose the unit based on your case, graphics card and cable requirements.",
       "bullet_points": [
-        "Power Supplies for the NexusLocker demo storefront.",
-        "Representative specifications included for browsing and filtering."
+        "80 PLUS Bronze and Gold models are available.",
+        "Gold models include fully modular options.",
+        "Output and cable connectors depend on the model."
       ],
       "specs": {
-        "rated_output_w": 850,
-        "form_factor": "SFX-L",
-        "efficiency_rating": "80 PLUS Gold",
-        "modular": true,
-        "fan_size_mm": 120,
-        "input_voltage": "100–240 V AC"
+        "product_family": "ASUS TUF Gaming",
+        "efficiency_rating_options": [
+          "80 PLUS Bronze",
+          "80 PLUS Gold"
+        ]
       },
-      "compatibility_notes": [],
-      "variants": []
-    },
-    {
-      "catalog_key": "tug-psus",
-      "source_paths": [
-        "PSUs/TUG PSUs"
+      "compatibility_notes": [
+        "Check the exact model for wattage, dimensions and GPU power connectors."
       ],
-      "name": "ASUS TUF Gaming 850W Power Supply",
-      "brand": "ASUS",
-      "category": "Power Supplies",
-      "description": "TUG PSUs is a power supplies product with a representative configuration for the NexusLocker demonstration catalog.",
-      "bullet_points": [
-        "Power Supplies for the NexusLocker demo storefront.",
-        "Representative specifications included for browsing and filtering."
-      ],
-      "specs": {
-        "rated_output_w": 850,
-        "form_factor": "ATX",
-        "efficiency_rating": "80 PLUS Gold",
-        "modular": true,
-        "fan_size_mm": 120,
-        "input_voltage": "100–240 V AC"
-      },
-      "compatibility_notes": [],
       "variants": []
     },
     {
       "catalog_key": "asus-dual-geforce-rtx-3060-ti-8gb-gddr6x",
       "source_paths": [
-        "Graphic Cards/DUAL-RTX3060TI-8GD6X",
-        "Graphic Cards/DUAL-RTX3060TI-8GD6X-WHITE"
+        "DUAL-RTX3060TI-8GD6X",
+        "DUAL-RTX3060TI-8GD6X-WHITE"
       ],
       "name": "ASUS Dual GeForce RTX 3060 Ti 8GB GDDR6X",
       "brand": "ASUS",
@@ -3820,7 +3459,7 @@
           "color": "Black",
           "model": "DUAL-RTX3060TI-8GD6X",
           "source_paths": [
-            "Graphic Cards/DUAL-RTX3060TI-8GD6X"
+            "DUAL-RTX3060TI-8GD6X"
           ]
         },
         {
@@ -3828,28 +3467,16 @@
           "color": "White",
           "model": "DUAL-RTX3060TI-8GD6X-WHITE",
           "source_paths": [
-            "Graphic Cards/DUAL-RTX3060TI-8GD6X-WHITE"
+            "DUAL-RTX3060TI-8GD6X-WHITE"
           ]
-        }
-      ],
-      "spec_sources": [
-        {
-          "model": "DUAL-RTX3060TI-8GD6X",
-          "url": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx3060ti-8gd6x/techspec/",
-          "checked_date": "2026-11-22"
-        },
-        {
-          "model": "DUAL-RTX3060TI-8GD6X-WHITE",
-          "url": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx3060ti-8gd6x-white/techspec/",
-          "checked_date": "2026-11-22"
         }
       ]
     },
     {
       "catalog_key": "asus-dual-geforce-rtx-4060-ti-8gb-gddr6",
       "source_paths": [
-        "Graphic Cards/GeForce RTX 4060Ti/Asus Dual",
-        "Graphic Cards/GeForce RTX 4060Ti/Asus Dual White"
+        "ASUS Dual GeForce RTX 4060Ti",
+        "ASUS Dual GeForce RTX 4060Ti White"
       ],
       "name": "ASUS Dual GeForce RTX 4060 Ti 8GB GDDR6",
       "brand": "ASUS",
@@ -3898,7 +3525,7 @@
           "color": "Black",
           "model": "DUAL-RTX4060TI-8G",
           "source_paths": [
-            "Graphic Cards/GeForce RTX 4060Ti/Asus Dual"
+            "ASUS Dual GeForce RTX 4060Ti"
           ]
         },
         {
@@ -3906,27 +3533,15 @@
           "color": "White",
           "model": "DUAL-RTX4060TI-8G-WHITE",
           "source_paths": [
-            "Graphic Cards/GeForce RTX 4060Ti/Asus Dual White"
+            "ASUS Dual GeForce RTX 4060Ti White"
           ]
-        }
-      ],
-      "spec_sources": [
-        {
-          "model": "DUAL-RTX4060TI-8G",
-          "url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4060ti-8g/techspec/",
-          "checked_date": "2026-11-22"
-        },
-        {
-          "model": "DUAL-RTX4060TI-8G-WHITE",
-          "url": "https://www.asus.com/es/motherboards-components/graphics-cards/dual/dual-rtx4060ti-8g-white/techspec/",
-          "checked_date": "2026-11-22"
         }
       ]
     },
     {
       "catalog_key": "asus-tuf-gaming-geforce-rtx-4060-ti-8gb-gddr6",
       "source_paths": [
-        "Graphic Cards/GeForce RTX 4060Ti/Asus Tuf"
+        "ASUS TUF Gaming Geforce RTX 4060Ti"
       ],
       "name": "ASUS TUF Gaming GeForce RTX 4060 Ti 8GB GDDR6",
       "brand": "ASUS",
@@ -3970,19 +3585,12 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": [],
-      "spec_sources": [
-        {
-          "model": "TUF-RTX4060TI-8G-GAMING",
-          "url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4060ti-8g-gaming/techspec/",
-          "checked_date": "2026-11-22"
-        }
-      ]
+      "variants": []
     },
     {
       "catalog_key": "rog-strix-geforce-rtx-4060-ti-8gb-gddr6",
       "source_paths": [
-        "Graphic Cards/GeForce RTX 4060Ti/ROG"
+        "ROG STRIX GeForce RTX 4060Ti"
       ],
       "name": "ROG Strix GeForce RTX 4060 Ti 8GB GDDR6",
       "brand": "ASUS",
@@ -4026,20 +3634,13 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": [],
-      "spec_sources": [
-        {
-          "model": "ROG-STRIX-RTX4060TI-8G-GAMING",
-          "url": "https://rog.asus.com/us/graphics-cards/graphics-cards/rog-strix/rog-strix-rtx4060ti-8g-gaming/spec/",
-          "checked_date": "2026-11-22"
-        }
-      ]
+      "variants": []
     },
     {
       "catalog_key": "asus-dual-geforce-rtx-4070-12gb-gddr6x",
       "source_paths": [
-        "Graphic Cards/NVIDIA GeForce RTX 4070/Black Dual",
-        "Graphic Cards/NVIDIA GeForce RTX 4070/White Dual"
+        "ASUS Dual GeForce RTX 4070 Black",
+        "ASUS Dual GeForce RTX 4070 White"
       ],
       "name": "ASUS Dual GeForce RTX 4070 12GB GDDR6X",
       "brand": "ASUS",
@@ -4088,7 +3689,7 @@
           "color": "Black",
           "model": "DUAL-RTX4070-12G",
           "source_paths": [
-            "Graphic Cards/NVIDIA GeForce RTX 4070/Black Dual"
+            "ASUS Dual GeForce RTX 4070 Black"
           ]
         },
         {
@@ -4096,27 +3697,15 @@
           "color": "White",
           "model": "DUAL-RTX4070-12G-WHITE",
           "source_paths": [
-            "Graphic Cards/NVIDIA GeForce RTX 4070/White Dual"
+            "ASUS Dual GeForce RTX 4070 White"
           ]
-        }
-      ],
-      "spec_sources": [
-        {
-          "model": "DUAL-RTX4070-12G",
-          "url": "https://www.asus.com/sg/motherboards-components/graphics-cards/dual/dual-rtx4070-12g/techspec/",
-          "checked_date": "2026-11-22"
-        },
-        {
-          "model": "DUAL-RTX4070-12G-WHITE",
-          "url": "https://www.asus.com/es/motherboards-components/graphics-cards/dual/dual-rtx4070-12g-white/techspec/",
-          "checked_date": "2026-11-22"
         }
       ]
     },
     {
       "catalog_key": "asus-tuf-gaming-geforce-rtx-4070-12gb-gddr6x",
       "source_paths": [
-        "Graphic Cards/NVIDIA GeForce RTX 4070/tuf"
+        "ASUS TUF Gaming GeForce RTX 4070"
       ],
       "name": "ASUS TUF Gaming GeForce RTX 4070 12GB GDDR6X",
       "brand": "ASUS",
@@ -4160,19 +3749,12 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": [],
-      "spec_sources": [
-        {
-          "model": "TUF-RTX4070-12G-GAMING",
-          "url": "https://www.asus.com/sg/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4070-12g-gaming/techspec/",
-          "checked_date": "2026-11-22"
-        }
-      ]
+      "variants": []
     },
     {
       "catalog_key": "rog-strix-geforce-rtx-4070-12gb-gddr6x",
       "source_paths": [
-        "Graphic Cards/NVIDIA GeForce RTX 4070/Rog"
+        "ROG Strix GeForce RTX 4070"
       ],
       "name": "ROG Strix GeForce RTX 4070 12GB GDDR6X",
       "brand": "ASUS",
@@ -4216,19 +3798,12 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": [],
-      "spec_sources": [
-        {
-          "model": "ROG-STRIX-RTX4070-12G-GAMING",
-          "url": "https://rog.asus.com/us/graphics-cards/graphics-cards/rog-strix/rog-strix-rtx4070-12g-gaming/spec/",
-          "checked_date": "2026-11-22"
-        }
-      ]
+      "variants": []
     },
     {
       "catalog_key": "rog-strix-geforce-rtx-4070-ti",
       "source_paths": [
-        "Graphic Cards/ROG Strix GeForce RTX 4070 Ti"
+        "ROG Strix GeForce RTX 4070 Ti"
       ],
       "name": "ROG Strix GeForce RTX 4070 Ti 12GB GDDR6X",
       "brand": "ASUS",
@@ -4272,19 +3847,12 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": [],
-      "spec_sources": [
-        {
-          "model": "ROG-STRIX-RTX4070TI-12G-GAMING",
-          "url": "https://rog.asus.com/us/graphics-cards/graphics-cards/rog-strix/rog-strix-rtx4070ti-12g-gaming-model/spec/",
-          "checked_date": "2026-11-22"
-        }
-      ]
+      "variants": []
     },
     {
       "catalog_key": "rog-strix-geforce-rtx-4080",
       "source_paths": [
-        "Graphic Cards/ROG Strix GeForce RTX 4080"
+        "ROG Strix GeForce RTX 4080"
       ],
       "name": "ROG Strix GeForce RTX 4080 16GB GDDR6X",
       "brand": "ASUS",
@@ -4328,19 +3896,12 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": [],
-      "spec_sources": [
-        {
-          "model": "ROG-STRIX-RTX4080-16G-GAMING",
-          "url": "https://rog.asus.com/us/graphics-cards/graphics-cards/rog-strix/rog-strix-rtx4080-16g-gaming-model/spec/",
-          "checked_date": "2026-11-22"
-        }
-      ]
+      "variants": []
     },
     {
       "catalog_key": "rog-strix-geforce-rtx-4090",
       "source_paths": [
-        "Graphic Cards/ROG Strix GeForce RTX 4090"
+        "ROG Strix GeForce RTX 4090"
       ],
       "name": "ROG Strix GeForce RTX 4090 24GB GDDR6X",
       "brand": "ASUS",
@@ -4384,19 +3945,12 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": [],
-      "spec_sources": [
-        {
-          "model": "ROG-STRIX-RTX4090-24G-GAMING",
-          "url": "https://rog.asus.com/se/graphics-cards/graphics-cards/rog-strix/rog-strix-rtx4090-24g-gaming-model/spec/",
-          "checked_date": "2026-11-22"
-        }
-      ]
+      "variants": []
     },
     {
       "catalog_key": "asus-tuf-gaming-geforce-rtx-4070-ti",
       "source_paths": [
-        "Graphic Cards/TUF Gaming RTX 4070 Ti"
+        "TUF Gaming RTX 4070 Ti"
       ],
       "name": "ASUS TUF Gaming GeForce RTX 4070 Ti 12GB GDDR6X",
       "brand": "ASUS",
@@ -4440,19 +3994,12 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": [],
-      "spec_sources": [
-        {
-          "model": "TUF-RTX4070TI-12G-GAMING",
-          "url": "https://www.asus.com/nz/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4070ti-12g-gaming/techspec/",
-          "checked_date": "2026-11-22"
-        }
-      ]
+      "variants": []
     },
     {
       "catalog_key": "asus-geforce-rtx-4060-series",
       "source_paths": [
-        "Graphic Cards/RTX 4060"
+        "ASUS Dual GeForce RTX 4060"
       ],
       "name": "ASUS Dual GeForce RTX 4060 8GB GDDR6",
       "brand": "ASUS",
@@ -4496,19 +4043,12 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": [],
-      "spec_sources": [
-        {
-          "model": "DUAL-RTX4060-8G",
-          "url": "https://www.asus.com/au/motherboards-components/graphics-cards/dual/dual-rtx4060-8g/techspec/",
-          "checked_date": "2026-11-22"
-        }
-      ]
+      "variants": []
     },
     {
       "catalog_key": "asus-tuf-gaming-geforce-rtx-3060-ti-8gb-gddr6x",
       "source_paths": [
-        "Graphic Cards/TUF-RTX3060TI-8GD6X-GAMING"
+        "TUF-RTX3060TI-8GD6X-GAMING"
       ],
       "name": "ASUS TUF Gaming GeForce RTX 3060 Ti 8GB GDDR6X",
       "brand": "ASUS",
@@ -4552,555 +4092,7 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": [],
-      "spec_sources": [
-        {
-          "model": "TUF-RTX3060TI-8GD6X-GAMING",
-          "url": "https://www.asus.com/ie/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx3060ti-8gd6x-gaming/techspec/",
-          "checked_date": "2026-11-22"
-        }
-      ]
+      "variants": []
     }
-  ],
-  "source_path_mapping": {
-    "Accessories/Marshmallow Mouse MD100 Philip Colbert Edition": [
-      "asus-marshmallow-mouse-md100"
-    ],
-    "Accessories/Marshmallow Mouse Steven Harrington Edition": [
-      "asus-marshmallow-mouse-md100"
-    ],
-    "Accessories/ROG Azoth Gaming Keyboard": [
-      "rog-azoth"
-    ],
-    "Accessories/ROG Cetra True Wireless": [
-      "rog-cetra-true-wireless"
-    ],
-    "Accessories/ROG Cetra True Wireless Pro": [
-      "rog-cetra-true-wireless-pro"
-    ],
-    "Accessories/ROG Chakram": [
-      "rog-chakram"
-    ],
-    "Accessories/ROG Delta S Core": [
-      "rog-delta-s-core"
-    ],
-    "Accessories/ROG Delta S Wireless": [
-      "rog-delta-s-wireless"
-    ],
-    "Accessories/ROG Harpe Ace Aim Lab Edition Gaming Mouse": [
-      "rog-harpe-ace-aim-lab-edition"
-    ],
-    "Accessories/ROG Hone Ace Aim Lab Edition Gaming Mouse Pad": [
-      "rog-hone-ace-aim-lab-edition"
-    ],
-    "Accessories/ROG Strix Flare II A": [
-      "rog-strix-flare-ii-a"
-    ],
-    "Accessories/SmartO Mouse MD200": [
-      "asus-smarto-mouse-md200"
-    ],
-    "Accessories/ZenBeam L2": [
-      "asus-zenbeam-l2"
-    ],
-    "Commercial/ASUS ExpertBook B9 OLED (B9403CVA)": [
-      "asus-expertbook-b9-oled-b9403cva"
-    ],
-    "Commercial/ASUS ExpertCenter PN42": [
-      "asus-expertcenter-pn42"
-    ],
-    "Commercial/Chromebook CM34 Flip": [
-      "asus-chromebook-cm34-flip-cm3401"
-    ],
-    "Commercial/Chromebook CX1 Models": [
-      "asus-chromebook-cx1-series"
-    ],
-    "Commercial/Chromebook Flip CX5 (CX5601)": [
-      "asus-chromebook-flip-cx5-cx5601"
-    ],
-    "Commercial/Chromebook Flip CX5501": [
-      "asus-chromebook-flip-cx5501"
-    ],
-    "Commercial/Chromebook Vibe CX34 Flip (CX3401FBA)": [
-      "asus-chromebook-vibe-cx34-flip-cx3401fba"
-    ],
-    "Commercial/ExperBook B5 series": [
-      "asus-expertbook-b5-series"
-    ],
-    "Commercial/ExperBook B7 Flip": [
-      "asus-expertbook-b7-flip"
-    ],
-    "Commercial/ExpertBook B2 (B2502C, B2502F)": [
-      "asus-expertbook-b2-b2502c",
-      "asus-expertbook-b2-flip-b2502f"
-    ],
-    "Commercial/ExpertBook B3 Flip (B3402FBA)": [
-      "asus-expertbook-b3-flip-b3402fba"
-    ],
-    "Commercial/ExpertBook B9 (B9400)": [
-      "asus-expertbook-b9-b9400"
-    ],
-    "Commercial/ExpertCenter D7 SFF": [
-      "asus-expertcenter-d7-sff"
-    ],
-    "Commercial/ExpertCenter E500 G9": [
-      "asus-expertcenter-e500-g9"
-    ],
-    "Consumer PC/ASUS Zenbook 14X OLED (UX3404)": [
-      "asus-zenbook-14x-oled-ux3404"
-    ],
-    "Consumer PC/ASUS Zenbook 14X OLED (UX3404)/BLACk": [
-      "asus-zenbook-14x-oled-ux3404"
-    ],
-    "Consumer PC/ASUS Zenbook 14X OLED (UX3404)/White": [
-      "asus-zenbook-14x-oled-ux3404"
-    ],
-    "Consumer PC/ASUS Zenbook Pro 16X OLED (UX7602BZ)": [
-      "asus-zenbook-pro-16x-oled-ux7602bz"
-    ],
-    "Consumer PC/Vivobook 13 Slate OLED": [
-      "asus-vivobook-13-slate-oled"
-    ],
-    "Consumer PC/Vivobook 15X OLED X1505Z": [
-      "asus-vivobook-15-oled-x1505z-family"
-    ],
-    "Consumer PC/Vivobook 16 OLED X1605Z": [
-      "asus-vivobook-16-oled-x1605z-family"
-    ],
-    "Consumer PC/Vivobook Pro 15X OLED (K6501, M6501)": [
-      "asus-vivobook-pro-15x-oled-k6501",
-      "asus-vivobook-pro-15x-oled-m6501"
-    ],
-    "Consumer PC/Vivobook Pro 15X OLED (K6501, M6501)/black": [
-      "asus-vivobook-pro-15x-oled-k6501",
-      "asus-vivobook-pro-15x-oled-m6501"
-    ],
-    "Consumer PC/Vivobook Pro 15X OLED (K6501, M6501)/white": [
-      "asus-vivobook-pro-15x-oled-k6501",
-      "asus-vivobook-pro-15x-oled-m6501"
-    ],
-    "Consumer PC/Vivobook S 15 OLED BAPE Edition": [
-      "asus-vivobook-s-15-oled-bape-edition"
-    ],
-    "Consumer PC/Vivobook S 16 Flip OLED": [
-      "asus-vivobook-s-16-flip-oled"
-    ],
-    "Consumer PC/Zenbook 14X OLED Space Edition (UX5401ZAS)": [
-      "asus-zenbook-14x-oled-space-edition-ux5401zas"
-    ],
-    "Consumer PC/Zenbook 17 Fold OLED (UX9702)": [
-      "asus-zenbook-17-fold-oled-ux9702"
-    ],
-    "Consumer PC/Zenbook Pro 14 Duo OLED (UX8402)": [
-      "asus-zenbook-pro-14-duo-oled-ux8402"
-    ],
-    "Consumer PC/Zenbook Pro 15 Flip OLED (UP6502)": [
-      "asus-zenbook-pro-15-flip-oled-up6502"
-    ],
-    "Consumer PC/Zenbook Pro 17 (UM6702)": [
-      "asus-zenbook-pro-17-um6702"
-    ],
-    "Consumer PC/Zenbook S 13 OLED": [
-      "asus-zenbook-s-13-oled"
-    ],
-    "Consumer PC/Zenbook S 13 OLED/black": [
-      "asus-zenbook-s-13-oled"
-    ],
-    "Consumer PC/Zenbook S 13 OLED/grey": [
-      "asus-zenbook-s-13-oled"
-    ],
-    "Desktop/ASUS ProArt Station PD5 (PD500TE)": [
-      "asus-proart-station-pd5-pd500te"
-    ],
-    "Desktop/ROG G13CH": [
-      "rog-strix-g13ch"
-    ],
-    "Desktop/ROG G16CH": [
-      "rog-strix-g16ch"
-    ],
-    "Desktop/ROG G22CH": [
-      "rog-g22ch"
-    ],
-    "Displays/ASUS BE24ECSBT": [
-      "asus-be24ecsbt"
-    ],
-    "Displays/ASUS ProArt Display PA279CRV": [
-      "asus-proart-display-pa279crv"
-    ],
-    "Displays/ASUS ROG Swift OLED PG49WCD": [
-      "rog-swift-oled-pg49wcd"
-    ],
-    "Displays/ProArt Display PA147CDV": [
-      "asus-proart-display-pa147cdv"
-    ],
-    "Displays/ROG Swift 360Hz PG27AQN": [
-      "rog-swift-360hz-pg27aqn"
-    ],
-    "Displays/ROG Swift OLED PG27AQDM": [
-      "rog-swift-oled-pg27aqdm"
-    ],
-    "Displays/ROG Swift OLED PG42UQ and PG48UQ": [
-      "rog-swift-oled-pg42uq",
-      "rog-swift-oled-pg48uq"
-    ],
-    "Displays/ROG Swift PG32UQXR": [
-      "rog-swift-pg32uqxr"
-    ],
-    "Displays/ROG Swift Pro PG248QP": [
-      "rog-swift-pro-pg248qp"
-    ],
-    "Displays/TUF Gaming VG27AQML1A": [
-      "asus-tuf-gaming-vg27aqml1a"
-    ],
-    "Displays/ZenScreen Go MB16AWP": [
-      "asus-zenscreen-go-mb16awp"
-    ],
-    "Displays/ZenScreen OLED MQ16AH": [
-      "asus-zenscreen-oled-mq16ah"
-    ],
-    "Gaming PC/ROG Flow X16 (GV601)": [
-      "rog-flow-x16-gv601"
-    ],
-    "Gaming PC/ROG Flow Z13 (GZ301)": [
-      "rog-flow-z13-gz301"
-    ],
-    "Gaming PC/ROG Flow Z13-ACRNM RMT02": [
-      "rog-flow-z13-acrnm-rmt02"
-    ],
-    "Gaming PC/ROG Strix G 16 18": [
-      "rog-strix-g16",
-      "rog-strix-g18"
-    ],
-    "Gaming PC/ROG Strix G17": [
-      "rog-strix-g17"
-    ],
-    "Gaming PC/ROG Strix G35CA": [
-      "rog-strix-g35ca"
-    ],
-    "Gaming PC/ROG Strix Scar 16 18": [
-      "rog-strix-scar-16",
-      "rog-strix-scar-18"
-    ],
-    "Gaming PC/ROG Strix Scar 17 SE (G733)": [
-      "rog-strix-scar-17-se-g733"
-    ],
-    "Gaming PC/ROG Strix XG49WCR": [
-      "rog-strix-xg49wcr"
-    ],
-    "Gaming PC/ROG Zephyrus Duo 16": [
-      "rog-zephyrus-duo-16"
-    ],
-    "Gaming PC/ROG Zephyrus G14 (GA402)": [
-      "rog-zephyrus-g14-ga402"
-    ],
-    "Gaming PC/ROG Zephyrus M16 (GU603)": [
-      "rog-zephyrus-m16-gu603"
-    ],
-    "Gaming PC/TUF Dash F15": [
-      "asus-tuf-dash-f15"
-    ],
-    "Gaming PC/TUF Gaming A15 (FA507)": [
-      "asus-tuf-gaming-a15-fa507"
-    ],
-    "Gaming PC/TUF Gaming A16 Advantage Edition": [
-      "asus-tuf-gaming-a16-advantage-edition"
-    ],
-    "Gaming PC/TUF Gaming A17 (FA707)": [
-      "asus-tuf-gaming-a17-fa707"
-    ],
-    "Gaming PC/TUF Gaming F15, A15": [
-      "asus-tuf-gaming-f15-a15"
-    ],
-    "Graphic Cards/DUAL-RTX3060TI-8GD6X": [
-      "asus-dual-geforce-rtx-3060-ti-8gb-gddr6x"
-    ],
-    "Graphic Cards/DUAL-RTX3060TI-8GD6X-WHITE": [
-      "asus-dual-geforce-rtx-3060-ti-8gb-gddr6x"
-    ],
-    "Graphic Cards/GeForce RTX 4060Ti": [
-      "asus-dual-geforce-rtx-4060-ti-8gb-gddr6",
-      "asus-tuf-gaming-geforce-rtx-4060-ti-8gb-gddr6",
-      "rog-strix-geforce-rtx-4060-ti-8gb-gddr6"
-    ],
-    "Graphic Cards/GeForce RTX 4060Ti/Asus Dual": [
-      "asus-dual-geforce-rtx-4060-ti-8gb-gddr6"
-    ],
-    "Graphic Cards/GeForce RTX 4060Ti/Asus Dual White": [
-      "asus-dual-geforce-rtx-4060-ti-8gb-gddr6"
-    ],
-    "Graphic Cards/GeForce RTX 4060Ti/Asus Tuf": [
-      "asus-tuf-gaming-geforce-rtx-4060-ti-8gb-gddr6"
-    ],
-    "Graphic Cards/GeForce RTX 4060Ti/ROG": [
-      "rog-strix-geforce-rtx-4060-ti-8gb-gddr6"
-    ],
-    "Graphic Cards/NVIDIA GeForce RTX 4070": [
-      "asus-dual-geforce-rtx-4070-12gb-gddr6x",
-      "asus-tuf-gaming-geforce-rtx-4070-12gb-gddr6x",
-      "rog-strix-geforce-rtx-4070-12gb-gddr6x"
-    ],
-    "Graphic Cards/NVIDIA GeForce RTX 4070/Black Dual": [
-      "asus-dual-geforce-rtx-4070-12gb-gddr6x"
-    ],
-    "Graphic Cards/NVIDIA GeForce RTX 4070/Rog": [
-      "rog-strix-geforce-rtx-4070-12gb-gddr6x"
-    ],
-    "Graphic Cards/NVIDIA GeForce RTX 4070/White Dual": [
-      "asus-dual-geforce-rtx-4070-12gb-gddr6x"
-    ],
-    "Graphic Cards/NVIDIA GeForce RTX 4070/tuf": [
-      "asus-tuf-gaming-geforce-rtx-4070-12gb-gddr6x"
-    ],
-    "Graphic Cards/ROG Strix GeForce RTX 4070 Ti": [
-      "rog-strix-geforce-rtx-4070-ti"
-    ],
-    "Graphic Cards/ROG Strix GeForce RTX 4080": [
-      "rog-strix-geforce-rtx-4080"
-    ],
-    "Graphic Cards/ROG Strix GeForce RTX 4090": [
-      "rog-strix-geforce-rtx-4090"
-    ],
-    "Graphic Cards/RTX 4060": [
-      "asus-geforce-rtx-4060-series"
-    ],
-    "Graphic Cards/TUF Gaming GeForce RTX 4080 12GB": [],
-    "Graphic Cards/TUF Gaming RTX 4070 Ti": [
-      "asus-tuf-gaming-geforce-rtx-4070-ti"
-    ],
-    "Graphic Cards/TUF-RTX3060TI-8GD6X-GAMING": [
-      "asus-tuf-gaming-geforce-rtx-3060-ti-8gb-gddr6x"
-    ],
-    "Lifestyle/ROG Archer Backpack 15.6": [
-      "rog-archer-backpack-15-6"
-    ],
-    "Lifestyle/ROG Archer Messenger 14": [
-      "rog-archer-messenger-14"
-    ],
-    "Lifestyle/ROG Gravity Hoodie": [
-      "rog-gravity-hoodie"
-    ],
-    "Lifestyle/ROG Pixel Game": [
-      "rog-pixel-game"
-    ],
-    "Motherboards/PRIME X670E-PRO WIFI": [
-      "prime-x670e-pro-wifi"
-    ],
-    "Motherboards/PRIME Z790-P D4": [
-      "prime-z790-p-d4"
-    ],
-    "Motherboards/ProArt X670E-CREATOR WIFI": [
-      "proart-x670e-creator-wifi"
-    ],
-    "Motherboards/ProArt Z790-CREATOR WIFI": [
-      "proart-z790-creator-wifi"
-    ],
-    "Motherboards/ROG CROSSHAIR X670E EXTREME": [
-      "rog-crosshair-x670e-extreme"
-    ],
-    "Motherboards/ROG CROSSHAIR X670E GENE": [
-      "rog-crosshair-x670e-gene"
-    ],
-    "Motherboards/ROG CROSSHAIR X670E HERO": [
-      "rog-crosshair-x670e-hero"
-    ],
-    "Motherboards/ROG MAXIMUS Z790 APEX": [
-      "rog-maximus-z790-apex"
-    ],
-    "Motherboards/ROG MAXIMUS Z790 EXTREME": [
-      "rog-maximus-z790-extreme"
-    ],
-    "Motherboards/ROG STRIX X670E-A GAMING WIFI": [
-      "rog-strix-x670e-a-gaming-wifi"
-    ],
-    "Motherboards/ROG STRIX X670E-E GAMING WIFI": [
-      "rog-strix-x670e-e-gaming-wifi"
-    ],
-    "Motherboards/ROG STRIX X670E-F GAMING WIFI": [
-      "rog-strix-x670e-f-gaming-wifi"
-    ],
-    "Motherboards/TUF GAMING X670E-PLUS WIFI": [
-      "tuf-gaming-x670e-plus-wifi"
-    ],
-    "Motherboards/TUF GAMING Z790-PLUS WIFI": [
-      "tuf-gaming-z790-plus-wifi"
-    ],
-    "Networking/ASUS ExpertWiFi EBM68": [
-      "asus-expertwifi-ebm68"
-    ],
-    "Networking/ASUS ExpertWiFi EBR63": [
-      "asus-expertwifi-ebr63"
-    ],
-    "Networking/ASUS RT-BE96U": [
-      "asus-rt-be96u"
-    ],
-    "Networking/ASUS ZenWiFi Hybrid XC5": [
-      "asus-zenwifi-ax-hybrid-xc5"
-    ],
-    "Networking/Mini PC PL64": [
-      "asus-mini-pc-pl64"
-    ],
-    "Networking/ROG Rapture GT-AXE11000": [
-      "rog-rapture-gt-axe11000"
-    ],
-    "Networking/ROG Rapture GT-AXE16000": [
-      "rog-rapture-gt-axe16000"
-    ],
-    "Networking/ROG Rapture GT-BE98": [
-      "rog-rapture-gt-be98"
-    ],
-    "Networking/ROG Rapture GT6": [
-      "rog-rapture-gt6"
-    ],
-    "PSUs/ROG-STRIX 1000G-02": [
-      "rog-strix-1000g-02"
-    ],
-    "PSUs/SFX-L": [
-      "sfx-l-power-supply"
-    ],
-    "PSUs/TUG PSUs": [
-      "tug-psus"
-    ],
-    "Phones/AeroActive Cooler 6": [
-      "rog-aeroactive-cooler-6"
-    ],
-    "Phones/Kunai 3 Gamepad": [
-      "rog-kunai-3-gamepad"
-    ],
-    "Phones/ROG Phone 6": [
-      "rog-phone-6"
-    ],
-    "Phones/ROG Phone 6 Glass Protector": [
-      "rog-phone-6-glass-screen-protector"
-    ],
-    "Phones/ROG Phone 6 Pro": [
-      "rog-phone-6-pro"
-    ],
-    "Phones/Zenfone 9 Midnight Black": [
-      "asus-zenfone-9"
-    ],
-    "Phones/Zenfone 9 Moonlight White": [
-      "asus-zenfone-9"
-    ],
-    "Phones/Zenfone 9 Starry Blue": [
-      "asus-zenfone-9"
-    ],
-    "Phones/Zenfone 9 Sunset Red": [
-      "asus-zenfone-9"
-    ],
-    "ZenScreen/ZenScreen MB16QHG, MB17AHG": [
-      "asus-zenscreen-mb16qhg",
-      "asus-zenscreen-mb17ahg"
-    ]
-  },
-  "usage_note": "Demo catalog. Non-GPU specifications remain illustrative. Graphics card specifications were checked against ASUS pages for the explicitly named retail models. Folder names without complete model suffixes use disclosed demo model selections, not verified identifications of source images. Variants differ only by color or cosmetic artwork finish; hardware differences use separate listings.",
-  "catalog_key_aliases": {
-    "asus-marshmallow-mouse-md100-philip-colbert-edition": [
-      "asus-marshmallow-mouse-md100"
-    ],
-    "asus-marshmallow-mouse-md100-steven-harrington-edition": [
-      "asus-marshmallow-mouse-md100"
-    ],
-    "asus-dual-geforce-rtx-3060-ti-white-edition-8gb-gddr6x": [
-      "asus-dual-geforce-rtx-3060-ti-8gb-gddr6x"
-    ],
-    "asus-geforce-rtx-4060-ti-series": [
-      "asus-dual-geforce-rtx-4060-ti-8gb-gddr6",
-      "asus-tuf-gaming-geforce-rtx-4060-ti-8gb-gddr6",
-      "rog-strix-geforce-rtx-4060-ti-8gb-gddr6"
-    ],
-    "asus-geforce-rtx-4070-series": [
-      "asus-dual-geforce-rtx-4070-12gb-gddr6x",
-      "asus-tuf-gaming-geforce-rtx-4070-12gb-gddr6x",
-      "rog-strix-geforce-rtx-4070-12gb-gddr6x"
-    ],
-    "asus-tuf-gaming-geforce-rtx-4080-12gb": []
-  },
-  "excluded_products": [
-    {
-      "catalog_key": "asus-tuf-gaming-geforce-rtx-4080-12gb",
-      "name": "ASUS TUF Gaming GeForce RTX 4080 12GB",
-      "source_paths": [
-        "Graphic Cards/TUF Gaming GeForce RTX 4080 12GB"
-      ],
-      "reason": "Cancelled before retail launch; no shipped card-specific retail specifications to verify.",
-      "source_url": "https://www.nvidia.com/en-us/geforce/news/12gb-4080-unlaunch/"
-    }
-  ],
-  "variant_policy": {
-    "allowed_axes": [
-      "color"
-    ],
-    "cosmetic_finish_note": "Artist artwork is represented as a color/finish label; no hardware specifications vary by variant.",
-    "separate_listing_for": [
-      "GPU model",
-      "ASUS board/cooler design",
-      "VRAM capacity",
-      "OC versus non-OC edition",
-      "hardware revision"
-    ],
-    "variant_fields": [
-      "variant_key",
-      "color",
-      "model (when verified)",
-      "source_paths"
-    ],
-    "empty_variants": "Products without documented color choices use an empty variants array."
-  },
-  "graphics_card_model_selections": [
-    {
-      "catalog_key": "asus-dual-geforce-rtx-4060-ti-8gb-gddr6",
-      "selected_model": "DUAL-RTX4060TI-8G",
-      "reason": "Exact suffix not provided by source folder. This real non-OC retail model is selected for the demo; this does not identify the model pictured in the source images."
-    },
-    {
-      "catalog_key": "asus-tuf-gaming-geforce-rtx-4060-ti-8gb-gddr6",
-      "selected_model": "TUF-RTX4060TI-8G-GAMING",
-      "reason": "Exact suffix not provided by source folder. This real non-OC retail model is selected for the demo; this does not identify the model pictured in the source images."
-    },
-    {
-      "catalog_key": "rog-strix-geforce-rtx-4060-ti-8gb-gddr6",
-      "selected_model": "ROG-STRIX-RTX4060TI-8G-GAMING",
-      "reason": "Exact suffix not provided by source folder. This real non-OC retail model is selected for the demo; this does not identify the model pictured in the source images."
-    },
-    {
-      "catalog_key": "asus-dual-geforce-rtx-4070-12gb-gddr6x",
-      "selected_model": "DUAL-RTX4070-12G",
-      "reason": "Exact suffix not provided by source folder. This real non-OC retail model is selected for the demo; this does not identify the model pictured in the source images."
-    },
-    {
-      "catalog_key": "asus-tuf-gaming-geforce-rtx-4070-12gb-gddr6x",
-      "selected_model": "TUF-RTX4070-12G-GAMING",
-      "reason": "Exact suffix not provided by source folder. This real non-OC retail model is selected for the demo; this does not identify the model pictured in the source images."
-    },
-    {
-      "catalog_key": "rog-strix-geforce-rtx-4070-12gb-gddr6x",
-      "selected_model": "ROG-STRIX-RTX4070-12G-GAMING",
-      "reason": "Exact suffix not provided by source folder. This real non-OC retail model is selected for the demo; this does not identify the model pictured in the source images."
-    },
-    {
-      "catalog_key": "rog-strix-geforce-rtx-4070-ti",
-      "selected_model": "ROG-STRIX-RTX4070TI-12G-GAMING",
-      "reason": "Exact suffix not provided by source folder. This real non-OC retail model is selected for the demo; this does not identify the model pictured in the source images."
-    },
-    {
-      "catalog_key": "rog-strix-geforce-rtx-4080",
-      "selected_model": "ROG-STRIX-RTX4080-16G-GAMING",
-      "reason": "Exact suffix not provided by source folder. This real non-OC retail model is selected for the demo; this does not identify the model pictured in the source images."
-    },
-    {
-      "catalog_key": "rog-strix-geforce-rtx-4090",
-      "selected_model": "ROG-STRIX-RTX4090-24G-GAMING",
-      "reason": "Exact suffix not provided by source folder. This real non-OC retail model is selected for the demo; this does not identify the model pictured in the source images."
-    },
-    {
-      "catalog_key": "asus-tuf-gaming-geforce-rtx-4070-ti",
-      "selected_model": "TUF-RTX4070TI-12G-GAMING",
-      "reason": "Exact suffix not provided by source folder. This real non-OC retail model is selected for the demo; this does not identify the model pictured in the source images."
-    },
-    {
-      "catalog_key": "asus-geforce-rtx-4060-series",
-      "selected_model": "DUAL-RTX4060-8G",
-      "reason": "Exact suffix not provided by source folder. This real non-OC retail model is selected for the demo; this does not identify the model pictured in the source images."
-    }
-  ],
-  "excluded_record_count": 1
+  ]
 }

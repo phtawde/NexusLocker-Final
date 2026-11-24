@@ -1,14 +1,15 @@
 # Product class
 
 class Product:
-    def __init__(self, id, name, description, category, price, stock, dateAdded):
-        self._id = id
+    def __init__(self, id, name, description, category, price, stock, dateAdded, details=None):
+        self._id = id   
         self._name = name
         self._description = description
         self._category = category
         self._price = price
         self._stock = stock
         self._dateAdded = dateAdded
+        self._details = details or {}
 
     def addStock(self, quantity):
         if type(quantity) is not int:
@@ -58,11 +59,12 @@ class Product:
 
     def getDict(self):
         return {
+            **self._details,
             "id": self._id,
             "name": self._name,
             "description": self._description,
             "category": self._category,
             "price": self._price,
             "stock": self._stock,
-            "dateAdded": self._dateAdded
+            "dateAdded": self._dateAdded,
         }

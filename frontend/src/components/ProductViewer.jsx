@@ -1,75 +1,63 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from "react";
 
 // Discover filenames at build time without eagerly importing public assets.
 const imageFiles = Object.keys(
-    import.meta.glob([
-        '/public/assets/product_photos/*/*.jpg',
-        '!/public/assets/product_photos/*/thumbnail.jpg',
-    ])
+  import.meta.glob([
+    "/public/assets/product_photos/*/*.jpg",
+    "!/public/assets/product_photos/*/thumbnail.jpg",
+  ])
 );
 
-const ProductViewer = ({ product }) => {
-    const [images, setImages] = useState([]);
-    const [currentImage, setCurrentImage] = useState(null);
+export default function ProductViewer({ imageFolder, productName }) {
+  const [selectedImage, setSelectedImage] = useState(null);
 
-    useEffect(() => {
-        const folder = `/public/assets/product_photos/${product.id}/`;
+  const folder = `/public/assets/product_photos/${imageFolder}/`;
 
-        const imageUrls = imageFiles
-            .filter((path) => path.startsWith(folder))
-            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-            .map((path) =>
-                `${import.meta.env.BASE_URL}${path.slice('/public/'.length)}`
-            );
+  const images = imageFolder
+    ? imageFiles
+        .filter((path) => path.startsWith(folder))
+        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+        .map((path) => {
+          const relativePath = path
+            .slice("/public/".length)
+            .split("/")
+            .map(encodeURIComponent)
+            .join("/");
 
-        setImages(imageUrls);
-        setCurrentImage(imageUrls[0] ?? null);
-    }, [product.id]);
+          return `${import.meta.env.BASE_URL}${relativePath}`;
+        })
+    : [];
 
-    return (
-        <div className="product-details-container">
-            <div className="product-photos">
-                <div className="preview-window">
-                    {currentImage && (
-                        <img
-                            src={currentImage}
-                            alt="Active Product View"
-                            style={{
-                                width: '100%',
-                                height: 'auto',
-                                objectFit: 'contain',
-                            }}
-                        />
-                    )}
-                </div>
+  const currentImage = images.includes(selectedImage)
+    ? selectedImage
+    : images[0] ?? null;
 
-                <div className="photo-selector">
-                    {images.map((img, index) => (
-                        <img
-                            key={img}
-                            src={img}
-                            alt={`Thumbnail ${index + 1}`}
-                            onMouseEnter={() => setCurrentImage(img)}
-                            style={{
-                                width: '80px',
-                                height: '80px',
-                                cursor: 'pointer',
-                                border: currentImage === img
-                                    ? '2px solid #0057e7'
-                                    : '1px solid #ccc',
-                                boxSizing: 'border-box',
-                                objectFit: 'cover',
-                            }}
-                        />
-                    ))}
-                </div>
-            </div>
-        <div className="product-info">
-            <h3>{product.name}</h3>
-            <p>{product.description}</p>
-        </div>
-        </div>
-    );
-};
+  return (
+    <div className="product-photos">
+      <div className="preview-window">
+        {currentImage ? (
+          <img src={currentImage} alt={productName} />
+        ) : (
+          <p>No images available.</p>
+        )}
+      </div>
 
-export default ProductViewer;
+      <div className="photo-selector">
+        {images.map((image, index) => (
+          <button
+            key={image}
+            type="button"
+            className="photo-thumbnail"
+            aria-label={`View photo ${index + 1} of ${productName}`}
+            aria-pressed={currentImage === image}
+            onMouseEnter={() => setSelectedImage(image)}
+            onFocus={() => setSelectedImage(image)}
+            onClick={() => setSelectedImage(image)}
+          >
+            <img src={image} alt="" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

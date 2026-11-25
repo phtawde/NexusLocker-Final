@@ -4,21 +4,55 @@ import ProductViewer from "../components/ProductViewer";
 import Navbar from "../components/Navbar";
 import { apiRequest } from "../services/api.js";
 
+function getThumbnailUrl(folder) {
+  return `${import.meta.env.BASE_URL}assets/product_photos/${encodeURIComponent(folder)}/thumbnail.jpg`;
+}
+
+function formatSpecLabel(label) {
+  return label.replace(/_/g, " ");
+}
+
+function formatSpecValue(value) {
+  if (value === null || value === undefined) return "—";
+
+  if (typeof value === "boolean") {
+    return value ? "Yes" : "No";
+  }
+
+  if (Array.isArray(value)) {
+    return value.map(formatSpecValue).join(", ");
+  }
+
+  if (typeof value === "object") {
+    return Object.entries(value)
+      .map(
+        ([key, item]) =>
+          `${formatSpecLabel(key)}: ${formatSpecValue(item)}`
+      )
+      .join("; ");
+  }
+
+  return String(value);
+}
+
 export default function Product() {
-  const { id } = useParams();
+  const { catalogKey } = useParams();
 
   const [product, setProduct] = useState(null);
+  const [selectedVariantKey, setSelectedVariantKey] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Load the product whenever the catalog key changes.
   useEffect(() => {
     let active = true;
 
     setLoading(true);
     setError("");
     setProduct(null);
+    setSelectedVariantKey(null);
 
-    apiRequest(`/products/${id}`)
+    apiRequest(`/products/${encodeURIComponent(catalogKey)}`)
       .then((data) => {
         if (active) setProduct(data);
       })
@@ -32,7 +66,24 @@ export default function Product() {
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [catalogKey]);
+
+  // Only include color variants with a photo folder.
+  const colorVariants = (product?.variants ?? []).filter(
+    (variant) => variant.color && variant.source_paths?.[0]
+  );
+
+  // Default to the first available color.
+  const selectedVariant =
+    colorVariants.find(
+      (variant) => variant.variant_key === selectedVariantKey
+    ) ??
+    colorVariants[0] ??
+    null;
+
+  const imageFolder =
+    selectedVariant?.source_paths?.[0] ??
+    product?.source_paths?.[0];
 
   return (
     <div>
@@ -46,7 +97,80 @@ export default function Product() {
         <p>Product not found.</p>
       ) : (
         <main className="main-content product-page">
-          <ProductViewer product={product} />
+          <div className="product-details-container">
+            <ProductViewer
+              key={`${catalogKey}:${imageFolder ?? ""}`}
+              imageFolder={imageFolder}
+              productName={product.name}
+            />
+
+            <div className="product-info">
+              <h1>{product.name}</h1>
+
+              <section className="product-about">
+                <p>{product.description}</p>
+              </section>
+
+              {/* Show color selection only for multiple colors. */}
+              {colorVariants.length > 1 && (
+                <fieldset className="product-color-selector">
+                  <legend>
+                    Color: <strong>{selectedVariant.color}</strong>
+                  </legend>
+
+                  <div className="product-color-options">
+                    {colorVariants.map((variant) => (
+                      <button
+                        key={variant.variant_key}
+                        type="button"
+                        className="product-color-option"
+                        aria-label={`Select ${variant.color}`}
+                        aria-pressed={
+                          selectedVariant.variant_key === variant.variant_key
+                        }
+                        onClick={() =>
+                          setSelectedVariantKey(variant.variant_key)
+                        }
+                      >
+                        <img
+                          src={getThumbnailUrl(variant.source_paths[0])}
+                          alt=""
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+
+              <section className="product-about">
+                <h2>About this product</h2>
+                <ul className="product-bullets">
+                  {(product.bullet_points ?? []).map((bullet, index) => (
+                    <li key={index}>{bullet}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="product-about">
+                <h2 style={{marginBottom:"1.25rem"}}>Product Specifications</h2>
+
+                <table className="product-specifications">
+                  <tbody>
+                    {Object.entries(product.specs ?? {}).map(
+                      ([key, value]) => (
+                        <tr key={key}>
+                          <th scope="row">
+                            {formatSpecLabel(key)}
+                          </th>
+                          <td>{formatSpecValue(value)}</td>
+                        </tr>
+                      )
+                    )}
+                  </tbody>
+                </table>
+              </section>
+            </div>
+          </div>
 
           <aside className="product-checkout-container">
             <h1>

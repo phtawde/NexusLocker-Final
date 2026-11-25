@@ -3,16 +3,32 @@
 #              database
 # Author: Prashant Tawde, Seth Vruvides
 
-from backend.repositories.product_repo import getMetadata
-from backend.repositories.product_repo import search, getAll, getById, getMetadata
-from backend.errors import InvalidSearchFieldError, ProductNotFoundError
+from backend.repositories.product_repo import (
+    search,
+    getAll,
+    getById,
+    getByCatalogKey
+)
 
+from backend.clients.meilisearch_client import products_index as productsIndex
+from backend.errors import InvalidSearchFieldError, ProductNotFoundError
+from meilisearch.errors import MeilisearchApiError, MeilisearchCommunicationError
 
 def searchProducts(field, query):
 
     # Validate search fields and call repo function "search"
 
-    productColumns = ["product_id", "name", "description", "price", "stock", "dateAdded"]
+    productColumns = {
+        "product_id",
+        "catalog_key",
+        "name",
+        "description",
+        "category",
+        "price_cents",
+        "stock",
+        "date_added",
+        "dateAdded",
+    }
 
     if field not in productColumns:
         raise InvalidSearchFieldError(field)
@@ -27,6 +43,10 @@ def getProductById(productId):
 
     return product
 
+def getProductBySlug(catalogKey):
+    key = getByCatalogKey(catalogKey)
+    return key
+
 def getLatestProducts(count):
 
     # Sort product by add date and then get the first "count" from the product list
@@ -40,7 +60,8 @@ def getLatestProducts(count):
     products = getAll()
 
     products.sort(
-        key=lambda product: product.getDateAdded(), reverse=True
+        key=lambda product: product.getDateAdded(),
+        reverse=True
     )
 
     return products[:count]
@@ -54,13 +75,12 @@ def getAllProducts():
 
     return products 
 
-def getProductDetails(product_id):
-    product = getById(product_id)
+def _sqlSearch(query):
 
-    details = product.getDict()
-    details.update(getMetadata(product_id))
+    result = [product.getDict()
+              for product in searchProducts("name", query)[:20]]
 
-    return details
+    return result
 
 def searchCatalog(query):
     query = query.strip()
@@ -68,8 +88,12 @@ def searchCatalog(query):
     if not query:
         return []
 
-    results = products_index.search(query, {"limit": 20})
+    try:
+        results = productsIndex.search(query, {"limit": 20})
 
+    except Exception:
+        return _sqlSearch(query)
+    
     products = []
 
     for hit in results["hits"]:
@@ -80,3 +104,5 @@ def searchCatalog(query):
             continue
 
         products.append(product.getDict())
+
+    return products

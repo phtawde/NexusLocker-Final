@@ -5,7 +5,7 @@ import { apiRequest } from "../services/api.js";
 import Navbar from "../components/Navbar";
 import ProductCard from "../components/ProductCard";
 
-// App.jsx routes "nexuslocker.com/products" to the Products function 
+// App.jsx routes "nexuslocker.com/products" to the Products function
 
 export default function Products() {
 
@@ -19,10 +19,24 @@ export default function Products() {
   // Execute sequence of events when page is requested
 
   useEffect(() => {
+    let active = true;
+
     apiRequest("/products")
-    .then(setProducts)
-    .catch((err) => setError(err.message))
-    .finally(() => setLoading(false));
+      .then((data) => {
+        if (active) setProducts(data);
+      })
+      .catch((err) => {
+        if (active) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    // Ignore request results after leaving the page.
+
+    return () => {
+      active = false;
+    };
   }, []);
 
 
@@ -30,10 +44,10 @@ export default function Products() {
 
   return (
     <section className="products-page">
-      <Navbar/>
+      <Navbar />
       {/*
 
-        Switch Statement in JavaScript
+        Conditional rendering using ternary expressions
 
         {Case 1 ? (
           do something
@@ -42,30 +56,30 @@ export default function Products() {
         ): Case 3 ? (
           do something
         ) : (
-          else 
+          else
         )}
-        
-        Below we use a switch statement to write different things to the
+
+        Below we use ternary expressions to write different things to the
         UI depending on the status of the request.
 
       */}
 
-      {loading ?(
-        <p></p>
-      ): error ? (
-        <p>Error: {error}</p>
-      ): products.length === 0 ? (
+      {loading ? (
+        <p>Loading products...</p>
+      ) : error ? (
+        <p role="alert">Error: {error}</p>
+      ) : products.length === 0 ? (
         <p>No products available.</p>
       ) : (
         <div className="main-content">
-        <div className="product-container">
-          <h1>All Products</h1>
-          <div className="product-grid">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+          <div className="product-container">
+            <h1>All Products</h1>
+            <div className="product-grid">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
           </div>
-        </div>
         </div>
       )}
     </section>

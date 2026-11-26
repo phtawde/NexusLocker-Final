@@ -2,17 +2,33 @@
 # ensuring the front-facing routes never touch the database
 
 from backend.clients.catalog_client import reserveInventory, commitReservation
-
+from services.catalog.backend.services.product_service import getProductById
+from services.orders.backend.models.cart import CartItem, Cart
+import requests
 # Spencer
-def validateCart(Cart):
-
-    # Check cart to validate items, stock and prices
+def validateCart(cart: Cart):
     
+    # Check cart to validate items, stock
     # Checks: Cart contains items; every quantity is valid;
     # every product still exists; enough stock remains; 
-    # totals use current database prices.
+    
+    items = cart.cart_items
+    if not items:
+        raise ValueError("Cart contains no items")
+    
+    for item in items:
+        product_id = item.getId()
+        response = requests.get(f"http://catalog:8000/products/{product_id}")
 
-    return bool
+        if response.status_code == 404:
+            raise ValueError("Product not found")
+
+        response.raise_for_status()
+        product = response.json()
+        
+        if item.getQuantity() > product["stock"] or item.getQuantity() < 1:
+            raise ValueError("Invalid Quantity")
+    return True
 
 # Spencer
 def checkout(email):

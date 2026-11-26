@@ -3,7 +3,7 @@
 from backend.models.order import Order
 
 # Seth
-def addOrder(Cart):
+def addOrder(checkoutId, Cart):
 
     # Insert the passed Cart object's data into a new row in the order table
     

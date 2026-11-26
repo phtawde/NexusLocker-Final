@@ -21,8 +21,8 @@ def validateCart(cart: Cart):
         raise ValueError("Cart contains no items")
     for item in items:
         quantity = item.getQuantity()
-        product_id = item.getId()
-        response = requests.get(f"http://catalog:8000/products/{product_id}")
+        product_id = item.getProductId()
+        response = requests.get(f"http://catalog:8000/api/products/{product_id}", timeout = 10)
 
         if response.status_code == 404:
             raise ValueError("Product not found")
@@ -44,7 +44,7 @@ def checkout(email):
         raise ValueError("Cart not found for user")
 
     validateCart(user_cart)
-    
+
     response = requests.post("http://catalog:8000/reservations")
     response.raise_for_status()
     reservation = response.json()

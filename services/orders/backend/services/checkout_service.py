@@ -44,6 +44,7 @@ def checkout(email):
         raise ValueError("Cart not found for user")
 
     validateCart(user_cart)
+    
     response = requests.post("http://catalog:8000/reservations")
     response.raise_for_status()
     reservation = response.json()

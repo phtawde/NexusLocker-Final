@@ -2,9 +2,10 @@
 # ensuring the front-facing routes never touch the database
 
 import datetime
+from uuid import uuid4
 
-from backend.clients.catalog_client import reserveInventory, commitReservation
 from services.catalog.backend.services.product_service import getProductById
+from services.catalog.backend.services.reservation_service import reserveInventory
 from services.orders.backend.models.cart import CartItem, Cart
 import requests
 from services.orders.backend.repositories.cart_repo import deleteCart, getByEmail
@@ -22,13 +23,8 @@ def validateCart(cart: Cart):
     for item in items:
         quantity = item.getQuantity()
         product_id = item.getProductId()
-        response = requests.get(f"http://catalog:8000/api/products/{product_id}", timeout = 10)
-
-        if response.status_code == 404:
-            raise ValueError("Product not found")
-
-        response.raise_for_status()
-        product = response.json()
+        
+        product = getProductById(product_id)
         
         if quantity > product["stock"] or quantity < 1:
             raise ValueError("Invalid Quantity")
@@ -45,9 +41,8 @@ def checkout(email):
 
     validateCart(user_cart)
 
-    response = requests.post("http://catalog:8000/reservations")
-    response.raise_for_status()
-    reservation = response.json()
+    checkoutId = str(uuid4())
+    reservation = reserveInventory(checkoutId, user_cart.cart_items)
 
     order = addOrder(user_cart)
     deleteCart(user_cart.getId())

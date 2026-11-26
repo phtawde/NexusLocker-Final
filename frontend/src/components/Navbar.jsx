@@ -1,4 +1,7 @@
-// Navbar containing logo, searchbar, and nav links
+// File: Navbar.jsx
+// Description: Navbar component containing the search bar, nav buttons,
+//              and logo home button. Attached to every page except login pages.
+// Author: Prashant Tawde
 
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";

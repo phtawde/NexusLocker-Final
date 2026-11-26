@@ -1,4 +1,7 @@
-// Product card that displays a reusable product summary
+// File: ProductCard.jsx
+// Description: React component that displays a product's thumbnail, name,
+//              and price in a compact card to be used on navigation pages.
+// Author: Prashant Tawde
 
 import { Link } from "react-router-dom";
 

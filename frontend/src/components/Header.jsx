@@ -1,4 +1,8 @@
-// Header to be displayed on Login and Register pages instead of navbar
+// File: Header.jsx
+// Description: React component that is shown in place of the navbar
+//              on the login and registration pages.
+// Author: Prashant Tawde
+
 
 import { Link } from "react-router-dom";
 import "../App.css";

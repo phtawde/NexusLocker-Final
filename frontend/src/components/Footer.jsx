@@ -1,4 +1,9 @@
-// Footer module JSX code to be reused by every page
+// File: Footer.jsx
+// Description: Footer containing project disclaimers to ensure that visitors
+//              know that this isn't a real ecommerce site.
+// Author: Prashant Tawde
+
+// Disclaimer: AI was used to generate the disclaimer text.
 
 export default function Footer() {
   return (

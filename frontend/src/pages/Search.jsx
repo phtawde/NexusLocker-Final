@@ -1,3 +1,8 @@
+// File: Search.jsx
+// Description: React page that displays the products returned by
+//              a search.
+// Author: Prashant Tawde
+
 import Navbar from "../components/Navbar";
 import ProductCard from "../components/ProductCard";
 import { useEffect, useState } from "react";

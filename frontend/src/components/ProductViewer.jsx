@@ -1,6 +1,11 @@
+// File: ProductViewer.jsx
+// Description: React component that displays product photos in a frame
+//              with options to switch between all other photos.
+// Author: Prashant Tawde
+
 import { useState } from "react";
 
-// Discover filenames at build time without eagerly importing public assets.
+// Get product images at build time.
 const imageFiles = Object.keys(
   import.meta.glob([
     "/public/assets/product_photos/*/*.jpg",
@@ -13,6 +18,7 @@ export default function ProductViewer({ imageFolder, productName }) {
 
   const folder = `/public/assets/product_photos/${imageFolder}/`;
 
+  // Build urls for current product's images.
   const images = imageFolder
     ? imageFiles
         .filter((path) => path.startsWith(folder))
@@ -28,6 +34,8 @@ export default function ProductViewer({ imageFolder, productName }) {
         })
     : [];
 
+
+  // Get image to be displayed in the main window.
   const currentImage = images.includes(selectedImage)
     ? selectedImage
     : images[0] ?? null;

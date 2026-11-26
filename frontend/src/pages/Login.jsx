@@ -1,4 +1,7 @@
-// Login page
+// File: Login.jsx
+// Description: React page providing the form to login.
+// Author: Prashant Tawde
+
 
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";

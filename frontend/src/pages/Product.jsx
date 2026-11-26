@@ -1,17 +1,25 @@
+// File: Product.jsx
+// Description: React page for viewing a product's details and adding to cart.
+// Author: Prashant Tawde
+
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import ProductViewer from "../components/ProductViewer";
 import Navbar from "../components/Navbar";
 import { apiRequest } from "../services/api.js";
 
+// Build the url pointing to the product's thumbnail image.
 function getThumbnailUrl(folder) {
   return `${import.meta.env.BASE_URL}assets/product_photos/${encodeURIComponent(folder)}/thumbnail.jpg`;
 }
 
+// Converts stored specs such as 'maximum_dpi' to normal text 'maximum dpi'.
 function formatSpecLabel(label) {
   return label.replace(/_/g, " ");
 }
 
+// Map JSON values to their plaintext formatted versions.
+// Example: true becomes 'Yes'
 function formatSpecValue(value) {
   if (value === null || value === undefined) return "—";
 
@@ -47,11 +55,13 @@ export default function Product() {
   useEffect(() => {
     let active = true;
 
+    // Reset the page.
     setLoading(true);
     setError("");
     setProduct(null);
     setSelectedVariantKey(null);
 
+    // Get the new product.
     apiRequest(`/products/${encodeURIComponent(catalogKey)}`)
       .then((data) => {
         if (active) setProduct(data);

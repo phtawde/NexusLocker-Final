@@ -1,4 +1,7 @@
-// Sign up page
+// File: Register.jsx
+// Description: React page providing the form to register
+//              if a user doesn't already have an account.
+// Author: Prashant Tawde
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";

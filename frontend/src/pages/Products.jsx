@@ -1,4 +1,6 @@
-// Products page that displays all products
+// File: Products.jsx
+// Description: React page for viewing all products available in the catalog.
+// Author: Prashant Tawde
 
 import { useEffect, useState } from "react";
 import { apiRequest } from "../services/api.js";

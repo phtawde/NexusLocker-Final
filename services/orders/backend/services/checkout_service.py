@@ -7,7 +7,6 @@ from uuid import uuid4
 from services.catalog.backend.services.product_service import getProductById
 from services.catalog.backend.services.reservation_service import reserveInventory
 from services.orders.backend.models.cart import CartItem, Cart
-import requests
 from services.orders.backend.repositories.cart_repo import deleteCart, getByEmail
 from services.orders.backend.repositories.order_repo import addOrder
 # Spencer

@@ -18,12 +18,12 @@ def createSession(session, ttl):
     )
 
 def getSession(sessionId):
-    rawValue = redisClient.get(f"sessionId:{sessionId}")
+    rawValue = redisClient.get(f"session:{sessionId}")
 
     if rawValue is None:
         return None
 
-    return Session (
+    return Session(
         sessionId=sessionId,
         email=json.loads(rawValue),
     )

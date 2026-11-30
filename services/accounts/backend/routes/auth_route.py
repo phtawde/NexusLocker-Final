@@ -113,6 +113,16 @@ def current_user():
         request.cookies.get(SESSION_COOKIE_NAME)
     )
 
+    if userSession is None:
+        user = None
+    else: 
+        user = auth.getUserByEmail(userSession.getEmail())
+
+    if user is None:
+        userData = None
+    else: 
+        userData = {"email": user.getEmail(), "isAdmin": bool(user.checkAdmin())}
+
     response = make_response(jsonify({
         "user": {
             "email": userSession.getEmail()

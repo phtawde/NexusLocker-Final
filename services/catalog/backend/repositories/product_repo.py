@@ -8,6 +8,8 @@ from backend.models.product import Product
 from backend.errors import ProductNotFoundError, InvalidSearchFieldError
 from backend.repositories.mongo import products as mongoProducts
 
+import re
+
 # Put columns in the SQL product table in a constant to simplify code
 _SQL_PRODUCT_COLUMNS = """
     product_id,
@@ -188,3 +190,88 @@ def search(field, query):
     products = _retrieveProducts(rows)
 
     return products
+
+def addProduct(name, description, category, price, stock):
+
+    catalogKey = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+    with get_db() as dbConnection:
+        cursor = dbConnection.cursor()
+        baseKey = catalogKey
+        counter = 1
+
+        while True:
+            cursor.execute("SELECT product_id FROM products WHERE catalog_key = ?", (catalogKey,))
+
+            if cursor.fetchone() is None:
+                break
+
+            catalogKey = f"{baseKey} - {counter}"
+            counter += 1
+
+        priceCents = round(price * 100)
+
+        cursor.execute("""
+            INSERT INTO products(
+                name,
+                description,
+                category,
+                price_cents,
+                stock,
+                catalog_key
+                )VALUES (?, ?, ?, ?, ?, ?)
+                """,(
+                    name,
+                    description,
+                    category,
+                    priceCents,
+                    stock,
+                    catalogKey 
+                ))
+
+        productID = cursor.lastrowid
+
+    return getById(productID)
+
+def updateProduct(productId, name, description, category, price, stock):
+
+    priceCents = round(price * 100)
+
+    with get_db() as dbConnection:
+        cursor = dbConnection.cursor()
+
+        cursor.execute("""
+        UPDATE products
+        SET name = ?,
+            description = ?,
+            category = ?,
+            price_cents = ?,
+            stock = ?
+        WHERE product_id = ?
+        """, (
+            name,
+            description,
+            category,
+            priceCents,
+            stock,
+            productId
+        ))
+
+        if cursor.rowcount == 0:
+            raise ProductNotFoundError(productId)
+
+    return getById(productId)
+
+def deleteProduct(productId):
+
+    with get_db() as dbConnection:
+        cursor = dbConnection.cursor()
+
+        cursor.execute("DELETE FROM products WHERE product_id = ?", (productId,))
+
+        if cursor.rowcount == 0:
+            raise ProductNotFoundError(productId)
+
+    return True
+
+    

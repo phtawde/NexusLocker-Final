@@ -17,7 +17,7 @@ def getByEmail(email):
     # then copy the data into a Cart object.
     with get_db() as dbConnection:
         cursor = dbConnection.cursor()
-        cursor.execute("SELECT * FROM carts WHERE email = ?",(email,))
+        cursor.execute("SELECT * FROM carts WHERE user_email = ?",(email,))
 
         row = cursor.fetchone()
 
@@ -28,7 +28,7 @@ def getByEmail(email):
             return None
 
         id = row[0]
-        cursor.execute("SELECT * FROM cart_items WHERE id = ?", (id,))
+        cursor.execute("SELECT * FROM cart_items WHERE cart_id = ?", (id,))
 
         item_rows = cursor.fetchall()
 

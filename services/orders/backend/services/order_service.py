@@ -1,35 +1,25 @@
 # Order-related service functions to bridge api functions to database functions,
 # ensuring the front-facing routes never touch the database
 
-from backend.repositories.cart_repo import getByEmail, updateCart
-from backend.repositories.order_repo import addOrder, getById, updateOrderDb
-from backend.models.cart import Cart
-from backend.models.order import Order
+from services.orders.backend.repositories.order_repo import getByEmail, deleteOrderDb, getById, updateOrderDb
+from services.orders.backend.models.order import Order
 
 # Seth
-def updateOrder(orderId, Order):
+def updateOrder(orderId, order):
 
-    # Call updateOrderDb function in order_repo
-
-    return bool
+    return updateOrderDb(orderId, order)
 
 # Seth
 def deleteOrder(orderId):
 
-    # Call deleteOrder function in order_repo 
-
-    return bool
+    return deleteOrderDb(orderId)
 
 # Seth
 def getOrderById(orderId):
 
-    # Call getById function in order_repo
-
-    return Order
+    return getById(orderId)
 
 # Seth
 def getOrderByCustomer(email):
 
-    # Call getByEmail function in order_repo
-
-    return Order
+    return getByEmail(email)

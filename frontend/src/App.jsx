@@ -10,6 +10,7 @@ import Products from './pages/Products';
 import Register from './pages/Register';
 import Search from './pages/Search';
 import Soon from './pages/Soon';
+import Admin from "./pages/Admin"
 
 function NotFound() {
   return <h1>404 - Page Not Found</h1>;
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/search" element={<Search />} />
           <Route path="/coming-soon" element={<Soon />}/>
+          <Route path="/admin" element={<Admin />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>

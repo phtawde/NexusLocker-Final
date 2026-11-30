@@ -56,3 +56,6 @@ def login(email, password):
         return user
 
     return None
+
+def getUserByEmail(email):
+    return getByEmail(email)

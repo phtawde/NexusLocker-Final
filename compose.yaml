@@ -37,6 +37,8 @@ services:
     command: ["python", "-m", "flask", "--app", "backend.app:app", "run", "--debug", "--host=0.0.0.0", "--port=8000"]
     environment:
       DATABASE_PATH: /data/catalog.db
+      ACCOUNTS_URL: http://accounts:8000
+      CSRF_TRUSTED_ORIGINS: "http://localhost:5173,http://localhost:8080"
       INTERNAL_API_TOKEN: "${INTERNAL_API_TOKEN:?Set INTERNAL_API_TOKEN in .env}"
       MONGO_HOST: mongodb
       MONGO_PORT: "27017"

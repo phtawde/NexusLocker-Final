@@ -106,3 +106,48 @@ def searchCatalog(query):
         products.append(product.getDict())
 
     return products
+
+
+# Validate the basic inventory fields before writing to the repository.
+def _validateProduct(name, description, category, price, stock):
+    from decimal import Decimal, InvalidOperation
+
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("Product name is required")
+    if not isinstance(description, str):
+        raise ValueError("Description must be a string")
+    if not isinstance(category, str) or not category.strip():
+        raise ValueError("Category is required")
+    if type(stock) is not int or not 0 <= stock <= 9223372036854775807:
+        raise ValueError("Stock must be a nonnegative integer")
+
+    try:
+        price = Decimal(str(price))
+    except (InvalidOperation, ValueError):
+        raise ValueError("Price must be a valid number") from None
+    if not price.is_finite() or price < 0:
+        raise ValueError("Price must be finite and nonnegative")
+    cents = price * 100
+    if cents != cents.to_integral_value() or cents > 9223372036854775807:
+        raise ValueError("Price must fit in the database and use whole cents")
+
+    return name.strip(), description.strip(), category.strip(), price, stock
+
+
+def addProduct(name, description, category, price, stock):
+    from backend.repositories import product_repo
+    return product_repo.addProduct(
+        *_validateProduct(name, description, category, price, stock)
+    )
+
+
+def updateProduct(productId, name, description, category, price, stock):
+    from backend.repositories import product_repo
+    return product_repo.updateProduct(
+        productId, *_validateProduct(name, description, category, price, stock)
+    )
+
+
+def deleteProduct(productId):
+    from backend.repositories import product_repo
+    return product_repo.deleteProduct(productId)

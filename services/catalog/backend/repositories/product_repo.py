@@ -195,6 +195,9 @@ def addProduct(name, description, category, price, stock):
 
     catalogKey = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
+    if not catalogKey:
+        raise ValueError("Product name must contain an ASCII letter or digit")
+
     with get_db() as dbConnection:
         cursor = dbConnection.cursor()
         baseKey = catalogKey
@@ -206,7 +209,7 @@ def addProduct(name, description, category, price, stock):
             if cursor.fetchone() is None:
                 break
 
-            catalogKey = f"{baseKey} - {counter}"
+            catalogKey = f"{baseKey}-{counter}"
             counter += 1
 
         priceCents = round(price * 100)

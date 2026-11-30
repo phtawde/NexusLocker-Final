@@ -124,9 +124,7 @@ def current_user():
         userData = {"email": user.getEmail(), "isAdmin": bool(user.checkAdmin())}
 
     response = make_response(jsonify({
-        "user": {
-            "email": userSession.getEmail()
-        } if userSession else None
+        "user": userData
     }), 200)
 
     response.headers["Cache-Control"] = "no-store"

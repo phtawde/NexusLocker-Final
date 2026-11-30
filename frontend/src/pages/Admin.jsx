@@ -29,7 +29,7 @@ export default function Admin(){
         async function initializeAdmin(){
             try{
                 const authData = await apiRequest("/auth/me");
-                if(!authData.use || !authData.user.isAdmin){
+                if(!authData.user || !authData.user.isAdmin){
                     navigate("/login");
                     return;
                 }
@@ -103,7 +103,7 @@ export default function Admin(){
             return;
         }
 
-        const productDate = {
+        const productData = {
             name: form.name.trim(),
             description: form.description.trim(),
             category: form.category.trim(),
@@ -116,7 +116,7 @@ export default function Admin(){
         try{
             if(selectedProduct){
                 await apiRequest(
-                    '/products/${selectedProduct.id}',
+                    `/products/${selectedProduct.id}`,
                 productData,
             "PUT"
         );
@@ -135,8 +135,11 @@ export default function Admin(){
             const updatedProducts = await apiRequest("/products");
 
             setProducts(updatedProducts);
-            handleNewProduct();
+            setSelectedProduct(null);
+            setForm(emptyForm);
         }catch(error){
+            setError(error.message);
+        }finally{
             setSaving(false);
         }
     }
@@ -154,7 +157,7 @@ export default function Admin(){
 
         try{
             await apiRequest(
-                '/products/${productID}',
+                `/products/${productID}`,
                 null,
                 "DELETE"
             );
@@ -187,7 +190,7 @@ export default function Admin(){
     return(
         <div>
             <Header />
-            <div classname = "main-content">
+            <div className = "main-content">
                 <div className = "admin-page">
                     <h2> Admin Dashboard</h2>
                     <h3> Inventory Management</h3>

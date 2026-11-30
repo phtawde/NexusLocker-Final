@@ -1,1 +1,57 @@
 // Spencer
+export default function CartItem({ item, onQuantityChange }) {
+    const { product, quantity, product_id: productId } = item;
+    if (!product) {
+        return null;
+    }
+    
+    const imageLink = imageFolder
+    ? `/assets/product_photos/${encodeURIComponent(imageFolder)}/thumbnail.jpg`
+    : null;
+    const lineTotal = new Intl.NumberFormat(
+        "en-US",
+        {style: "currency", 
+        currency: "USD",
+    }).format(Number(product.price) * quantity);
+
+    return (
+        <article className="cart-item">
+            <div className="cart-item-page">
+                {imageUrl ? (
+                    <img src={imageUrl} alt={product.name} loading="lazy" />
+                ) : (
+                    <span> No image available</span>
+                )}
+            </div>
+
+            <div className = "cart-item-content">
+                <div className="cart-item-summary">
+                    <h2 className="cart-item-title">
+                        
+                        {product.brand && <strong>{product.brand} - </strong>}
+                        {product.name}
+                        </h2>
+                        <p className="cart-item-price">{lineTotal}</p>
+                </div>
+
+                <div className="cart-item-quantity" aria-label="Quantity">
+                    <button
+                        type="button"
+                        aria-label={`Decrease quantity of ${product.name}`}
+                        disabled={!onQuantityChange || quantity <= 1}
+                        onClick={() => onQuantityChange(productId, quantity - 1)}
+                    > - </button>
+                    <span aria-live="polite">{quantity}</span>
+                    <button
+                        type="button"
+                        aria-label={`Increase quantity of ${product.name}`}
+                        disabled={!onQuantityChange}
+                        onClick={() => onQuantityChange(productId, quantity + 1)}
+                    >
+                        +
+                    </button>
+                </div>
+            </div>
+        </article>
+    )
+}

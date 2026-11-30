@@ -4,11 +4,11 @@
 import datetime
 from uuid import uuid4
 
-from services.catalog.backend.services.product_service import getProductById
-from services.catalog.backend.services.reservation_service import reserveInventory
-from services.orders.backend.models.cart import CartItem, Cart
-from services.orders.backend.repositories.cart_repo import deleteCart, getByEmail
-from services.orders.backend.repositories.order_repo import addOrder
+from backend.clients.catalog_client import getProduct, reserveInventory
+from backend.models.cart import Cart
+from backend.repositories.cart_repo import deleteCart, getByEmail
+from backend.repositories.order_repo import addOrder
+
 # Spencer
 def validateCart(cart: Cart):
     
@@ -23,7 +23,7 @@ def validateCart(cart: Cart):
         quantity = item.getQuantity()
         product_id = item.getProductId()
         
-        product = getProductById(product_id)
+        product = getProduct(product_id)
         
         if quantity > product["stock"] or quantity < 1:
             raise ValueError("Invalid Quantity")

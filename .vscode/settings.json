@@ -15,6 +15,9 @@
         "**/package-lock.json": true,
         "**/eslint.config.js": true,
         "**/.env.example": false,
-        "**/nginx.conf": false
+        "**/nginx.conf": false,
+        "**/node_modules": true,
+        "**/__pycache__": true,
+        "**/.pytest_cache": true
     }
 }

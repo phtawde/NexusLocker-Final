@@ -1,4 +1,7 @@
-# API routes for Product related routes
+# File: product_route.py
+# Description: Product API routes exposing the service layer to
+#              REST calls
+# Author: 
 
 from flask import Blueprint, jsonify, request
 from backend.errors import ProductNotFoundError

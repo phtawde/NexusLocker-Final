@@ -131,6 +131,22 @@ services:
       MEILI_ENV: production
     volumes:
       - meilisearch_data:/meili_data
+      
+  orders-worker:
+    build: ./services/orders
+    command: ["python", "-m", "backend.worker"]
+    restart: unless-stopped
+    environment:
+      DATABASE_PATH: /data/orders.db
+      ACCOUNTS_URL: http://accounts:8000
+      CATALOG_URL: http://catalog:8000
+      INTERNAL_API_TOKEN: "${INTERNAL_API_TOKEN:?Set INTERNAL_API_TOKEN in .env}"
+    volumes:
+      - ./services/orders/backend:/app/backend
+      - orders_data:/data
+    depends_on:
+      - orders
+      - catalog
 
 volumes:
   accounts_data:

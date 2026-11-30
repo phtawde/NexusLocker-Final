@@ -65,3 +65,10 @@ class CartItem:
 
     def getQuantity(self):
         return self.quantity
+    
+    def getDict(self):
+        return {
+            "cart_item_id": self.id,
+            "product_id": self.product_id,
+            "quantity": self.quantity,
+        }

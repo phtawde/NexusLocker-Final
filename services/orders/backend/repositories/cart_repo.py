@@ -6,7 +6,7 @@ def initializeCart(email):
     with get_db() as dbConnection:
 
         cursor = dbConnection.cursor()
-        cursor.execute("INSERT INTO carts (email) VALUES (?)",(email,))
+        cursor.execute("INSERT INTO carts (user_email) VALUES (?)",(email,))
 
     # Create an empty cart row in the database assigned to the user's email
     return True

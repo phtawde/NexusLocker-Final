@@ -6,6 +6,7 @@
 import json
 
 from backend.repositories.redis_db import redisClient
+from backend.models.session import Session
 
 
 def createSession(session, ttl):
@@ -17,17 +18,20 @@ def createSession(session, ttl):
     )
 
 def getSession(sessionId):
-    rawValue = redisClient.get(sessionId)
+    rawValue = redisClient.get(f"session:{sessionId}")
 
     if rawValue is None:
         return None
 
-    return json.loads(rawValue)
+    return Session(
+        sessionId=sessionId,
+        email=json.loads(rawValue),
+    )
 
 
 def refreshSession(sessionId, ttl):
-    redisClient.expire(sessionId, ttl)
+    redisClient.expire(f"session:{sessionId}", ttl)
 
 
 def deleteSession(sessionId):
-    redisClient.delete(sessionId)
+    redisClient.delete(f"session:{sessionId}")

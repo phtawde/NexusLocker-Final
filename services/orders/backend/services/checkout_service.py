@@ -1,51 +1,55 @@
 # Checkout-related service functions to bridge api functions to database functions,
 # ensuring the front-facing routes never touch the database
 
-import datetime
-from uuid import uuid4
-
-from backend.clients.catalog_client import getProduct, reserveInventory
+from backend.clients.catalog_client import getProduct, reserveInventory, commitReservation
+from backend.errors import CatalogRequestError, CatalogUnavailableError
 from backend.models.cart import Cart, CartItem
-from backend.repositories.cart_repo import deleteCart, getByEmail, updateCart
-from backend.repositories.order_repo import addOrder
+from backend.repositories.cart_repo import initializeCart, getByEmail, updateCart
+from backend.repositories import order_repo
+
 
 # Spencer
 def validateCart(cart: Cart):
-    
     # Check cart to validate items, stock
     # Checks: Cart contains items; every quantity is valid;
-    # every product still exists; enough stock remains; 
-    
+    # every product still exists; enough stock remains;
     items = cart.getCartItems()
     if not items:
         raise ValueError("Cart contains no items")
+
+    quantities = {}
     for item in items:
+        productId = item.getProductId()
         quantity = item.getQuantity()
-        product_id = item.getProductId()
-        
-        product = getProduct(product_id)
-        
-        if quantity > product["stock"] or quantity < 1:
-            raise ValueError("Invalid Quantity")
+        if type(productId) is not int or productId < 1:
+            raise ValueError("Product ID must be a positive integer")
+        if type(quantity) is not int or quantity < 1:
+            raise ValueError("Quantity must be a positive integer")
+        quantities[productId] = quantities.get(productId, 0) + quantity
+
+    for productId, quantity in quantities.items():
+        product = getProduct(productId)
+        if quantity > product["stock"]:
+            raise ValueError("Item has insufficient stock")
     return True
+
 
 # Spencer
-def checkout(email):
+def checkout(email, idempotencyKey):
     # Get user's cart and checkout out using validateCart and repo functions
     # Checks: User is authenticated by the route; load their cart; validate it;
-    # create order, reduce stock, and clear cart within one transaction.
-    user_cart = getByEmail(email)
-    if not user_cart:
-        raise ValueError("Cart not found for user")
+    # create an order, commit its reservation, and clear the cart.
+    # Reservations validate and deduct stock. Orders saves its own transaction.
+    if not isinstance(idempotencyKey, str) or not 1 <= len(idempotencyKey.strip()) <= 128:
+        raise ValueError("A nonempty Idempotency-Key of at most 128 characters is required")
 
-    validateCart(user_cart)
+    record = order_repo.createOrGetCheckout(email, idempotencyKey.strip())
+    try:
+        return recoverCheckout(record["checkout_id"])
+    except CatalogUnavailableError:
+        # Keep the saved ID: the catalog request may already have succeeded.
+        return getCheckout(record["checkout_id"], email)
 
-    checkoutId = str(uuid4())
-    reservation = reserveInventory(checkoutId, user_cart.getCartItems())
-
-    order = addOrder(user_cart)
-    deleteCart(user_cart.getId())
-    return True
 
 # Spencer
 def addToCart(product, amount, email):
@@ -54,23 +58,76 @@ def addToCart(product, amount, email):
 
     # Checks: Quantity is a positive integer; product exists;
     # combined cart quantity does not exceed stock.
-
     if not product:
-        raise ValueError("Product does not exist") 
+        raise ValueError("Product does not exist")
+    if type(amount) is not int or amount < 1:
+        raise ValueError("Amount must not be less than 1")
+
+    # Catalog HTTP responses are dictionaries. A Product object is also accepted.
+    if isinstance(product, dict):
+        product_id = product.get("id")
+    else:
+        product_id = product.getId()
+    if type(product_id) is not int or product_id < 1:
+        raise ValueError("Product ID must be a positive integer")
 
     user_cart = getByEmail(email)
     if not user_cart:
-        raise ValueError("Cart not found for user")
-    
-    product_id = product.getId()
-    cart_item = CartItem(product_id = product_id, quantity = amount)
-    item_quantity = cart_item.getQuantity()
-    if item_quantity > product.getStock() or item_quantity < 1:
-        raise ValueError("Item has insufficient amount")
+        initializeCart(email)
+        user_cart = getByEmail(email)
 
-    user_cart.addItem(cart_item)
+    existingItem = next((
+        item for item in user_cart.getCartItems()
+        if item.getProductId() == product_id
+    ), None)
+
+    if existingItem is not None:
+        existingItem.updateQuantity(existingItem.getQuantity() + amount)
+    else:
+        cart_item = CartItem(id=None, product_id=product_id, quantity=amount)
+        user_cart.addItem(cart_item)
 
     validateCart(user_cart)
     updateCart(user_cart.getId(), user_cart)
-
     return True
+
+
+def getCheckout(checkoutId, email):
+    record = order_repo.getCheckoutById(checkoutId)
+    if record is None or record["user_email"] != email:
+        return None
+    return _checkoutResult(record)
+
+
+def _checkoutResult(record):
+    return {
+        "checkout_id": record["checkout_id"],
+        "status": record["status"],
+        "order_id": record["order_id"],
+        "error": record["last_error"],
+    }
+
+
+def recoverCheckout(checkoutId):
+    # API retries and the existing worker run this same checkout sequence.
+    with order_repo.processingCheckout(checkoutId) as (connection, record):
+        if record["status"] in {"completed", "failed"}:
+            return _checkoutResult(record)
+        if record["status"] == "release_pending":
+            raise ValueError("Finish cancellation with the previous implementation")
+
+        try:
+            reservation = reserveInventory(checkoutId, record["items"])
+            order_repo.addOrder(
+                checkoutId, record["user_email"], reservation["items"], connection,
+            )
+            commitReservation(checkoutId)
+        except CatalogRequestError as error:
+            if error.statusCode not in {404, 409}:
+                raise
+            # Catalog owns stock/expiration rules and reports rejected holds.
+            order_repo.failCheckout(connection, checkoutId, str(error))
+        else:
+            order_repo.completeCheckout(connection, record)
+
+        return _checkoutResult(order_repo.getCheckoutRecord(connection, checkoutId))

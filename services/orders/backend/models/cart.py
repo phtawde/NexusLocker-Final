@@ -38,7 +38,7 @@ class Cart:
         return self.user_email
 
     def getCartItems(self):
-        return [cartItem.getDict() for cartItem in self.cart_items]
+        return self.cart_items
     
     
 class CartItem:

@@ -7,7 +7,7 @@ import os
 from urllib.parse import quote
 import requests
 
-from errors import CatalogRequestError, CatalogUnavailableError
+from backend.errors import CatalogRequestError, CatalogUnavailableError
 
 
 def _request(method, path, payload=None, internal=True):

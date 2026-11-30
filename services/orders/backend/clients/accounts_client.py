@@ -6,7 +6,7 @@
 import os
 import requests
 
-from errors import AccountsUnavailableError
+from backend.errors import AccountsUnavailableError
 
 
 def getCurrentUser(sessionId):

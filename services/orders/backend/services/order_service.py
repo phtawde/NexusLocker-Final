@@ -1,8 +1,8 @@
 # Order-related service functions to bridge api functions to database functions,
 # ensuring the front-facing routes never touch the database
 
-from services.orders.backend.repositories.order_repo import getByEmail, deleteOrderDb, getById, updateOrderDb
-from services.orders.backend.models.order import Order
+from backend.repositories.order_repo import getByEmail, deleteOrderDb, getById, updateOrderDb
+from backend.models.order import Order
 
 # Seth
 def updateOrder(orderId, order):

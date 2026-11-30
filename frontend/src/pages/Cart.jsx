@@ -1,4 +1,8 @@
-// Spencer
+// File: Cart.jsx
+// Description: Cart page to display a user's cart where they can modify
+//              their chosen products before checkout.
+// Author: Spencer Brekke
+
 import { useState } from "react";
 
 

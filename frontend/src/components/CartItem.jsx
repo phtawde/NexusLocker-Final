@@ -1,4 +1,8 @@
-// Spencer
+// File: CartItem.jsx
+// Description: React component that puts together a cart item's product info so
+//              Cart.jsx can reuse for different cart items.
+// Author: Spencer Brekke
+
 export default function CartItem({ item, onQuantityChange }) {
     const { product, quantity, product_id: productId } = item;
     if (!product) {

@@ -1,4 +1,6 @@
-// React entry root script
+// File: Main.jsx
+// Description: React's entry root script. Contains App.jsx.
+// Author: Prashant Tawde
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

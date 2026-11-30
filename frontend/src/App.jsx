@@ -1,4 +1,6 @@
-// Main react app
+// File: App.jsx
+// Description: React app page that hooks the routes up to the shell.
+// Author: Prashant Tawde
 
 import { Routes, Route } from 'react-router-dom';
 

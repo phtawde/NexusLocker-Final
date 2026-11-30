@@ -1,4 +1,8 @@
-// Rotating single-image banners. Each image links to its product catalog key.
+// File: ProductHero.jsx
+// Description: Rotating hero section that displays the products in bannerSlides.js
+//              and links them to their product pages
+// Author: Prashant Tawde
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 

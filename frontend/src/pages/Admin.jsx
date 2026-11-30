@@ -1,4 +1,7 @@
-// Seth
+// File: Admin.jsx
+// Description: Admin page where products can be added, deleted, modified,
+//              and stock can be updated.
+// Author: Seth Vruvides
 
 import {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";

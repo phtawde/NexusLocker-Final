@@ -1,3 +1,7 @@
+// File: init.js
+// Description: Initialization script for the Mongo database
+// Author: Prashant Tawde
+
 const catalog = db.getSiblingDB("nexus_catalog");
 
 catalog.createUser({

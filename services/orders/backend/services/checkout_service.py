@@ -71,6 +71,6 @@ def addToCart(product, amount, email):
     user_cart.addItem(cart_item)
 
     validateCart(user_cart)
-    updateCart(user_cart.getId, user_cart)
+    updateCart(user_cart.getId(), user_cart)
 
     return True

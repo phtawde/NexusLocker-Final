@@ -1,12 +1,15 @@
 // React to Flask API connection
 
-export async function apiRequest(path, body = null, method = 'GET') {
+export async function apiRequest(path, body = null, method = 'GET', extraHeaders = {}) {
 
   // Method to make calling the Flask API easier throughout react
 
   const response = await fetch(`/api${path}`, {
     method,
-    headers: body ? { 'Content-Type': 'application/json' } : {},
+    headers: {
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+      ...extraHeaders,
+    },
     body: body ? JSON.stringify(body) : null,
   });
 

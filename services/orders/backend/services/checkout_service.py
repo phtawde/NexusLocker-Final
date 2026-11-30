@@ -2,7 +2,7 @@
 # ensuring the front-facing routes never touch the database
 
 from backend.clients.catalog_client import getProduct, reserveInventory, commitReservation
-from backend.errors import CatalogRequestError, CatalogUnavailableError
+from backend.errors import CatalogRequestError, CatalogUnavailableError, ProductNotFoundError
 from backend.models.cart import Cart, CartItem
 from backend.repositories.cart_repo import initializeCart, getByEmail, updateCart
 from backend.repositories import order_repo
@@ -131,3 +131,53 @@ def recoverCheckout(checkoutId):
             order_repo.completeCheckout(connection, record)
 
         return _checkoutResult(order_repo.getCheckoutRecord(connection, checkoutId))
+
+
+# Load current product details for the cart UI.
+def getCart(email):
+    user_cart = getByEmail(email)
+    if user_cart is None:
+        return {"cart_id": None, "cart_items": []}
+
+    items = []
+    for item in user_cart.getCartItems():
+        try:
+            product = getProduct(item.getProductId())
+        except CatalogRequestError as error:
+            if error.statusCode != 404:
+                raise
+            product = None
+        items.append({**item.getDict(), "product": product})
+    return {"cart_id": user_cart.getId(), "cart_items": items}
+
+
+# Set an existing item's total quantity and persist the change.
+def setCartItemQuantity(productId, quantity, email):
+    if type(quantity) is not int or quantity < 1:
+        raise ValueError("Quantity must be a positive integer")
+    user_cart = getByEmail(email)
+    item = next((
+        item for item in user_cart.getCartItems()
+        if item.getProductId() == productId
+    ), None) if user_cart is not None else None
+    if item is None:
+        raise ProductNotFoundError("Product is not in your cart")
+    item.updateQuantity(quantity)
+    validateCart(user_cart)
+    updateCart(user_cart.getId(), user_cart)
+    return True
+
+
+# Removal does not require catalog availability, and may leave an empty cart.
+def removeFromCart(productId, email):
+    user_cart = getByEmail(email)
+    if user_cart is None:
+        return True
+    item = next((
+        item for item in user_cart.getCartItems()
+        if item.getProductId() == productId
+    ), None)
+    if item is not None:
+        user_cart.removeItem(item)
+        updateCart(user_cart.getId(), user_cart)
+    return True

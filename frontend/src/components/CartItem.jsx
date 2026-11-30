@@ -3,6 +3,9 @@
 //              Cart.jsx can reuse for different cart items.
 // Author: Spencer Brekke
 
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
 export default function CartItem({ item, onQuantityChange }) {
     const {
         product,

@@ -10,6 +10,18 @@ export default defineConfig({
     strictPort: true,
 
     proxy: {
+      "/api/cart": {
+        target: "http://orders:8000",
+        changeOrigin: true,
+      },
+      "/api/orders": {
+        target: "http://orders:8000",
+        changeOrigin: true,
+      },
+      "/api/checkout": {
+        target: "http://orders:8000",
+        changeOrigin: true,
+      },
       "/api/auth": {
         target: "http://accounts:8000",
         changeOrigin: true,

@@ -16,17 +16,10 @@ password = os.environ["DEV_SEED_PASSWORD"]
 
 users = [
     (
-        "customer@example.com",
-        "Demo",
-        "Customer",
-        0,
-        generate_password_hash(password),
-    ),
-    (
-        "admin@example.com",
-        "Demo",
+        "admin@nexuslocker.com",
+        "Superuser",
         "Admin",
-        1,
+        0,
         generate_password_hash(password),
     ),
 ]

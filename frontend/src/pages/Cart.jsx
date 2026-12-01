@@ -3,10 +3,10 @@
 //              their chosen products before checkout.
 // Author: Spencer Brekke
 
-import ErrorPopup from "../components/ErrorPopup";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CartItem from "../components/CartItem";
+import ErrorPopup from "../components/ErrorPopup";
 import Navbar from "../components/Navbar";
 import { apiRequest } from "../services/api.js";
 import "../styles/Cart.css";
@@ -16,11 +16,16 @@ const currency = new Intl.NumberFormat("en-US", {
     currency: "USD",
 });
 
-export default function Cart({ onCheckout }) {
+export default function Cart() {
     const navigate = useNavigate();
+    const checkoutKey = useRef(null);
+
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [updating, setUpdating] = useState(false);
+    const [checkingOut, setCheckingOut] = useState(false);
+    const [checkoutPending, setCheckoutPending] = useState(false);
+    const [checkoutMessage, setCheckoutMessage] = useState("");
     const [error, setError] = useState("");
 
     // Load the signed-in user's saved cart when the page opens.
@@ -33,10 +38,15 @@ export default function Cart({ onCheckout }) {
             })
             .catch((err) => {
                 if (!active) return;
+
                 if (err.status === 401) {
-                    navigate("/login", { replace: true, state: { returnTo: "/cart" } });
+                    navigate("/login", {
+                        replace: true,
+                        state: { returnTo: "/cart" },
+                    });
                     return;
                 }
+
                 setError(err.message);
             })
             .finally(() => {
@@ -48,8 +58,21 @@ export default function Cart({ onCheckout }) {
         };
     }, [navigate]);
 
+    const canCheckout =
+        !loading &&
+        !updating &&
+        !checkingOut &&
+        (checkoutPending ||
+            (items.length > 0 && items.every((item) => item.product)));
+
     async function handleQuantityChange(productId, nextQuantity) {
-        if (updating || !Number.isInteger(nextQuantity) || nextQuantity < 1) {
+        if (
+            updating ||
+            checkingOut ||
+            checkoutPending ||
+            !Number.isInteger(nextQuantity) ||
+            nextQuantity < 1
+        ) {
             return;
         }
 
@@ -74,19 +97,77 @@ export default function Cart({ onCheckout }) {
         }
     }
 
+    async function handleCheckout() {
+        if (!canCheckout) return;
+
+        setCheckingOut(true);
+        setCheckoutMessage("");
+        setError("");
+
+        try {
+            // Reuse this key until the server confirms success or failure.
+            checkoutKey.current ??= crypto.randomUUID();
+            setCheckoutPending(true);
+
+            const response = await fetch("/api/checkout", {
+                method: "POST",
+                headers: { "Idempotency-Key": checkoutKey.current },
+            });
+
+            if (response.status === 401) {
+                navigate("/login", {
+                    replace: true,
+                    state: { returnTo: "/cart" },
+                });
+                return;
+            }
+
+            const result = await response.json().catch(() => null);
+
+            if (response.status === 202) {
+                setCheckoutMessage(
+                    "Checkout is still processing. Click Retry Checkout to check the same attempt."
+                );
+                return;
+            }
+
+            if (result?.status === "failed") {
+                checkoutKey.current = null;
+                setCheckoutPending(false);
+            }
+
+            if (!response.ok || result?.status !== "completed") {
+                throw new Error(
+                    result?.error ||
+                        `Checkout could not be confirmed (${response.status}).`
+                );
+            }
+
+            checkoutKey.current = null;
+            setCheckoutPending(false);
+            setCheckoutMessage(`Order #${result.order_id} placed.`);
+
+            try {
+                const cart = await apiRequest("/cart");
+                setItems(cart.cart_items ?? []);
+            } catch {
+                setItems([]);
+                setCheckoutMessage(
+                    `Order #${result.order_id} placed. Refresh to reload your cart.`
+                );
+            }
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setCheckingOut(false);
+        }
+    }
+
     // Add line totals in cents to avoid floating-point rounding errors.
     const totalCents = items.reduce((total, item) => {
         if (!item.product) return total;
         return total + Math.round(Number(item.product.price) * 100) * item.quantity;
     }, 0);
-
-    const canCheckout =
-        !loading &&
-        !updating &&
-        !error &&
-        items.length > 0 &&
-        items.every((item) => item.product) &&
-        typeof onCheckout === "function";
 
     return (
         <div className="cart-screen">
@@ -108,7 +189,11 @@ export default function Cart({ onCheckout }) {
                                 <CartItem
                                     key={item.product_id}
                                     item={item}
-                                    onQuantityChange={updating ? null : handleQuantityChange}
+                                    onQuantityChange={
+                                        updating || checkingOut || checkoutPending
+                                            ? null
+                                            : handleQuantityChange
+                                    }
                                 />
                             ))}
                         </div>
@@ -133,10 +218,16 @@ export default function Cart({ onCheckout }) {
                         type="button"
                         className="cart-checkout-button"
                         disabled={!canCheckout}
-                        onClick={() => onCheckout?.(items)}
+                        onClick={handleCheckout}
                     >
-                        Checkout
+                        {checkingOut
+                            ? "Checking out..."
+                            : checkoutPending
+                              ? "Retry Checkout"
+                              : "Checkout"}
                     </button>
+
+                    {checkoutMessage && <p role="status">{checkoutMessage}</p>}
                 </aside>
             </main>
         </div>

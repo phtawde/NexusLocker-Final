@@ -1,3 +1,4 @@
+import ErrorPopup from "./ErrorPopup";
 import { useState } from "react";
 import { apiRequest } from "../services/api.js";
 
@@ -47,7 +48,7 @@ export default function AddToCartButton({ product }) {
       </button>
 
       {message && <p role="status">{message}</p>}
-      {error && <p className="add-to-cart-error" role="alert">{error}</p>}
+      <ErrorPopup message={error} />
     </div>
   );
 }

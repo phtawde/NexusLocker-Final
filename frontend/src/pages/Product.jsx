@@ -2,6 +2,7 @@
 // Description: React page for viewing a product's details and adding to cart.
 // Author: Prashant Tawde
 
+import ErrorPopup from "../components/ErrorPopup";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import ProductViewer from "../components/ProductViewer";
@@ -103,7 +104,7 @@ export default function Product() {
       {loading ? (
         <p>Loading...</p>
       ) : error ? (
-        <p>Error: {error}</p>
+        <ErrorPopup message={error} />
       ) : !product ? (
         <p>Product not found.</p>
       ) : (

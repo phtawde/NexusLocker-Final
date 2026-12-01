@@ -3,6 +3,7 @@
 // Author: Prashant Tawde
 
 
+import ErrorPopup from "../components/ErrorPopup";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { apiRequest } from "../services/api.js";
@@ -61,7 +62,7 @@ export default function Login() {
               required
             />
 
-            {error && <p role="alert">{error}</p>}
+            <ErrorPopup message={error} />
 
             <button type="submit" disabled={loading}>
               {loading ? "Signing in..." : "Sign in"}

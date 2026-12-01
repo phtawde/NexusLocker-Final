@@ -3,6 +3,7 @@
 //              and logo home button. Attached to every page except login pages.
 // Author: Prashant Tawde
 
+import ErrorPopup from "./ErrorPopup";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api.js";
@@ -139,7 +140,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {authError && <p role="alert">{authError}</p>}
+      <ErrorPopup message={authError} />
     </div>
   );
 }

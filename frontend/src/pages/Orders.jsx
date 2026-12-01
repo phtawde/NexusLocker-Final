@@ -1,5 +1,6 @@
 // Jose
 
+import ErrorPopup from "../components/ErrorPopup";
 import { useEffect, useState } from "react";
 import { apiRequest } from "../services/api.js";
 import Navbar from "../components/Navbar";
@@ -27,7 +28,7 @@ export default function Orders() {
         {loading ? (
           <p>Loading orders...</p>
         ) : error ? (
-          <p>Error: {error}</p>
+          <ErrorPopup message={error} />
         ) : orders.length === 0 ? (
           <p>You haven’t placed any orders yet.</p>
         ) : (

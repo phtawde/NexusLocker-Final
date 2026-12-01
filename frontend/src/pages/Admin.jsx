@@ -3,6 +3,7 @@
 //              and stock can be updated.
 // Author: Seth Vruvides
 
+import ErrorPopup from "../components/ErrorPopup";
 import {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import { apiRequest } from "../services/api.js";
@@ -198,7 +199,7 @@ export default function Admin(){
                     <h2> Admin Dashboard</h2>
                     <h3> Inventory Management</h3>
 
-                    {error && <p role = "alert">{error}</p>}
+                    <ErrorPopup message={error} />
                     {message && <p role = "status">{message}</p>}
                     {/* Inventory Summary */}
                     <div className = "admin-summary">

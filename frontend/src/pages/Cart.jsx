@@ -3,6 +3,7 @@
 //              their chosen products before checkout.
 // Author: Spencer Brekke
 
+import ErrorPopup from "../components/ErrorPopup";
 import { useEffect, useState } from "react";
 import CartItem from "../components/CartItem";
 import Navbar from "../components/Navbar";
@@ -88,7 +89,7 @@ export default function Cart({ onCheckout }) {
                 <section className="cart-items-panel" aria-labelledby="cart-title">
                     <h1 id="cart-title">Your Cart</h1>
 
-                    {error && <p role="alert">{error}</p>}
+                    <ErrorPopup message={error} />
 
                     {loading ? (
                         <p role="status">Loading your cart...</p>

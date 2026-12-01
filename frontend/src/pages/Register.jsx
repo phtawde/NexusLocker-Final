@@ -3,6 +3,7 @@
 //              if a user doesn't already have an account.
 // Author: Prashant Tawde
 
+import ErrorPopup from "../components/ErrorPopup";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api.js";
@@ -114,7 +115,7 @@ export default function Register() {
               required
             />
 
-            {error && <p role="alert">{error}</p>}
+            <ErrorPopup message={error} />
 
             <button type="submit" disabled={loading}>
               {loading ? "Creating account..." : "Create account"}

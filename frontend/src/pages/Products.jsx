@@ -2,6 +2,7 @@
 // Description: React page for viewing all products available in the catalog.
 // Author: Prashant Tawde
 
+import ErrorPopup from "../components/ErrorPopup";
 import { useEffect, useState } from "react";
 import { apiRequest } from "../services/api.js";
 import Navbar from "../components/Navbar";
@@ -69,7 +70,7 @@ export default function Products() {
       {loading ? (
         <p>Loading products...</p>
       ) : error ? (
-        <p role="alert">Error: {error}</p>
+        <ErrorPopup message={error} />
       ) : products.length === 0 ? (
         <p>No products available.</p>
       ) : (

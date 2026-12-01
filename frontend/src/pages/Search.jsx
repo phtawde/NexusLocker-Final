@@ -3,6 +3,7 @@
 //              a search.
 // Author: Prashant Tawde
 
+import ErrorPopup from "../components/ErrorPopup";
 import Navbar from "../components/Navbar";
 import ProductCard from "../components/ProductCard";
 import { useEffect, useState } from "react";
@@ -41,7 +42,7 @@ export default function Search() {
         if (!cancelled) {
           setProducts(data);
         }
-      } catch (err) {
+      } catch {
         if (!cancelled) {
           setError("Unable to load search results.");
         }
@@ -61,7 +62,7 @@ export default function Search() {
 
   if (loading) return <Navbar/>
 
-  if (error) return <p>{error}</p>;
+  if (error) return <><Navbar /><ErrorPopup message={error} /></>;
 
   return (
     <section>

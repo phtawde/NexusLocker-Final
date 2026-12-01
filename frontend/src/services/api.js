@@ -13,10 +13,16 @@ export async function apiRequest(path, body = null, method = 'GET', extraHeaders
     body: body ? JSON.stringify(body) : null,
   });
 
-  const data = await response.json();
+  const data = await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new Error(data.error || 'Failed to fetch');
+    const error = new Error(data?.error || `Request failed (${response.status}).`);
+    error.status = response.status;
+    throw error;
+  }
+
+  if (data === null) {
+    throw new Error('The server returned an unexpected response.');
   }
 
   return data;

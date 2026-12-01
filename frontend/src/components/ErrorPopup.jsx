@@ -1,0 +1,26 @@
+import { useState } from "react";
+import { createPortal } from "react-dom";
+import "../styles/ErrorPopup.css";
+
+function Popup({ message }) {
+  const [dismissed, setDismissed] = useState(false);
+
+  if (dismissed) return null;
+
+  return createPortal(
+    <div className="error-popup">
+      <div role="alert">
+        <strong>Something went wrong</strong>
+        <p>{message}</p>
+      </div>
+      <button type="button" aria-label="Dismiss error" onClick={() => setDismissed(true)}>
+        ×
+      </button>
+    </div>,
+    document.body,
+  );
+}
+
+export default function ErrorPopup({ message }) {
+  return message ? <Popup key={message} message={message} /> : null;
+}

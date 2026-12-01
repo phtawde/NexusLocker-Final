@@ -11,9 +11,8 @@ import Product from './pages/Product';
 import Products from './pages/Products';
 import Register from './pages/Register';
 import Search from './pages/Search';
-import Soon from './pages/Soon';
-import Admin from "./pages/Admin"
-import Cart from "./pages/Cart"
+import Admin from "./pages/Admin";
+import Cart from "./pages/Cart";
 import Orders from './pages/Orders';
 
 function NotFound() {
@@ -34,7 +33,6 @@ export default function App() {
           <Route path="/products" element={<Products />} />
           <Route path="/register" element={<Register />} />
           <Route path="/search" element={<Search />} />
-          <Route path="/coming-soon" element={<Soon />}/>
           <Route path="/admin" element={<Admin />} />
           <Route path="/cart" element={<Cart/>} />
           <Route path="/orders" element={<Orders />} />

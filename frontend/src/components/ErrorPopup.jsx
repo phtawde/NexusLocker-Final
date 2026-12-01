@@ -1,6 +1,6 @@
 // File: ErrorPopup.jsx
 // Description: Show a dismissible error message that closes automatically.
-// Author: NexusLocker project team (individual author unlisted)
+// Author: Prashant Tawde
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";

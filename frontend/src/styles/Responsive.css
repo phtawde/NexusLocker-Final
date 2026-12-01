@@ -66,3 +66,96 @@ Description: Adapt the shared storefront layout to smaller screens.
     .home-page { padding: 0 0.75rem; margin-top: 1rem; }
     .home-hero { border-radius: 0.75rem; }
 }
+@media (max-width: 600px) {
+    .navbar-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "logo actions"
+            "search search";
+        align-items: center;
+        gap: 0.5rem;
+        height: auto;
+        padding-block: 0.5rem;
+    }
+
+    .navbar-content .logo-container {
+        grid-area: logo;
+        justify-self: start;
+        min-width: 0;
+        max-width: 7rem;
+        margin: 0;
+    }
+
+    .navbar-content .logo {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .navbar-content .nav-cluster {
+        grid-area: actions;
+        gap: 0.75rem;
+        margin: 0;
+    }
+
+    .navbar-content .search-container {
+        grid-area: search;
+        min-width: 0;
+        height: 2.75rem;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar-content .logo-container {
+        width: 100%;
+    }
+
+    .navbar-content .account-trigger > div {
+        min-width: 0;
+        max-width: 5rem;
+    }
+
+    .navbar-content .account-trigger h3 {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .navbar-content .search-bar {
+        font-size: 1rem;
+    }
+
+    .home-banner-title {
+        position: static;
+        display: block;
+        width: auto;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .home-banner-arrow {
+        top: 0.5rem;
+        transform: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .navbar-content .nav-cluster,
+    .navbar-content .nav-link {
+        gap: 0.5rem;
+    }
+
+    .navbar-content .nav-link img {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .navbar-content .account-trigger {
+        padding-inline: 0;
+    }
+}

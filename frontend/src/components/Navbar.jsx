@@ -159,9 +159,18 @@ export default function Navbar() {
                 </div>
               </button>
               <div className="account-popup" id={accountPopupId} hidden={!accountOpen}>
+                {user.isAdmin === true && (
+                  <Link
+                    to="/admin"
+                    className="account-menu-item"
+                    onClick={() => setAccountOpen(false)}
+                  >
+                    Admin Settings
+                  </Link>
+                )}
                 <button
                   type="button"
-                  className="account-signout"
+                  className="account-menu-item"
                   onClick={handleLogout}
                   disabled={loggingOut}
                 >
@@ -179,22 +188,13 @@ export default function Navbar() {
             </Link>
           )}
 
-          {user?.isAdmin === true ? (
-            <Link to="/admin" className="nav-link">
-              <div>
-                <p>Admin</p>
-                <h3>Settings</h3>
-              </div>
-            </Link>
-          ) : (
-            <Link to="/orders" className="nav-link">
-              <img src={box} alt="" />
-              <div>
-                <p>Returns &amp;</p>
-                <h3>Orders</h3>
-              </div>
-            </Link>
-          )}
+          <Link to="/orders" className="nav-link">
+            <img src={box} alt="" />
+            <div>
+              <p>Returns &amp;</p>
+              <h3>Orders</h3>
+            </div>
+          </Link>
 
           <Link to="/cart" className="nav-link">
             <img src={cart} alt="Shopping cart" />

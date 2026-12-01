@@ -93,7 +93,8 @@ Description: Style the site navigation and search controls.
     box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
 }
 
-.account-signout {
+.account-menu-item {
+    display: block;
     width: 100%;
     padding: 0.5rem 0.75rem;
     border: 0;
@@ -102,13 +103,14 @@ Description: Style the site navigation and search controls.
     color: #1c2768;
     font: inherit;
     text-align: start;
+    text-decoration: none;
     white-space: nowrap;
 }
 
-.account-signout:enabled {
+.account-menu-item:not(:disabled) {
     cursor: pointer;
 }
 
-.account-signout:enabled:hover {
+.account-menu-item:not(:disabled):hover {
     background: #eef1fa;
 }

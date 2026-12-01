@@ -13,9 +13,10 @@ Description: Lay out product listings and grids.
     margin-top: 4.5rem;
 }
 
-.product-container h1{
-    margin-top:0;
-    margin-left:1rem;
+.product-container h1 {
+    margin-top: 0;
+    margin-left: 1rem;
+    overflow-wrap: anywhere;
 }
 
 .product-grid{

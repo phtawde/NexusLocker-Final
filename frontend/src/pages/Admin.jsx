@@ -249,6 +249,7 @@ export default function Admin(){
                             {products.length === 0 ? (
                                 <p> No products found.</p>
                             ):(
+                                <div className="admin-inventory-table">
                                 <table>
                                     <thead>
                                         <tr>
@@ -289,6 +290,7 @@ export default function Admin(){
                                         ))}
                                     </tbody>
                                 </table>
+                                </div>
                             )}
                     </div>
 

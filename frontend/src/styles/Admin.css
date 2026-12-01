@@ -96,3 +96,7 @@ dialog.admin-form::backdrop {
 .admin-form [role="alert"] {
   color: #842219;
 }
+
+.admin-inventory-table {
+    overflow-x: auto;
+}

@@ -125,7 +125,7 @@ export default function Navbar() {
             </Link>
           )}
 
-          <Link to="/coming-soon" className="nav-link">
+          <Link to="/orders" className="nav-link">
             <img src={box} alt="" />
             <div>
               <p>Returns &</p>

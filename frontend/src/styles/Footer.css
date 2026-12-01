@@ -1,0 +1,28 @@
+/* Footer */
+.footer-container{
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 2rem;
+    padding-bottom: 5rem;
+    background-color: white;
+    margin-top:7rem;
+}
+
+.disclaimers{
+    display: flex;
+    justify-content:center;
+    gap: 4rem;
+}
+
+.disclaimers h2{
+    font-size:1rem;
+}
+
+.disclaimers p{
+    font-size:0.75rem;
+}
+
+.disclaimers li{
+    list-style-type: none;
+}

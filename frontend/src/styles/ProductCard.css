@@ -1,0 +1,27 @@
+/* Product Card */
+.product-card{
+    width: 15rem;
+    border-radius: 0.5rem;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #e2e2e2;
+    overflow: hidden;
+}
+
+.product-card img{
+    width:100%;
+}
+
+.product-card a{
+    text-decoration: none;
+    color:#000000;
+}
+
+.card-details{
+    padding-left:1rem;
+    padding-right:1rem;
+}
+
+.card-details p{
+    height: 2.5rem;
+}

@@ -4,13 +4,14 @@
 
 
 import ErrorPopup from "../components/ErrorPopup";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { apiRequest } from "../services/api.js";
 import Header from "../components/Header";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { state } = useLocation();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,7 +28,12 @@ export default function Login() {
 
     try {
       await apiRequest("/auth/login", { email, password }, "POST");
-      navigate("/");
+      const returnTo = state?.returnTo;
+      if (returnTo === "/cart" || returnTo === "/orders") {
+        navigate(returnTo, { replace: true });
+      } else {
+        navigate("/");
+      }
     } catch (error) {
       setError(error.message);
     } finally {

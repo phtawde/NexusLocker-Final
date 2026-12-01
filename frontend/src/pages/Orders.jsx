@@ -2,21 +2,39 @@
 
 import ErrorPopup from "../components/ErrorPopup";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api.js";
 import Navbar from "../components/Navbar";
 import OrderItem from "../components/OrderItem";
 
 export default function Orders() {
+  const navigate = useNavigate();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    let active = true;
     apiRequest("/orders")
-      .then(setOrders)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
+      .then((data) => {
+        if (active) setOrders(data);
+      })
+      .catch((err) => {
+        if (!active) return;
+        if (err.status === 401) {
+          navigate("/login", { replace: true, state: { returnTo: "/orders" } });
+          return;
+        }
+        setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [navigate]);
 
   return (
     <section className="orders-page">

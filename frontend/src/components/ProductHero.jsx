@@ -58,6 +58,9 @@ export default function ProductHero({ slides }) {
           src={publicUrl(slide.image)}
           alt={slide.alt_text || `View ${slide.catalog_key}`}
           width="1920" height="1000" />
+        {slide.title && (
+          <span className="home-banner-title">{slide.title}</span>
+        )}
       </Link>
 
       {slides.length > 1 && (

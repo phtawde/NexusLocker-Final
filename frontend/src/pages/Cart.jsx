@@ -5,6 +5,7 @@
 
 import ErrorPopup from "../components/ErrorPopup";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import CartItem from "../components/CartItem";
 import Navbar from "../components/Navbar";
 import { apiRequest } from "../services/api.js";
@@ -16,6 +17,7 @@ const currency = new Intl.NumberFormat("en-US", {
 });
 
 export default function Cart({ onCheckout }) {
+    const navigate = useNavigate();
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [updating, setUpdating] = useState(false);
@@ -30,7 +32,12 @@ export default function Cart({ onCheckout }) {
                 if (active) setItems(cart.cart_items ?? []);
             })
             .catch((err) => {
-                if (active) setError(err.message);
+                if (!active) return;
+                if (err.status === 401) {
+                    navigate("/login", { replace: true, state: { returnTo: "/cart" } });
+                    return;
+                }
+                setError(err.message);
             })
             .finally(() => {
                 if (active) setLoading(false);
@@ -39,7 +46,7 @@ export default function Cart({ onCheckout }) {
         return () => {
             active = false;
         };
-    }, []);
+    }, [navigate]);
 
     async function handleQuantityChange(productId, nextQuantity) {
         if (updating || !Number.isInteger(nextQuantity) || nextQuantity < 1) {

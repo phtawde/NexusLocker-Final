@@ -3,39 +3,134 @@
 //              their chosen products before checkout.
 // Author: Spencer Brekke
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CartItem from "../components/CartItem";
+import Navbar from "../components/Navbar";
+import { apiRequest } from "../services/api.js";
+import "../styles/Cart.css";
 
-export default function Cart({ cart_items = [] }) {
-    const [items, setItems] = useState(cart_items);
+const currency = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+});
 
-    function handleQuantityChange(productId, nextQuantity) {
-        if (!Number.isInteger(nextQuantity) || nextQuantity < 1) {
+export default function Cart({ onCheckout }) {
+    const [items, setItems] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [updating, setUpdating] = useState(false);
+    const [error, setError] = useState("");
+
+    // Load the signed-in user's saved cart when the page opens.
+    useEffect(() => {
+        let active = true;
+
+        apiRequest("/cart")
+            .then((cart) => {
+                if (active) setItems(cart.cart_items ?? []);
+            })
+            .catch((err) => {
+                if (active) setError(err.message);
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
+
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    async function handleQuantityChange(productId, nextQuantity) {
+        if (updating || !Number.isInteger(nextQuantity) || nextQuantity < 1) {
             return;
         }
 
-        setItems((currentItems) =>
-            currentItems.map((item) =>
-                item.product_id === productId
-                    ? { ...item, quantity: nextQuantity }
-                    : item
-            )
-        );
+        setUpdating(true);
+        setError("");
+
+        try {
+            // PATCH sets the saved total quantity instead of adding to it.
+            await apiRequest(
+                `/cart/items/${productId}`,
+                { quantity: nextQuantity },
+                "PATCH"
+            );
+
+            // Refresh prices, stock and quantities from the server.
+            const cart = await apiRequest("/cart");
+            setItems(cart.cart_items ?? []);
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setUpdating(false);
+        }
     }
 
+    // Add line totals in cents to avoid floating-point rounding errors.
+    const totalCents = items.reduce((total, item) => {
+        if (!item.product) return total;
+        return total + Math.round(Number(item.product.price) * 100) * item.quantity;
+    }, 0);
+
+    const canCheckout =
+        !loading &&
+        !updating &&
+        !error &&
+        items.length > 0 &&
+        items.every((item) => item.product) &&
+        typeof onCheckout === "function";
+
     return (
-        <main className="cart-page">
-            {items.length === 0 ? (
-                <p>Your cart is empty.</p>
-            ) : (
-                items.map((item) => (
-                    <CartItem
-                        key={item.product_id}
-                        item={item}
-                        onQuantityChange={handleQuantityChange}
-                    />
-                ))
-            )}
-        </main>
+        <div className="cart-screen">
+            <Navbar />
+
+            <main className="cart-page">
+                <section className="cart-items-panel" aria-labelledby="cart-title">
+                    <h1 id="cart-title">Your Cart</h1>
+
+                    {error && <p role="alert">{error}</p>}
+
+                    {loading ? (
+                        <p role="status">Loading your cart...</p>
+                    ) : items.length === 0 ? (
+                        !error && <p className="cart-empty">Your cart is empty.</p>
+                    ) : (
+                        <div className="cart-items" aria-busy={updating}>
+                            {items.map((item) => (
+                                <CartItem
+                                    key={item.product_id}
+                                    item={item}
+                                    onQuantityChange={updating ? null : handleQuantityChange}
+                                />
+                            ))}
+                        </div>
+                    )}
+
+                    {updating && <p role="status">Updating your cart...</p>}
+                </section>
+
+                <aside className="cart-order-summary" aria-labelledby="summary-title">
+                    <h2 id="summary-title">Order Summary</h2>
+
+                    <dl className="cart-total" aria-live="polite">
+                        <dt>Total:</dt>
+                        <dd>
+                            {loading || (error && items.length === 0)
+                                ? "—"
+                                : currency.format(totalCents / 100)}
+                        </dd>
+                    </dl>
+
+                    <button
+                        type="button"
+                        className="cart-checkout-button"
+                        disabled={!canCheckout}
+                        onClick={() => onCheckout?.(items)}
+                    >
+                        Checkout
+                    </button>
+                </aside>
+            </main>
+        </div>
     );
 }

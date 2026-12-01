@@ -133,7 +133,7 @@ export default function Navbar() {
             </div>
           </Link>
 
-          <Link to="/coming-soon" className="nav-link">
+          <Link to="/cart" className="nav-link">
             <img src={cart} alt="Shopping cart" />
           </Link>
         </div>

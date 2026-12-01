@@ -42,7 +42,9 @@
             "Marshmallow Mouse Steven Harrington Edition"
           ]
         }
-      ]
+      ],
+      "price": 39.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-azoth",
@@ -78,7 +80,9 @@
       "compatibility_notes": [
         "Switch type, keycap layout and color depend on the selected SKU."
       ],
-      "variants": []
+      "variants": [],
+      "price": 249.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-cetra-true-wireless",
@@ -107,7 +111,9 @@
       "compatibility_notes": [
         "Battery life varies with settings and use."
       ],
-      "variants": []
+      "variants": [],
+      "price": 99.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-cetra-true-wireless-pro",
@@ -132,7 +138,9 @@
         "water_resistance_rating": "IPX4"
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 199.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-chakram",
@@ -162,7 +170,9 @@
         "weight_without_cable_g": 121.6
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 159.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-delta-s-core",
@@ -190,7 +200,9 @@
         "active_noise_cancellation": false
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 79.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-delta-s-wireless",
@@ -219,7 +231,9 @@
       "compatibility_notes": [
         "Microphone noise cancellation does not mean the headphones have active noise cancellation."
       ],
-      "variants": []
+      "variants": [],
+      "price": 169.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-harpe-ace-aim-lab-edition",
@@ -249,7 +263,9 @@
         "polling_rate_hz": 1000
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 149.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-hone-ace-aim-lab-edition",
@@ -277,7 +293,9 @@
         "base": "Rubber"
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 29.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-flare-ii-a",
@@ -307,7 +325,9 @@
       "compatibility_notes": [
         "ASUS offers different switch and keyboard-layout options. The abbreviated asset folder is treated as the Animate model."
       ],
-      "variants": []
+      "variants": [],
+      "price": 219.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-smarto-mouse-md200",
@@ -341,7 +361,9 @@
         ]
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 49.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenbeam-l2",
@@ -372,7 +394,9 @@
         "LED lumens and ANSI lumens use different measurement conventions.",
         "Streaming box software and included accessories can differ by region or revision."
       ],
-      "variants": []
+      "variants": [],
+      "price": 699,
+      "stock": 100
     },
     {
       "catalog_key": "asus-expertbook-b9-oled-b9403cva",
@@ -405,7 +429,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1699.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-expertcenter-pn42",
@@ -436,7 +462,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 249.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-chromebook-cm34-flip-cm3401",
@@ -467,7 +495,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 499.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-chromebook-cx1-series",
@@ -489,7 +519,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 249.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-chromebook-flip-cx5-cx5601",
@@ -523,7 +555,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 649.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-chromebook-flip-cx5501",
@@ -548,7 +582,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 549.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-chromebook-vibe-cx34-flip-cx3401fba",
@@ -580,7 +616,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 819.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-expertbook-b5-series",
@@ -602,7 +640,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1299.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-expertcenter-d7-sff",
@@ -625,7 +665,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 879.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-expertcenter-e500-g9",
@@ -655,7 +697,9 @@
         "ECC depends on CPU and memory support.",
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1499.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenbook-14x-oled-ux3404",
@@ -701,7 +745,9 @@
             "ASUS Zenbook 14X OLED (UX3404) White"
           ]
         }
-      ]
+      ],
+      "price": 1199.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenbook-pro-16x-oled-ux7602bz",
@@ -738,7 +784,9 @@
       "compatibility_notes": [
         "Verify memory and SSD capacity against the full retail SKU."
       ],
-      "variants": []
+      "variants": [],
+      "price": 2599,
+      "stock": 100
     },
     {
       "catalog_key": "asus-vivobook-13-slate-oled",
@@ -769,7 +817,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 599.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-vivobook-15-oled-x1505z-family",
@@ -800,7 +850,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 599.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-vivobook-16-oled-x1605z-family",
@@ -826,7 +878,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 649.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-vivobook-pro-15x-oled-k6501",
@@ -875,7 +929,9 @@
             "Vivobook Pro 15X OLED (K6501) White"
           ]
         }
-      ]
+      ],
+      "price": 1599.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-vivobook-s-15-oled-bape-edition",
@@ -916,7 +972,9 @@
         "storage_gb": 1000
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 1299.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-vivobook-s-16-flip-oled",
@@ -940,7 +998,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 999.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenbook-14x-oled-space-edition-ux5401zas",
@@ -975,7 +1035,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1999.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenbook-17-fold-oled-ux9702",
@@ -1010,7 +1072,9 @@
         "ssd_tb": 1
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 3499.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenbook-pro-14-duo-oled-ux8402",
@@ -1050,7 +1114,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1999.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenbook-pro-15-flip-oled-up6502",
@@ -1084,7 +1150,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1199.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenbook-pro-17-um6702",
@@ -1111,7 +1179,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 999.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenbook-s-13-oled",
@@ -1150,7 +1220,9 @@
             "Zenbook S 13 OLED Grey"
           ]
         }
-      ]
+      ],
+      "price": 1399.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-proart-station-pd5-pd500te",
@@ -1176,7 +1248,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 2699.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-g13ch",
@@ -1202,7 +1276,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 999.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-g16ch",
@@ -1228,7 +1304,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1399.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-g22ch",
@@ -1251,7 +1329,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1899.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-be24ecsbt",
@@ -1282,7 +1362,9 @@
         "speakers": "2 x 2 W"
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 369,
+      "stock": 100
     },
     {
       "catalog_key": "asus-proart-display-pa279crv",
@@ -1313,7 +1395,9 @@
         "hdr_certification": "VESA DisplayHDR 400"
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 469,
+      "stock": 100
     },
     {
       "catalog_key": "rog-swift-oled-pg49wcd",
@@ -1344,7 +1428,9 @@
         "kvm": true
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 1499.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-proart-display-pa147cdv",
@@ -1378,7 +1464,9 @@
         ]
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 499.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-swift-360hz-pg27aqn",
@@ -1412,7 +1500,9 @@
       "compatibility_notes": [
         "360 Hz requires a compatible DisplayPort DSC connection and supported graphics hardware."
       ],
-      "variants": []
+      "variants": [],
+      "price": 649,
+      "stock": 100
     },
     {
       "catalog_key": "rog-swift-oled-pg27aqdm",
@@ -1446,7 +1536,9 @@
       "compatibility_notes": [
         "HDMI refresh-rate limits differ from DisplayPort; ASUS lists HDMI operation up to 120 Hz."
       ],
-      "variants": []
+      "variants": [],
+      "price": 749,
+      "stock": 100
     },
     {
       "catalog_key": "rog-swift-oled-pg48uq",
@@ -1482,7 +1574,9 @@
       "compatibility_notes": [
         "138 Hz is an overclocked mode; supported timing depends on input and hardware."
       ],
-      "variants": []
+      "variants": [],
+      "price": 999,
+      "stock": 100
     },
     {
       "catalog_key": "rog-swift-pg32uqxr",
@@ -1515,7 +1609,9 @@
         ]
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 999,
+      "stock": 100
     },
     {
       "catalog_key": "rog-swift-pro-pg248qp",
@@ -1550,7 +1646,9 @@
       "compatibility_notes": [
         "540 Hz requires supported hardware and software; ASUS specifies NVIDIA RTX 20-series or newer and a supported Windows version."
       ],
-      "variants": []
+      "variants": [],
+      "price": 899.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-tuf-gaming-vg27aqml1a",
@@ -1586,7 +1684,9 @@
       "compatibility_notes": [
         "Maximum refresh rate depends on connection; HDMI supports lower timings."
       ],
-      "variants": []
+      "variants": [],
+      "price": 399,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenscreen-go-mb16awp",
@@ -1621,7 +1721,9 @@
       "compatibility_notes": [
         "Wireless support depends on the source device and protocol."
       ],
-      "variants": []
+      "variants": [],
+      "price": 449.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenscreen-oled-mq16ah",
@@ -1654,7 +1756,9 @@
         ]
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 399.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-xg49wcr",
@@ -1690,7 +1794,9 @@
       "compatibility_notes": [
         "This input folder contains a monitor, so the category is normalized to Monitors."
       ],
-      "variants": []
+      "variants": [],
+      "price": 799,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenscreen-mb16qhg",
@@ -1723,7 +1829,9 @@
         "weight_kg": 1.2
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 399.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenscreen-mb17ahg",
@@ -1755,7 +1863,9 @@
         "weight_kg": 1.29
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 349.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-flow-x16-gv601",
@@ -1779,7 +1889,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1949.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-flow-z13-gz301",
@@ -1803,7 +1915,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1799.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-flow-z13-acrnm-rmt02",
@@ -1838,7 +1952,9 @@
         }
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 2499.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-g18",
@@ -1861,7 +1977,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 2099.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-g17",
@@ -1885,7 +2003,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1799.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-g35ca",
@@ -1911,7 +2031,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 2799.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-scar-16",
@@ -1934,7 +2056,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 2899.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-scar-17-se-g733",
@@ -1961,7 +2085,9 @@
       "compatibility_notes": [
         "Verify memory, storage and operating system against the full G733CX SKU."
       ],
-      "variants": []
+      "variants": [],
+      "price": 3499.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-zephyrus-duo-16",
@@ -1987,7 +2113,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 3499.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-zephyrus-g14-ga402",
@@ -2011,7 +2139,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1649.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-zephyrus-m16-gu603",
@@ -2036,7 +2166,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1949.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-tuf-dash-f15",
@@ -2060,7 +2192,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1099.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-tuf-gaming-a15-fa507",
@@ -2085,7 +2219,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 999.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-tuf-gaming-a17-fa707",
@@ -2110,7 +2246,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1399.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-tuf-gaming-a16-advantage-edition",
@@ -2144,7 +2282,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1079.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-tuf-gaming-f15",
@@ -2169,7 +2309,9 @@
       "compatibility_notes": [
         "The CPU, GPU, display, memory and storage depend on the FX506 or FX507 model and its full SKU."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1099.99,
+      "stock": 100
     },
     {
       "catalog_key": "prime-x670e-pro-wifi",
@@ -2202,7 +2344,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "M.2_2 in PCIe x4 mode disables SATA6G_1 and SATA6G_2."
       ],
-      "variants": []
+      "variants": [],
+      "price": 349.99,
+      "stock": 100
     },
     {
       "catalog_key": "prime-z790-p-d4",
@@ -2234,7 +2378,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "D4 uses DDR4; DDR5 modules are incompatible. Wi-Fi module is sold separately."
       ],
-      "variants": []
+      "variants": [],
+      "price": 199.99,
+      "stock": 100
     },
     {
       "catalog_key": "proart-x670e-creator-wifi",
@@ -2270,7 +2416,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "Consult the manual for expansion-slot and M.2 bandwidth sharing."
       ],
-      "variants": []
+      "variants": [],
+      "price": 499.99,
+      "stock": 100
     },
     {
       "catalog_key": "proart-z790-creator-wifi",
@@ -2306,7 +2454,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "Consult the manual for expansion-slot and M.2 bandwidth sharing."
       ],
-      "variants": []
+      "variants": [],
+      "price": 469,
+      "stock": 100
     },
     {
       "catalog_key": "rog-crosshair-x670e-extreme",
@@ -2336,7 +2486,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "Check board dimensions and expansion-card clearances before choosing a case."
       ],
-      "variants": []
+      "variants": [],
+      "price": 999.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-crosshair-x670e-gene",
@@ -2366,7 +2518,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "Check board dimensions and expansion-card clearances before choosing a case."
       ],
-      "variants": []
+      "variants": [],
+      "price": 599,
+      "stock": 100
     },
     {
       "catalog_key": "rog-crosshair-x670e-hero",
@@ -2396,7 +2550,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "Check board dimensions and expansion-card clearances before choosing a case."
       ],
-      "variants": []
+      "variants": [],
+      "price": 699,
+      "stock": 100
     },
     {
       "catalog_key": "rog-maximus-z790-apex",
@@ -2427,7 +2583,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "Some M.2 sockets require included add-in hardware. PCIe and M.2 lanes may be shared; consult the manual."
       ],
-      "variants": []
+      "variants": [],
+      "price": 699.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-maximus-z790-extreme",
@@ -2458,7 +2616,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "Some M.2 sockets require included add-in hardware. PCIe and M.2 lanes may be shared; consult the manual."
       ],
-      "variants": []
+      "variants": [],
+      "price": 999.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-x670e-a-gaming-wifi",
@@ -2489,7 +2649,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "Review slot sharing and full wireless specifications for the regional revision."
       ],
-      "variants": []
+      "variants": [],
+      "price": 349.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-x670e-e-gaming-wifi",
@@ -2520,7 +2682,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "Review slot sharing and full wireless specifications for the regional revision."
       ],
-      "variants": []
+      "variants": [],
+      "price": 499,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-x670e-f-gaming-wifi",
@@ -2551,7 +2715,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "Review slot sharing and full wireless specifications for the regional revision."
       ],
-      "variants": []
+      "variants": [],
+      "price": 429.99,
+      "stock": 100
     },
     {
       "catalog_key": "tuf-gaming-x670e-plus-wifi",
@@ -2581,7 +2747,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "M.2_2 in PCIe x4 mode disables SATA6G_1 and SATA6G_2."
       ],
-      "variants": []
+      "variants": [],
+      "price": 299.99,
+      "stock": 100
     },
     {
       "catalog_key": "tuf-gaming-z790-plus-wifi",
@@ -2611,7 +2779,9 @@
         "Check the ASUS CPU support list and required BIOS version. Memory speed and PCIe lane availability depend on CPU and configuration; advertised OC speeds are not guaranteed.",
         "This Z790 name refers to the DDR5 model; the D4 model is separate."
       ],
-      "variants": []
+      "variants": [],
+      "price": 259.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-expertwifi-ebm68",
@@ -2653,7 +2823,9 @@
         "Wi-Fi speed classes are theoretical aggregate link rates across bands, not the speed of one device or an internet connection. Actual speed depends on clients, interference, setup and service.",
         "6 GHz and wide-channel availability depend on regional regulations and compatible client hardware."
       ],
-      "variants": []
+      "variants": [],
+      "price": 329.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-expertwifi-ebr63",
@@ -2692,7 +2864,9 @@
         "Wi-Fi speed classes are theoretical aggregate link rates across bands, not the speed of one device or an internet connection. Actual speed depends on clients, interference, setup and service.",
         "6 GHz and wide-channel availability depend on regional regulations and compatible client hardware."
       ],
-      "variants": []
+      "variants": [],
+      "price": 149.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-rt-be96u",
@@ -2736,7 +2910,9 @@
         "Wi-Fi speed classes are theoretical aggregate link rates across bands, not the speed of one device or an internet connection. Actual speed depends on clients, interference, setup and service.",
         "6 GHz and wide-channel availability depend on regional regulations and compatible client hardware."
       ],
-      "variants": []
+      "variants": [],
+      "price": 599.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenwifi-ax-hybrid-xc5",
@@ -2774,7 +2950,9 @@
         "Wi-Fi speed classes are theoretical aggregate link rates across bands, not the speed of one device or an internet connection. Actual speed depends on clients, interference, setup and service.",
         "6 GHz and wide-channel availability depend on regional regulations and compatible client hardware."
       ],
-      "variants": []
+      "variants": [],
+      "price": 279.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-mini-pc-pl64",
@@ -2804,7 +2982,9 @@
       "compatibility_notes": [
         "Verify the full SKU for the processor, graphics, memory, storage and operating system configuration."
       ],
-      "variants": []
+      "variants": [],
+      "price": 549.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-rapture-gt-axe11000",
@@ -2846,7 +3026,9 @@
         "Wi-Fi speed classes are theoretical aggregate link rates across bands, not the speed of one device or an internet connection. Actual speed depends on clients, interference, setup and service.",
         "6 GHz and wide-channel availability depend on regional regulations and compatible client hardware."
       ],
-      "variants": []
+      "variants": [],
+      "price": 329.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-rapture-gt-axe16000",
@@ -2890,7 +3072,9 @@
         "Wi-Fi speed classes are theoretical aggregate link rates across bands, not the speed of one device or an internet connection. Actual speed depends on clients, interference, setup and service.",
         "6 GHz and wide-channel availability depend on regional regulations and compatible client hardware."
       ],
-      "variants": []
+      "variants": [],
+      "price": 449.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-rapture-gt-be98",
@@ -2936,7 +3120,9 @@
         "Wi-Fi speed classes are theoretical aggregate link rates across bands, not the speed of one device or an internet connection. Actual speed depends on clients, interference, setup and service.",
         "6 GHz and wide-channel availability depend on regional regulations and compatible client hardware."
       ],
-      "variants": []
+      "variants": [],
+      "price": 699.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-rapture-gt6",
@@ -2991,7 +3177,9 @@
             "ROG Rapture GT6 White"
           ]
         }
-      ]
+      ],
+      "price": 349.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-archer-backpack-15-6",
@@ -3032,7 +3220,9 @@
       "compatibility_notes": [
         "Confirm device dimensions against the compartment; screen diagonal alone does not guarantee fit."
       ],
-      "variants": []
+      "variants": [],
+      "price": 89.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-archer-messenger-14",
@@ -3061,7 +3251,9 @@
         "product_family": "ROG Archer Messenger 14"
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 149.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-gravity-hoodie",
@@ -3101,7 +3293,9 @@
             "ROG Gravity Hoodie Blue"
           ]
         }
-      ]
+      ],
+      "price": 69.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-pixel-game",
@@ -3125,7 +3319,9 @@
         "hood": "Adjustable"
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 99.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-aeroactive-cooler-6",
@@ -3158,7 +3354,9 @@
       "compatibility_notes": [
         "Check the exact phone model and accessory mounting requirements before purchase."
       ],
-      "variants": []
+      "variants": [],
+      "price": 89.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-kunai-3-gamepad",
@@ -3187,7 +3385,9 @@
         ]
       },
       "compatibility_notes": [],
-      "variants": []
+      "variants": [],
+      "price": 199.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-phone-6",
@@ -3221,7 +3421,9 @@
       "compatibility_notes": [
         "Carrier bands and cellular compatibility vary by regional SKU."
       ],
-      "variants": []
+      "variants": [],
+      "price": 999.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-phone-6-pro",
@@ -3256,7 +3458,9 @@
       "compatibility_notes": [
         "Carrier bands and cellular compatibility vary by regional SKU."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1299,
+      "stock": 100
     },
     {
       "catalog_key": "rog-phone-6-glass-screen-protector",
@@ -3285,7 +3489,9 @@
       "compatibility_notes": [
         "Confirm handset fit and package contents before purchase."
       ],
-      "variants": []
+      "variants": [],
+      "price": 24.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-zenfone-9",
@@ -3355,7 +3561,9 @@
             "Zenfone 9 Sunset Red"
           ]
         }
-      ]
+      ],
+      "price": 699.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-1000g-02",
@@ -3382,7 +3590,9 @@
       "compatibility_notes": [
         "The folder suffix is treated as an asset label for the ROG-STRIX-1000G. Verify the label and connector requirements for the exact unit."
       ],
-      "variants": []
+      "variants": [],
+      "price": 199.99,
+      "stock": 100
     },
     {
       "catalog_key": "tuf-gaming-power-supply",
@@ -3408,7 +3618,9 @@
       "compatibility_notes": [
         "Check the exact model for wattage, dimensions and GPU power connectors."
       ],
-      "variants": []
+      "variants": [],
+      "price": 129.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-dual-geforce-rtx-3060-ti-8gb-gddr6x",
@@ -3470,7 +3682,9 @@
             "DUAL-RTX3060TI-8GD6X-WHITE"
           ]
         }
-      ]
+      ],
+      "price": 429.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-dual-geforce-rtx-4060-ti-8gb-gddr6",
@@ -3536,7 +3750,9 @@
             "ASUS Dual GeForce RTX 4060Ti White"
           ]
         }
-      ]
+      ],
+      "price": 399.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-tuf-gaming-geforce-rtx-4060-ti-8gb-gddr6",
@@ -3585,7 +3801,9 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": []
+      "variants": [],
+      "price": 429.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-geforce-rtx-4060-ti-8gb-gddr6",
@@ -3634,7 +3852,9 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": []
+      "variants": [],
+      "price": 469.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-dual-geforce-rtx-4070-12gb-gddr6x",
@@ -3700,7 +3920,9 @@
             "ASUS Dual GeForce RTX 4070 White"
           ]
         }
-      ]
+      ],
+      "price": 599.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-tuf-gaming-geforce-rtx-4070-12gb-gddr6x",
@@ -3749,7 +3971,9 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": []
+      "variants": [],
+      "price": 649.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-geforce-rtx-4070-12gb-gddr6x",
@@ -3798,7 +4022,9 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": []
+      "variants": [],
+      "price": 699.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-geforce-rtx-4070-ti",
@@ -3847,7 +4073,9 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": []
+      "variants": [],
+      "price": 949.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-geforce-rtx-4080",
@@ -3896,7 +4124,9 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1499.99,
+      "stock": 100
     },
     {
       "catalog_key": "rog-strix-geforce-rtx-4090",
@@ -3945,7 +4175,9 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": []
+      "variants": [],
+      "price": 1999.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-tuf-gaming-geforce-rtx-4070-ti",
@@ -3994,7 +4226,9 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": []
+      "variants": [],
+      "price": 799.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-geforce-rtx-4060-series",
@@ -4043,7 +4277,9 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": []
+      "variants": [],
+      "price": 299.99,
+      "stock": 100
     },
     {
       "catalog_key": "asus-tuf-gaming-geforce-rtx-3060-ti-8gb-gddr6x",
@@ -4092,7 +4328,9 @@
       "compatibility_notes": [
         "Recommended PSU wattage refers to the complete system; check case clearance and PSU cabling."
       ],
-      "variants": []
+      "variants": [],
+      "price": 459.99,
+      "stock": 100
     }
   ]
 }

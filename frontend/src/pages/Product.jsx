@@ -7,6 +7,7 @@ import { useParams } from "react-router-dom";
 import ProductViewer from "../components/ProductViewer";
 import Navbar from "../components/Navbar";
 import { apiRequest } from "../services/api.js";
+import AddToCartButton from "../components/AddToCartButton";
 
 // Build the url pointing to the product's thumbnail image.
 function getThumbnailUrl(folder) {
@@ -189,6 +190,8 @@ export default function Product() {
                 currency: "USD",
               }).format(product.price)}
             </h1>
+
+            <AddToCartButton product={product} />
           </aside>
         </main>
       )}

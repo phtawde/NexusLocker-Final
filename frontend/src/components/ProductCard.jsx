@@ -4,6 +4,7 @@
 // Author: Prashant Tawde
 
 import { Link } from "react-router-dom";
+import AddToCartButton from "./AddToCartButton";
 
 export default function ProductCard({ product }) {
   if (!product) return null;
@@ -37,6 +38,8 @@ export default function ProductCard({ product }) {
             <h3>${Number(product.price).toFixed(2)}</h3>
           </div>
         </Link>
+
+        <AddToCartButton product={product} />
       </div>
     </article>
   );

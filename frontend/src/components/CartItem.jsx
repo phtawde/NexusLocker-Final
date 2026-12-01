@@ -5,14 +5,42 @@
 
 import { useState } from "react";
 
-export default function CartItem({ item, onQuantityChange }) {
+export default function CartItem({ item, onQuantityChange, onRemove }) {
     const [failedImageUrl, setFailedImageUrl] = useState(null);
     const { product, quantity, product_id: productId } = item;
+
+    const removeButton = (
+        <button
+            type="button"
+            className="cart-item-remove"
+            aria-label={`Remove ${product?.name ?? "unavailable product"} from cart`}
+            disabled={!onRemove}
+            onClick={() => onRemove?.(productId)}
+        >
+            <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            >
+                <path d="M3 6h18" />
+                <path d="M8 6V4h8v2" />
+                <path d="m19 6-1 14H6L5 6" />
+                <path d="M10 11v5" />
+                <path d="M14 11v5" />
+            </svg>
+        </button>
+    );
 
     if (!product) {
         return (
             <article className="cart-item cart-item-unavailable">
                 <p>This product is no longer available.</p>
+                {removeButton}
             </article>
         );
     }
@@ -59,30 +87,38 @@ export default function CartItem({ item, onQuantityChange }) {
                     <p className="cart-item-price">{lineTotal}</p>
                 </div>
 
-                <div
-                    className="cart-item-quantity"
-                    role="group"
-                    aria-label={`Quantity for ${product.name}`}
-                >
-                    <button
-                        type="button"
-                        aria-label={`Decrease quantity of ${product.name}`}
-                        disabled={!onQuantityChange || quantity <= 1}
-                        onClick={() => onQuantityChange(productId, quantity - 1)}
+                <div className="cart-item-controls">
+                    <div
+                        className="cart-item-quantity"
+                        role="group"
+                        aria-label={`Quantity for ${product.name}`}
                     >
-                        −
-                    </button>
+                        <button
+                            type="button"
+                            aria-label={`Decrease quantity of ${product.name}`}
+                            disabled={!onQuantityChange || quantity <= 1}
+                            onClick={() =>
+                                onQuantityChange(productId, quantity - 1)
+                            }
+                        >
+                            −
+                        </button>
 
-                    <span aria-live="polite">{quantity}</span>
+                        <span aria-live="polite">{quantity}</span>
 
-                    <button
-                        type="button"
-                        aria-label={`Increase quantity of ${product.name}`}
-                        disabled={!onQuantityChange || atStockLimit}
-                        onClick={() => onQuantityChange(productId, quantity + 1)}
-                    >
-                        +
-                    </button>
+                        <button
+                            type="button"
+                            aria-label={`Increase quantity of ${product.name}`}
+                            disabled={!onQuantityChange || atStockLimit}
+                            onClick={() =>
+                                onQuantityChange(productId, quantity + 1)
+                            }
+                        >
+                            +
+                        </button>
+                    </div>
+
+                    {removeButton}
                 </div>
             </div>
         </article>

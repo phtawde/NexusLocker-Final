@@ -1,6 +1,6 @@
 # File: test_order_routes.py
 # Description: Exercise cart, checkout, and order HTTP routes.
-# Author: NexusLocker project team (individual author unlisted)
+# Author: Prashant Tawde
 
 import importlib.util
 import os

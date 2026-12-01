@@ -1,6 +1,6 @@
 # File: session_service.py
 # Description: Create, retrieve, and delete login sessions.
-# Author: NexusLocker project team (individual author unlisted)
+# Author: Prashant Tawde
 
 import secrets
 

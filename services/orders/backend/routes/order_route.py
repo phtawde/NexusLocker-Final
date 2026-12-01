@@ -1,7 +1,6 @@
-# Author: NexusLocker project team (individual author unlisted)
-
 # File: order_route.py
 # Description: Retrieve orders belonging to the signed-in user.
+# Author: Prashant Tawde
 
 from flask import Blueprint, g, jsonify
 from backend.services import order_service as service

@@ -1,7 +1,3 @@
--- File: schema.sql
--- Description: Create the SQLite tables and indexes used by the Accounts service.
--- Author: NexusLocker project team (individual author unlisted)
-
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS users (

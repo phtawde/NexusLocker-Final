@@ -1,7 +1,6 @@
-# Author: NexusLocker project team (individual author unlisted)
-
 # File: checkout_route.py
 # Description: Cart and checkout API routes.
+# Author: Prashant Tawde
 
 from flask import Blueprint, g, jsonify, request, url_for
 from backend.services import checkout_service as service

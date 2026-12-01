@@ -1,6 +1,6 @@
 # File: order_repo.py
 # Description: Persist orders and coordinate durable checkout state in SQLite.
-# Author: NexusLocker project team (individual author unlisted)
+# Author: Seth Vruvides, Jose Espitia, Prashant Tawde
 
 # Functions to operate on the Order data in the database
 from contextlib import closing, contextmanager
@@ -13,7 +13,6 @@ from backend.models.order import Order, OrderItem
 from backend.errors import OrderNotFoundError
 
 
-# Seth
 def addOrder(checkoutId, userId, reservationItems, connection):
     # Insert the passed Cart object's data into a new row in the order table
     # Use the saved catalog reservation snapshot for names and prices.
@@ -60,7 +59,6 @@ def _toOrder(connection, row):
     )
 
 
-# Seth
 def getById(orderId):
     # Check the order table in the database for a row with a matching orderId,
     # then copy the data into an Order object.
@@ -73,7 +71,6 @@ def getById(orderId):
             return _toOrder(connection, row)
 
 
-# Seth
 def getByUserId(userId):
     # Check the order table in the database for a row with a matching userId.
     with closing(get_db()) as connection:
@@ -85,7 +82,6 @@ def getByUserId(userId):
             return [_toOrder(connection, row) for row in rows]
 
 
-# Jose
 def updateOrderDb(orderId, order):
     cents = Decimal(str(order.getSubtotal())) * 100
     if not cents.is_finite() or cents < 0 or cents != cents.to_integral_value():
@@ -100,7 +96,6 @@ def updateOrderDb(orderId, order):
             return cursor.rowcount == 1
 
 
-# Jose
 def deleteOrderDb(orderId):
     with closing(get_db()) as connection:
         with connection:

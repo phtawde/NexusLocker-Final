@@ -1,7 +1,7 @@
 # File: product_service.py
 # Description: Get and search products without directly touching the
 #              database
-# Author: Prashant Tawde, Seth Vruvides
+# Author: Seth Vruvides
 
 from backend.repositories.product_repo import (
     search,

@@ -1,6 +1,6 @@
 # File: seed.py
 # Description: Initialize the orders database schema.
-# Author: NexusLocker project team (individual author unlisted)
+# Author: Prashant Tawde
 
 import os
 import sqlite3

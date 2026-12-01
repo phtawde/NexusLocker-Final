@@ -1,6 +1,6 @@
 # File: app.py
 # Description: Configure the Catalog Flask application and register its routes.
-# Author: NexusLocker project team (individual author unlisted)
+# Author: Prashant Tawde
 
 from flask import Flask
 from backend.routes.products_route import products_bp

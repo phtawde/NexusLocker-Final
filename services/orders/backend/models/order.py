@@ -1,6 +1,6 @@
 # File: order.py
 # Description: Represent customer orders and their purchased items.
-# Author: NexusLocker project team (individual author unlisted)
+# Author: Prashant Tawde
 
 # Order Classes
 

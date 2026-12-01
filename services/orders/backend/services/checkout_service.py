@@ -1,6 +1,6 @@
 # File: checkout_service.py
 # Description: Manage cart updates and coordinate inventory reservations during checkout.
-# Author: NexusLocker project team (individual author unlisted)
+# Author: Spencer Brekke
 
 # Checkout-related service functions to bridge api functions to database functions,
 # ensuring the front-facing routes never touch the database

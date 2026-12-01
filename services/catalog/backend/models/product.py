@@ -1,6 +1,6 @@
 # File: product.py
 # Description: Represent product data returned by the catalog.
-# Author: NexusLocker project team (individual author unlisted)
+# Author: Prashant Tawde
 
 # Product class
 

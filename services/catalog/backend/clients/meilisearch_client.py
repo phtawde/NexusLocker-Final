@@ -1,3 +1,7 @@
+# File: meilisearch_client.py
+# Description: Configure the Catalog service connection to Meilisearch.
+# Author: NexusLocker project team (individual author unlisted)
+
 import os
 import meilisearch
 

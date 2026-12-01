@@ -1,3 +1,9 @@
+/*
+File: App.css
+Description: Import the shared page and component styles in cascade order.
+Author: NexusLocker project team (individual author unlisted)
+*/
+
 /* Shared entry point for page and component styles. */
 @import "./styles/Layout.css";
 @import "./styles/Header.css";

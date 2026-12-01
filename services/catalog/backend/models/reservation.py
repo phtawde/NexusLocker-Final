@@ -1,3 +1,7 @@
+# File: reservation.py
+# Description: Represent a stock reservation and its line items.
+# Author: NexusLocker project team (individual author unlisted)
+
 class Reservation:
     def __init__(self, checkoutId, status, expiresAt, items):
         # Store the reservation's identifier, state, expiration, and items.

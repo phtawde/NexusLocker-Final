@@ -1,7 +1,3 @@
-# Minimal admin inventory patch
-
-This patch is based on NewestNexusslocker.zip. Copy the seven files into the matching locations in your project. The ZIP contains changed files only. It preserves Seth's existing comments and page structure.
-
 ## Start the services
 
 From the project root:

@@ -1,3 +1,7 @@
+// File: vite.config.js
+// Description: Configure Vite and route development API requests to backend services.
+// Author: NexusLocker project team (individual author unlisted)
+
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 

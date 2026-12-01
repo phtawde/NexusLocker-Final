@@ -1,3 +1,7 @@
+# File: mongo.py
+# Description: Configure the Catalog service connection to MongoDB.
+# Author: NexusLocker project team (individual author unlisted)
+
 import os
 from pymongo import MongoClient
 

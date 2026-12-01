@@ -1,3 +1,7 @@
+# File: .dockerignore
+# Description: Exclude local files and generated output from the Docker build context.
+# Author: NexusLocker project team (individual author unlisted)
+
 __pycache__/
 *.py[cod]
 .venv/

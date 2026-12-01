@@ -1,3 +1,7 @@
+# File: session_service.py
+# Description: Create, retrieve, and delete login sessions.
+# Author: NexusLocker project team (individual author unlisted)
+
 import secrets
 
 from backend.models.session import Session

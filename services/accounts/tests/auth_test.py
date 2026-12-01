@@ -1,3 +1,7 @@
+# File: auth_test.py
+# Description: Test account registration and login behavior with mocked dependencies.
+# Author: NexusLocker project team (individual author unlisted)
+
 # Basic account tests. Repository calls are mocked: no real database is used.
 import unittest
 from unittest.mock import patch

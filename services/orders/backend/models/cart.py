@@ -1,3 +1,7 @@
+# File: cart.py
+# Description: Represent a customer cart and validate line item quantities.
+# Author: NexusLocker project team (individual author unlisted)
+
 # Cart Classes
 
 class Cart:

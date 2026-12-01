@@ -1,3 +1,7 @@
+# File: order_service.py
+# Description: Provide order lookup and management operations.
+# Author: NexusLocker project team (individual author unlisted)
+
 # Order-related service functions to bridge api functions to database functions,
 # ensuring the front-facing routes never touch the database
 

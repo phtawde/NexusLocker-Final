@@ -1,3 +1,7 @@
+// File: OrderItem.jsx
+// Description: Render an order summary and its purchased items.
+// Author: Jose Espitia
+
 // Jose
 
 export default function OrderItem({ order }) {

@@ -1,3 +1,7 @@
+# File: order_repo.py
+# Description: Persist orders and coordinate durable checkout state in SQLite.
+# Author: NexusLocker project team (individual author unlisted)
+
 # Functions to operate on the Order data in the database
 from contextlib import closing, contextmanager
 from hashlib import sha256

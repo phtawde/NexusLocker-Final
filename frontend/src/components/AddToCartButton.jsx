@@ -1,3 +1,7 @@
+// File: AddToCartButton.jsx
+// Description: Add a product to the cart and display the result.
+// Author: NexusLocker project team (individual author unlisted)
+
 import ErrorPopup from "./ErrorPopup";
 import { useState } from "react";
 import { apiRequest } from "../services/api.js";

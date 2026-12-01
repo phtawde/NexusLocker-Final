@@ -1,3 +1,5 @@
+# Author: NexusLocker project team (individual author unlisted)
+
 # File: checkout_route.py
 # Description: Cart and checkout API routes.
 

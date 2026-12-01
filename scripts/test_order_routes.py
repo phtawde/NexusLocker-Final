@@ -1,3 +1,7 @@
+# File: test_order_routes.py
+# Description: Exercise cart, checkout, and order HTTP routes.
+# Author: NexusLocker project team (individual author unlisted)
+
 import importlib.util
 import os
 import sqlite3

@@ -1,3 +1,7 @@
+// File: api.js
+// Description: Send requests to the storefront API and expose HTTP errors to callers.
+// Author: NexusLocker project team (individual author unlisted)
+
 // React to Flask API connection
 
 export async function apiRequest(path, body = null, method = 'GET', extraHeaders = {}) {

@@ -1,3 +1,7 @@
+# File: seed.py
+# Description: Seed products in SQLite, MongoDB, and the search index.
+# Author: NexusLocker project team (individual author unlisted)
+
 import json
 import os
 import sqlite3

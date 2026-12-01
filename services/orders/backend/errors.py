@@ -1,3 +1,7 @@
+# File: errors.py
+# Description: Define the Orders service error module.
+# Author: NexusLocker project team (individual author unlisted)
+
 
 class ProductError(Exception):
     pass

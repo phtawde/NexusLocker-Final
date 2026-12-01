@@ -1,3 +1,7 @@
+// File: Orders.jsx
+// Description: Load and display the signed-in customer’s order history.
+// Author: Jose Espitia
+
 // Jose
 
 import ErrorPopup from "../components/ErrorPopup";

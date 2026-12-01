@@ -1,3 +1,7 @@
+# File: requirements.txt
+# Description: Declare Python dependencies for the Catalog service.
+# Author: NexusLocker project team (individual author unlisted)
+
 Flask>=3.1,<4
 gunicorn>=23,<27
 Werkzeug>=3.1,<4

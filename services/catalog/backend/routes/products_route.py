@@ -1,7 +1,7 @@
 # File: product_route.py
 # Description: Product API routes exposing the service layer to
 #              REST calls
-# Author: 
+# Author: NexusLocker project team (individual author unlisted)
 
 import os
 import sqlite3

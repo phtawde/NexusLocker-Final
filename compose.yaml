@@ -1,3 +1,6 @@
+# File: compose.yaml
+# Description: Define local services, networking, and persistent volumes.
+
 services:
   accounts:
     build: ./services/accounts

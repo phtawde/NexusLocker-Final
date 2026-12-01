@@ -1,3 +1,9 @@
+/*
+File: Cart.css
+Description: Lay out cart items and the checkout summary.
+Author: NexusLocker project team (individual author unlisted)
+*/
+
 /* Cart page: items on the left and order summary on the right. */
 .cart-page {
     display: grid;

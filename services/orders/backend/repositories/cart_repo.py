@@ -1,3 +1,7 @@
+# File: cart_repo.py
+# Description: Read and update saved carts and cart items in SQLite.
+# Author: NexusLocker project team (individual author unlisted)
+
 # Functions to operate on the Cart data in the database
 from contextlib import closing
 from backend.repositories.db import get_db

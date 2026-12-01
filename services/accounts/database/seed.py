@@ -1,3 +1,7 @@
+# File: seed.py
+# Description: Initialize the accounts database and seed development users.
+# Author: NexusLocker project team (individual author unlisted)
+
 import os
 import sqlite3
 from pathlib import Path

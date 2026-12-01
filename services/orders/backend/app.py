@@ -1,3 +1,7 @@
+# File: app.py
+# Description: Configure the Orders Flask application and register its routes.
+# Author: NexusLocker project team (individual author unlisted)
+
 # Configure shared authentication, origin protection and API errors.
 import os
 import sqlite3

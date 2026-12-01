@@ -1,3 +1,7 @@
+# File: run_tests.py
+# Description: Run the service test suites in separate Python processes.
+# Author: NexusLocker project team (individual author unlisted)
+
 from pathlib import Path
 import subprocess
 import sys

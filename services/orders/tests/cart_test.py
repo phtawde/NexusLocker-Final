@@ -1,3 +1,7 @@
+# File: cart_test.py
+# Description: Test cart item quantity rules.
+# Author: NexusLocker project team (individual author unlisted)
+
 # Basic cart validation tests. No database or other services are needed.
 import unittest
 from backend.models.cart import CartItem

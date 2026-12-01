@@ -1,3 +1,7 @@
+// File: bannerSlides.js
+// Description: Define the images, titles, and product links used by the homepage carousel.
+// Author: NexusLocker project team (individual author unlisted)
+
 // Homepage banners. Add or reorder entries to change the rotation.
 export const bannerSlides = [
   {

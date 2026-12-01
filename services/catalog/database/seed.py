@@ -196,8 +196,8 @@ def main():
         search_documents = []
 
         for product in products:
-            # Only update descriptive fields on existing products.
-            # Their IDs, prices, stock, and dates remain unchanged.
+            # Keep existing IDs, prices, and stock. Override dates only
+            # when the seed data explicitly supplies one.
             with connection:
                 connection.execute("""
                     INSERT INTO products (
@@ -216,7 +216,8 @@ def main():
                     ON CONFLICT(catalog_key) DO UPDATE SET
                         name = excluded.name,
                         description = excluded.description,
-                        category = excluded.category
+                        category = excluded.category,
+                        date_added = COALESCE(?, products.date_added)
                 """, (
                     product["catalog_key"],
                     product["name"],
@@ -224,6 +225,7 @@ def main():
                     product["category"],
                     product["price_cents"],
                     product["stock"],
+                    product["date_added"],
                     product["date_added"],
                 ))
 

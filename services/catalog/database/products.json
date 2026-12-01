@@ -1004,6 +1004,7 @@
     },
     {
       "catalog_key": "asus-zenbook-14x-oled-space-edition-ux5401zas",
+      "dateAdded": "9999-12-31 23:59:59",
       "source_paths": [
         "Zenbook 14X OLED Space Edition (UX5401ZAS)"
       ],
@@ -1470,6 +1471,7 @@
     },
     {
       "catalog_key": "rog-swift-360hz-pg27aqn",
+      "dateAdded": "9999-12-31 23:59:58",
       "source_paths": [
         "ROG Swift 360Hz PG27AQN"
       ],
@@ -1869,6 +1871,7 @@
     },
     {
       "catalog_key": "rog-flow-x16-gv601",
+      "dateAdded": "9999-12-31 23:59:57",
       "source_paths": [
         "ROG Flow X16 (GV601)"
       ],
@@ -2315,6 +2318,7 @@
     },
     {
       "catalog_key": "prime-x670e-pro-wifi",
+      "dateAdded": "9999-12-31 23:59:56",
       "source_paths": [
         "PRIME X670E-PRO WIFI"
       ],

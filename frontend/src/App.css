@@ -16,3 +16,5 @@ Description: Import the shared page and component styles in cascade order.
 @import "./styles/Home.css";
 @import "./styles/AddToCartButton.css";
 @import "./styles/Responsive.css";
+@import "./styles/Orders.css";
+@import "./styles/Admin.css";

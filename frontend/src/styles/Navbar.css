@@ -70,3 +70,45 @@ Description: Style the site navigation and search controls.
     margin:0;
     font-size:0.9rem;
 }
+
+.account-control {
+    position: relative;
+}
+
+.account-trigger {
+    height: 100%;
+    cursor: pointer;
+}
+
+.account-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    z-index: 10;
+    min-width: 8rem;
+    padding: 0.25rem;
+    border: 1px solid #dce1ea;
+    border-radius: 0.5rem;
+    background: white;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
+
+.account-signout {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: #1c2768;
+    font: inherit;
+    text-align: start;
+    white-space: nowrap;
+}
+
+.account-signout:enabled {
+    cursor: pointer;
+}
+
+.account-signout:enabled:hover {
+    background: #eef1fa;
+}

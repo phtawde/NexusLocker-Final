@@ -121,7 +121,12 @@ def current_user():
     if user is None:
         userData = None
     else: 
-        userData = {"user_id": user.getId(), "email": user.getEmail(), "isAdmin": bool(user.checkAdmin())}
+        userData = {
+            "user_id": user.getId(),
+            "email": user.getEmail(),
+            "firstName": user.getName()[0],
+            "isAdmin": bool(user.checkAdmin()),
+        }
 
     response = make_response(jsonify({
         "user": userData

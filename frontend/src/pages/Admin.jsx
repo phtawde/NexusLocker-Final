@@ -4,13 +4,16 @@
 // Author: Seth Vruvides
 
 import ErrorPopup from "../components/ErrorPopup";
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import { apiRequest } from "../services/api.js";
 import Header from "../components/Header";
+import "../styles/Admin.css";
 
 export default function Admin(){
     const navigate = useNavigate();
+    const productDialog = useRef(null);
+    const [formOpen, setFormOpen] = useState(false);
     const [products, setProducts] = useState([]);
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -61,6 +64,11 @@ export default function Admin(){
         }));
     }
 
+    function openProductForm(){
+        productDialog.current.showModal();
+        setFormOpen(true);
+    }
+
     //Select existing product to edit
     function handleEdit(product){
         setSelectedProduct(product);
@@ -75,6 +83,7 @@ export default function Admin(){
 
         setError("");
         setMessage("");
+        openProductForm();
     }
 
     //Clear form to prepare for new product
@@ -83,6 +92,7 @@ export default function Admin(){
         setForm(emptyForm);
         setError("");
         setMessage("");
+        openProductForm();
     }
 
     //Save new product / update existing one
@@ -141,6 +151,7 @@ export default function Admin(){
             setProducts(updatedProducts);
             setSelectedProduct(null);
             setForm(emptyForm);
+            productDialog.current.close();
         }catch(error){
             setError(error.message);
         }finally{
@@ -171,7 +182,8 @@ export default function Admin(){
             setProducts(updatedProducts);
 
             if(selectedProduct?.id === productID){
-                handleNewProduct();
+                setSelectedProduct(null);
+                setForm(emptyForm);
             }
 
             setMessage("Product deleted successfully.");
@@ -184,7 +196,7 @@ export default function Admin(){
         return(
             <div>
                 <Header />
-                <div className = "main-content">
+                <div className = "main-content admin-panel">
                     <p> Loading admin dashboard...</p>
                 </div>
             </div>
@@ -194,12 +206,12 @@ export default function Admin(){
     return(
         <div>
             <Header />
-            <div className = "main-content">
+            <div className = "main-content admin-panel">
                 <div className = "admin-page">
                     <h2> Admin Dashboard</h2>
                     <h3> Inventory Management</h3>
 
-                    <ErrorPopup message={error} />
+                    <ErrorPopup message={formOpen ? "" : error} />
                     {message && <p role = "status">{message}</p>}
                     {/* Inventory Summary */}
                     <div className = "admin-summary">
@@ -282,11 +294,23 @@ export default function Admin(){
 
                     {/* ADD / Edit Product Form */}
 
-                    <div className = "admin-form">
-                        <h3>
+                    <dialog
+                        ref={productDialog}
+                        className="admin-form"
+                        aria-labelledby="admin-form-title"
+                        onCancel={(event) => {
+                            if (saving) event.preventDefault();
+                        }}
+                        onClose={() => {
+                            setFormOpen(false);
+                            setError("");
+                        }}
+                    >
+                        <h3 id="admin-form-title">
                             {selectedProduct ? "Edit Product" : "Add New Product"}
                         </h3>
 
+                        {formOpen && error && <p role="alert">{error}</p>}
                         <form onSubmit = {handleSubmit}>
                             <label htmlFor = "name" > Product Name </label>
                             <input 
@@ -349,16 +373,15 @@ export default function Admin(){
                                 {saving ? "Saving..." : selectedProduct ? "Save Changes" : "Add Product"}
                             </button>
 
-                            {selectedProduct && (
-                                <button
-                                    type = "button"
-                                    onClick = {handleNewProduct}
-                                    >
-                                        Cancel
-                                    </button>
-                            )}
+                            <button
+                                type="button"
+                                disabled={saving}
+                                onClick={() => productDialog.current.close()}
+                            >
+                                Cancel
+                            </button>
                         </form>
-                    </div>
+                    </dialog>
                 </div>
             </div>
         </div>

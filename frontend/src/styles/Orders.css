@@ -1,0 +1,54 @@
+/* Order history */
+.orders-page > .main-content {
+  display: block;
+  width: 92%;
+  min-height: 65vh;
+  margin: clamp(2rem, 5vw, 4.5rem) auto;
+  padding: clamp(1.25rem, 6vw, 5rem);
+  border: 1px solid #ccc;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.orders-page .main-content > h1 {
+  margin: 0 0 1.5rem;
+}
+
+.orders-page .order-card {
+  padding: 1.25rem 0;
+  border-top: 1px solid #ddd;
+}
+
+.orders-page .order-header,
+.orders-page .order-products li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.orders-page .order-header h2,
+.orders-page .order-header p {
+  margin: 0 0 0.375rem;
+}
+
+.orders-page .order-header p {
+  color: #666;
+}
+
+.orders-page .order-status {
+  text-transform: capitalize;
+}
+
+.orders-page .order-products {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.orders-page .order-total {
+  margin-bottom: 0;
+  font-weight: 600;
+  text-align: right;
+}

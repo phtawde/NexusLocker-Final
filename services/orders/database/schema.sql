@@ -2,7 +2,7 @@ PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS carts (
     cart_id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_email TEXT NOT NULL UNIQUE,
+    user_id INTEGER NOT NULL UNIQUE,
     version INTEGER NOT NULL DEFAULT 0 CHECK (version >= 0)
 );
 
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS cart_items (
 
 CREATE TABLE IF NOT EXISTS checkouts (
     checkout_id TEXT PRIMARY KEY,
-    user_email TEXT NOT NULL,
+    user_id INTEGER NOT NULL,
     idempotency_key TEXT NOT NULL,
     request_hash TEXT NOT NULL,
 
@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS checkouts (
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    UNIQUE (user_email, idempotency_key)
+    UNIQUE (user_id, idempotency_key)
 );
 
 CREATE TABLE IF NOT EXISTS checkout_items (
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS checkout_items (
 CREATE TABLE IF NOT EXISTS orders (
     order_id INTEGER PRIMARY KEY AUTOINCREMENT,
     checkout_id TEXT NOT NULL UNIQUE,
-    user_email TEXT NOT NULL,
+    user_id INTEGER NOT NULL,
 
     date_placed TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -97,8 +97,8 @@ CREATE TABLE IF NOT EXISTS order_items (
         REFERENCES orders(order_id) ON DELETE CASCADE
 );
 
-CREATE INDEX IF NOT EXISTS idx_orders_user_email
-    ON orders(user_email);
+CREATE INDEX IF NOT EXISTS idx_orders_user_id
+    ON orders(user_id);
 
 CREATE INDEX IF NOT EXISTS idx_checkouts_recovery
     ON checkouts(checkout_status, next_attempt_at);

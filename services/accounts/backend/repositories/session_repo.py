@@ -14,7 +14,7 @@ def createSession(session, ttl):
     redisClient.setex(
         f"session:{session.getId()}",
         ttl,
-        json.dumps(session.getEmail()),
+        json.dumps(session.getUserId()),
     )
 
 def getSession(sessionId):
@@ -23,9 +23,13 @@ def getSession(sessionId):
     if rawValue is None:
         return None
 
+    userId = json.loads(rawValue)
+    if type(userId) is not int or userId < 1:
+        return None
+
     return Session(
         sessionId=sessionId,
-        email=json.loads(rawValue),
+        userId=userId,
     )
 
 

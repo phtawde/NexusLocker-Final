@@ -4,25 +4,25 @@ from backend.repositories.db import get_db
 from backend.models.cart import Cart, CartItem
 
 
-def initializeCart(email):
-    # Create an empty cart row in the database assigned to the user's email
+def initializeCart(userId):
+    # Create an empty cart row in the database assigned to the user's userId
     with closing(get_db()) as connection:
         with connection:
             connection.execute(
-                "INSERT INTO carts (user_email) VALUES (?) ON CONFLICT(user_email) DO NOTHING",
-                (email,),
+                "INSERT INTO carts (user_id) VALUES (?) ON CONFLICT(user_id) DO NOTHING",
+                (userId,),
             )
     return True
 
 
-def getByEmail(email):
-    # Check the cart table in the database for a row with a matching email,
+def getByUserId(userId):
+    # Check the cart table in the database for a row with a matching userId,
     # then copy the data into a Cart object.
     with closing(get_db()) as connection:
         with connection:
             connection.execute("BEGIN")
             row = connection.execute(
-                "SELECT cart_id, user_email, version FROM carts WHERE user_email = ?", (email,),
+                "SELECT cart_id, user_id, version FROM carts WHERE user_id = ?", (userId,),
             ).fetchone()
             if row is None:
                 return None
@@ -44,8 +44,8 @@ def updateCart(cartId, cart):
     with closing(get_db()) as connection:
         with connection:
             changed = connection.execute(
-                "UPDATE carts SET version = version + 1 WHERE cart_id = ? AND user_email = ? AND version = ?",
-                (cartId, cart.getUserEmail(), cart.version),
+                "UPDATE carts SET version = version + 1 WHERE cart_id = ? AND user_id = ? AND version = ?",
+                (cartId, cart.getUserId(), cart.version),
             ).rowcount
             if not changed:
                 raise ValueError("Cart changed. Reload it and try again")

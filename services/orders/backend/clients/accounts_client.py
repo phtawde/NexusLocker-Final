@@ -56,8 +56,8 @@ def getCurrentUser(sessionId):
 
     if (
         not isinstance(user, dict)
-        or not isinstance(user.get("email"), str)
-        or not user["email"].strip()
+        or type(user.get("user_id")) is not int
+        or user["user_id"] < 1
     ):
         raise AccountsUnavailableError(
             "Accounts returned an invalid user"

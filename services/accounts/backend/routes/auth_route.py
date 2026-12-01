@@ -39,7 +39,7 @@ def login():
     response = make_response(jsonify({
         "message": "Login successful",
         "user": {
-            "email": user.getEmail()
+            "user_id": user.getId(), "email": user.getEmail()
         }
     }), 200)
 
@@ -116,12 +116,12 @@ def current_user():
     if userSession is None:
         user = None
     else: 
-        user = auth.getUserByEmail(userSession.getEmail())
+        user = auth.getUserById(userSession.getUserId())
 
     if user is None:
         userData = None
     else: 
-        userData = {"email": user.getEmail(), "isAdmin": bool(user.checkAdmin())}
+        userData = {"user_id": user.getId(), "email": user.getEmail(), "isAdmin": bool(user.checkAdmin())}
 
     response = make_response(jsonify({
         "user": userData

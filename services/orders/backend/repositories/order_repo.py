@@ -10,7 +10,7 @@ from backend.errors import OrderNotFoundError
 
 
 # Seth
-def addOrder(checkoutId, email, reservationItems, connection):
+def addOrder(checkoutId, userId, reservationItems, connection):
     # Insert the passed Cart object's data into a new row in the order table
     # Use the saved catalog reservation snapshot for names and prices.
     subtotal = 0
@@ -29,8 +29,8 @@ def addOrder(checkoutId, email, reservationItems, connection):
         return existing[0]
     # Create main order record
     cursor = connection.execute(
-        "INSERT INTO orders(checkout_id, user_email, subtotal_cents) VALUES (?, ?, ?)",
-        (checkoutId, email, subtotal),
+        "INSERT INTO orders(checkout_id, user_id, subtotal_cents) VALUES (?, ?, ?)",
+        (checkoutId, userId, subtotal),
     )
     orderId = cursor.lastrowid
     # Insert cart items into order items table
@@ -50,7 +50,7 @@ def _toOrder(connection, row):
     ).fetchall()
     # The existing model/API uses dollar amounts. Storage and subtotal math use cents.
     return Order(
-        orderId=row[0], checkoutId=row[1], userEmail=row[2], datePlaced=row[3],
+        orderId=row[0], checkoutId=row[1], userId=row[2], datePlaced=row[3],
         orderStatus=row[4], subtotal=row[5] / 100,
         orderItems=[OrderItem(*item[:5], purchasePrice=item[5] / 100) for item in items],
     )
@@ -70,13 +70,13 @@ def getById(orderId):
 
 
 # Seth
-def getByEmail(email):
-    # Check the order table in the database for a row with a matching email.
+def getByUserId(userId):
+    # Check the order table in the database for a row with a matching userId.
     with closing(get_db()) as connection:
         with connection:
             connection.execute("BEGIN")
             rows = connection.execute(
-                "SELECT * FROM orders WHERE user_email = ? ORDER BY order_id DESC", (email,),
+                "SELECT * FROM orders WHERE user_id = ? ORDER BY order_id DESC", (userId,),
             ).fetchall()
             return [_toOrder(connection, row) for row in rows]
 
@@ -89,9 +89,9 @@ def updateOrderDb(orderId, order):
     with closing(get_db()) as connection:
         with connection:
             cursor = connection.execute(
-                """UPDATE orders SET user_email = ?, date_placed = ?, order_status = ?, subtotal_cents = ?
+                """UPDATE orders SET user_id = ?, date_placed = ?, order_status = ?, subtotal_cents = ?
                    WHERE order_id = ?""",
-                (order.getUserEmail(), order.getDatePlaced(), order.getOrderStatus(), int(cents), orderId),
+                (order.getUserId(), order.getDatePlaced(), order.getOrderStatus(), int(cents), orderId),
             )
             return cursor.rowcount == 1
 
@@ -118,7 +118,7 @@ def transaction():
 
 def getCheckoutRecord(connection, checkoutId):
     row = connection.execute(
-        """SELECT c.checkout_id, c.user_email, c.checkout_status, c.cart_version,
+        """SELECT c.checkout_id, c.user_id, c.checkout_status, c.cart_version,
                   c.last_error, o.order_id
            FROM checkouts c LEFT JOIN orders o ON o.checkout_id = c.checkout_id
            WHERE c.checkout_id = ?""", (checkoutId,),
@@ -126,7 +126,7 @@ def getCheckoutRecord(connection, checkoutId):
     if row is None:
         return None
     record = dict(zip(
-        ("checkout_id", "user_email", "status", "cart_version", "last_error", "order_id"), row,
+        ("checkout_id", "user_id", "status", "cart_version", "last_error", "order_id"), row,
     ))
     record["items"] = [dict(zip(("product_id", "quantity"), item)) for item in connection.execute(
         "SELECT product_id, quantity FROM checkout_items WHERE checkout_id = ? ORDER BY product_id",
@@ -142,22 +142,22 @@ def getCheckoutById(checkoutId):
             return getCheckoutRecord(connection, checkoutId)
 
 
-def createOrGetCheckout(email, idempotencyKey):
+def createOrGetCheckout(userId, idempotencyKey):
     with transaction() as connection:
         previous = connection.execute(
-            "SELECT checkout_id FROM checkouts WHERE user_email = ? AND idempotency_key = ?",
-            (email, idempotencyKey),
+            "SELECT checkout_id FROM checkouts WHERE user_id = ? AND idempotency_key = ?",
+            (userId, idempotencyKey),
         ).fetchone()
         if previous:
             return getCheckoutRecord(connection, previous[0])
         active = connection.execute(
-            """SELECT checkout_id FROM checkouts WHERE user_email = ?
-               AND checkout_status NOT IN ('completed', 'failed')""", (email,),
+            """SELECT checkout_id FROM checkouts WHERE user_id = ?
+               AND checkout_status NOT IN ('completed', 'failed')""", (userId,),
         ).fetchone()
         if active:
             raise ValueError("A checkout is already in progress. Retry its original key")
         cart = connection.execute(
-            "SELECT cart_id, version FROM carts WHERE user_email = ?", (email,),
+            "SELECT cart_id, version FROM carts WHERE user_id = ?", (userId,),
         ).fetchone()
         if cart is None:
             raise ValueError("Cart not found for user")
@@ -174,8 +174,8 @@ def createOrGetCheckout(email, idempotencyKey):
         checkoutId = str(uuid4())
         requestHash = sha256(json.dumps([cart[1], items]).encode()).hexdigest()
         connection.execute(
-            """INSERT INTO checkouts(checkout_id, user_email, idempotency_key, request_hash, cart_version)
-               VALUES (?, ?, ?, ?, ?)""", (checkoutId, email, idempotencyKey, requestHash, cart[1]),
+            """INSERT INTO checkouts(checkout_id, user_id, idempotency_key, request_hash, cart_version)
+               VALUES (?, ?, ?, ?, ?)""", (checkoutId, userId, idempotencyKey, requestHash, cart[1]),
         )
         connection.executemany(
             "INSERT INTO checkout_items(checkout_id, product_id, quantity) VALUES (?, ?, ?)",
@@ -201,7 +201,7 @@ def completeCheckout(connection, record):
     # If the user edited it meanwhile, preserve the cart instead of deleting
     # newer items. An unchanged cart row stays available for future shopping.
     cart = connection.execute(
-        "SELECT cart_id, version FROM carts WHERE user_email = ?", (record["user_email"],),
+        "SELECT cart_id, version FROM carts WHERE user_id = ?", (record["user_id"],),
     ).fetchone()
     if cart and cart[1] == record["cart_version"]:
         connection.execute("DELETE FROM cart_items WHERE cart_id = ?", (cart[0],))

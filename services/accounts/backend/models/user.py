@@ -3,12 +3,16 @@
 # Author: Spencer Brekke
 
 class User:
-    def __init__(self, email, firstName, lastName, isAdmin, passwordHash):
+    def __init__(self, email, firstName, lastName, isAdmin, passwordHash, userId=None):
+        self._userId = userId
         self._email = email
         self._firstName = firstName
         self._lastName = lastName
         self._isAdmin = isAdmin
         self._passwordHash = passwordHash
+
+    def getId(self):
+        return self._userId
 
     def getEmail(self):
         return self._email

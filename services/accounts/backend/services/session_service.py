@@ -10,7 +10,7 @@ def createSession(user):
     # Generate and persist a new session for the authenticated user.
     session = Session(
         sessionId=secrets.token_urlsafe(32),
-        email=user.getEmail(),
+        userId=user.getId(),
     )
 
     session_repo.createSession(session, TTL)

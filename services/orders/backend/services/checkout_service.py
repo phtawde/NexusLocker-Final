@@ -4,7 +4,7 @@
 from backend.clients.catalog_client import getProduct, reserveInventory, commitReservation
 from backend.errors import CatalogRequestError, CatalogUnavailableError, ProductNotFoundError
 from backend.models.cart import Cart, CartItem
-from backend.repositories.cart_repo import initializeCart, getByEmail, updateCart
+from backend.repositories.cart_repo import initializeCart, getByUserId, updateCart
 from backend.repositories import order_repo
 
 
@@ -35,7 +35,7 @@ def validateCart(cart: Cart):
 
 
 # Spencer
-def checkout(email, idempotencyKey):
+def checkout(userId, idempotencyKey):
     # Get user's cart and checkout out using validateCart and repo functions
     # Checks: User is authenticated by the route; load their cart; validate it;
     # create an order, commit its reservation, and clear the cart.
@@ -43,16 +43,16 @@ def checkout(email, idempotencyKey):
     if not isinstance(idempotencyKey, str) or not 1 <= len(idempotencyKey.strip()) <= 128:
         raise ValueError("A nonempty Idempotency-Key of at most 128 characters is required")
 
-    record = order_repo.createOrGetCheckout(email, idempotencyKey.strip())
+    record = order_repo.createOrGetCheckout(userId, idempotencyKey.strip())
     try:
         return recoverCheckout(record["checkout_id"])
     except CatalogUnavailableError:
         # Keep the saved ID: the catalog request may already have succeeded.
-        return getCheckout(record["checkout_id"], email)
+        return getCheckout(record["checkout_id"], userId)
 
 
 # Spencer
-def addToCart(product, amount, email):
+def addToCart(product, amount, userId):
     # Get user's cart, add the amount of the specified product to the Cart object,
     # validate the Cart and update the user's Cart in the database
 
@@ -71,10 +71,10 @@ def addToCart(product, amount, email):
     if type(product_id) is not int or product_id < 1:
         raise ValueError("Product ID must be a positive integer")
 
-    user_cart = getByEmail(email)
+    user_cart = getByUserId(userId)
     if not user_cart:
-        initializeCart(email)
-        user_cart = getByEmail(email)
+        initializeCart(userId)
+        user_cart = getByUserId(userId)
 
     existingItem = next((
         item for item in user_cart.getCartItems()
@@ -92,9 +92,9 @@ def addToCart(product, amount, email):
     return True
 
 
-def getCheckout(checkoutId, email):
+def getCheckout(checkoutId, userId):
     record = order_repo.getCheckoutById(checkoutId)
-    if record is None or record["user_email"] != email:
+    if record is None or record["user_id"] != userId:
         return None
     return _checkoutResult(record)
 
@@ -119,7 +119,7 @@ def recoverCheckout(checkoutId):
         try:
             reservation = reserveInventory(checkoutId, record["items"])
             order_repo.addOrder(
-                checkoutId, record["user_email"], reservation["items"], connection,
+                checkoutId, record["user_id"], reservation["items"], connection,
             )
             commitReservation(checkoutId)
         except CatalogRequestError as error:
@@ -134,8 +134,8 @@ def recoverCheckout(checkoutId):
 
 
 # Load current product details for the cart UI.
-def getCart(email):
-    user_cart = getByEmail(email)
+def getCart(userId):
+    user_cart = getByUserId(userId)
     if user_cart is None:
         return {"cart_id": None, "cart_items": []}
 
@@ -152,10 +152,10 @@ def getCart(email):
 
 
 # Set an existing item's total quantity and persist the change.
-def setCartItemQuantity(productId, quantity, email):
+def setCartItemQuantity(productId, quantity, userId):
     if type(quantity) is not int or quantity < 1:
         raise ValueError("Quantity must be a positive integer")
-    user_cart = getByEmail(email)
+    user_cart = getByUserId(userId)
     item = next((
         item for item in user_cart.getCartItems()
         if item.getProductId() == productId
@@ -169,8 +169,8 @@ def setCartItemQuantity(productId, quantity, email):
 
 
 # Removal does not require catalog availability, and may leave an empty cart.
-def removeFromCart(productId, email):
-    user_cart = getByEmail(email)
+def removeFromCart(productId, userId):
+    user_cart = getByUserId(userId)
     if user_cart is None:
         return True
     item = next((

@@ -3,12 +3,12 @@
 # Author: Prashant Tawde
 
 class Session:
-    def __init__(self, sessionId, email):
+    def __init__(self, sessionId, userId):
         self._sessionId = sessionId
-        self._email = email
+        self._userId = userId
 
     def getId(self):
         return self._sessionId
 
-    def getEmail(self):
-        return self._email
+    def getUserId(self):
+        return self._userId

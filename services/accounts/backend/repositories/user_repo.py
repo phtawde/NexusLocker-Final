@@ -6,11 +6,22 @@ from backend.repositories.db import get_db
 from backend.models.user import User
 
 def getByEmail(email):
+    return _findUser("email", email)
+
+
+def getById(userId):
+    return _findUser("user_id", userId)
+
+
+def _findUser(column, value):
     # Search User table and make a User object from the row that matches the email
 
     with get_db() as dbConnection:
         cursor = dbConnection.cursor()
-        cursor.execute("SELECT * FROM users WHERE email = ?",(email,))
+        cursor.execute(
+            f"SELECT email, first_name, last_name, is_admin, password_hash, user_id FROM users WHERE {column} = ?",
+            (value,),
+        )
         
         row = cursor.fetchone()
         
@@ -22,7 +33,8 @@ def getByEmail(email):
             firstName = row[1],
             lastName = row[2],
             isAdmin = row[3],
-            passwordHash = row[4]
+            passwordHash = row[4],
+            userId = row[5]
         )
 
     return user

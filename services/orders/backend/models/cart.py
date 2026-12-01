@@ -1,9 +1,9 @@
 # Cart Classes
 
 class Cart:
-    def __init__(self, id, user_email, cart_items):
+    def __init__(self, id, user_id, cart_items):
         self.cart_id = id
-        self.user_email = user_email
+        self.user_id = user_id
         self.cart_items = cart_items
 
     def addItem(self, cart_item):
@@ -34,8 +34,8 @@ class Cart:
     def getId(self):
         return self.cart_id
 
-    def getUserEmail(self):
-        return self.user_email
+    def getUserId(self):
+        return self.user_id
 
     def getCartItems(self):
         return self.cart_items

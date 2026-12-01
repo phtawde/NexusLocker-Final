@@ -4,7 +4,7 @@
 
 from backend.models.user import User
 from werkzeug.security import generate_password_hash, check_password_hash
-from backend.repositories.user_repo import addUser, getByEmail
+from backend.repositories.user_repo import addUser, getByEmail, getById
 
 def register(email, firstName, lastName, password):
 
@@ -59,3 +59,6 @@ def login(email, password):
 
 def getUserByEmail(email):
     return getByEmail(email)
+
+def getUserById(userId):
+    return getById(userId)

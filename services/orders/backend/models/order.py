@@ -5,7 +5,7 @@ class Order:
         self,
         orderId,
         checkoutId,
-        userEmail,
+        userId,
         datePlaced,
         orderStatus,
         subtotal,
@@ -13,7 +13,7 @@ class Order:
     ):
         self.orderId = orderId
         self.checkoutId = checkoutId
-        self.userEmail = userEmail
+        self.userId = userId
         self.datePlaced = datePlaced
         self.orderStatus = orderStatus
         self.subtotal = subtotal
@@ -25,8 +25,8 @@ class Order:
     def getCheckoutId(self):
         return self.checkoutId
 
-    def getUserEmail(self):
-        return self.userEmail
+    def getUserId(self):
+        return self.userId
 
     def getDatePlaced(self):
         return self.datePlaced
@@ -44,7 +44,7 @@ class Order:
         return {
             "order_id": self.orderId,
             "checkout_id": self.checkoutId,
-            "user_email": self.userEmail,
+            "user_id": self.userId,
             "date_placed": self.datePlaced,
             "order_status": self.orderStatus,
             "subtotal": self.subtotal,

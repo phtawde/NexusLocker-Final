@@ -337,9 +337,10 @@ Checkout does not process payments.
 
 Review the diagrams against the current implementation. Older diagrams may still show the previous single-backend architecture.
 
-### Architecture — Previous Design
+### Architecture
 
-<img width="2212" height="897" alt="Previous Architecture Diagram" src="https://github.com/user-attachments/assets/b94d7cd1-a40f-447c-b66a-6fb095d1e2fa" />
+<img width="957" height="962" alt="finalArchitectureDiagram" src="https://github.com/user-attachments/assets/3711bd72-b2f4-4e11-b0a0-3d6fc425b616" />
+
 
 ### Classes
 
@@ -355,4 +356,5 @@ Review the diagrams against the current implementation. Older diagrams may still
 
 ### Use Case
 
-<img width="403" height="912" alt="Use Case Diagram" src="https://github.com/user-attachments/assets/43b9885b-afbe-4c59-ad8d-87c5f4ccf1f2" />
+<img width="555" height="810" alt="nexuslocker-use-cases drawio" src="https://github.com/user-attachments/assets/967107a6-bd1f-4967-85bf-97f650957f8f" />
+

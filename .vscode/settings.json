@@ -1,0 +1,23 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/__init__.py":true,
+        "**/.dockerignore":true,
+        "**/Dockerfile": false,
+        "**/requirements.txt": false,
+        "**/vite.config.js": true,
+        "**/package.json": true,
+        "**/package-lock.json": true,
+        "**/eslint.config.js": true,
+        "**/.env.example": false,
+        "**/nginx.conf": false,
+        "**/node_modules": true,
+        "**/__pycache__": true,
+        "**/.pytest_cache": true
+    }
+}

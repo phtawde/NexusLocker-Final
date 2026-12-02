@@ -1,0 +1,98 @@
+/*
+File: Home.css
+Description: Style homepage banners and the latest products row.
+*/
+
+/* Homepage: single-image banners, no collection styling. */
+.home-page {
+    max-width: 100rem;
+    margin: 2rem auto 0;
+    padding: 0 1.5rem;
+}
+.home-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #1c2768;
+}
+.home-hero-slide {
+    display: block;
+    padding: 0;
+    min-height: 0;
+    position: relative;
+}
+.home-banner-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1920 / 600;
+    object-fit: contain;
+}
+
+.home-banner-title{
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    width: fit-content;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.375rem;
+    background: rgb(0 0 0 / 75%);
+    color: white;
+    font-size: clamp(1rem, 2.5vw, 2rem);
+    font-weight: 700;
+}
+
+/* Arrows overlay the left and right edges of the banner. */
+.home-banner-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgb(0 0 0 / 40%);
+    color: white;
+    font: inherit;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.home-banner-arrow:hover {
+    background-color: rgb(0 0 0 / 65%);
+}
+.home-banner-arrow-left { left: 0.75rem; }
+.home-banner-arrow-right { right: 0.75rem; }
+.home-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+.home-section-heading h2 { margin: 0; }
+.home-section-heading a { color: #1c2768; font-weight: 600; }
+.home-page button:focus-visible, .home-page a:focus-visible {
+    outline: 3px solid #ffda75;
+    outline-offset: -3px;
+}
+
+.home-latest-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max(13rem, calc((100% - 3rem) / 4));
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.home-latest-row .product-card {
+  width: 100%;
+  min-width: 0;
+}

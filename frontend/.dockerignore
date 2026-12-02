@@ -1,0 +1,10 @@
+# File: .dockerignore
+# Description: Exclude local files and generated output from the Docker build context.
+
+node_modules/
+dist/
+.git/
+.env
+.env.*
+!.env.example
+npm-debug.log*

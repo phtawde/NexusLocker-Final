@@ -1,0 +1,7 @@
+# File: .gitignore
+# Description: Exclude local files and generated output from Git tracking.
+
+**/node_modules
+**/__pycache__
+test-results-*.xml
+.vscode/settings.json

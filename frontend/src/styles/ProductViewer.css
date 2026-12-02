@@ -1,0 +1,50 @@
+/*
+File: ProductViewer.css
+Description: Style the gallery preview and thumbnail controls.
+*/
+
+/* Product Image Gallery */
+.preview-window {
+    width: 100%;
+    max-width: 40rem;
+}
+
+.preview-window img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.photo-selector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.photo-thumbnail {
+    padding: 0;
+    width: 80px;
+    height: 80px;
+    border: 1px solid #ccc;
+    background: transparent;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.photo-thumbnail[aria-pressed="true"] {
+    border: 2px solid #0057e7;
+}
+
+.photo-thumbnail:focus-visible {
+    outline: 2px solid #0057e7;
+    outline-offset: 2px;
+}
+
+.photo-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

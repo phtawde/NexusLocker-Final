@@ -1,0 +1,29 @@
+/*
+File: ProductGrid.css
+Description: Lay out product listings and grids.
+*/
+
+/* Product Wrapper */
+.product-container{
+    width: 100%;
+    max-width: 100rem;
+    border-radius:1rem;
+    background-color: white;
+    padding: 2rem;
+    margin-top: 4.5rem;
+}
+
+.product-container h1 {
+    margin-top: 0;
+    margin-left: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.product-grid{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    column-gap: 1rem;
+    row-gap: 1.5rem;
+}

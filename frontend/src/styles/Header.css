@@ -1,0 +1,26 @@
+/*
+File: Header.css
+Description: Style the site logo and standalone header.
+*/
+
+/* Logo */
+.logo-container{
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.logo{
+    width:auto;
+    height: 100%;
+}
+
+
+/* Header */
+.header{
+    background-color: #1c2768;
+    max-width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 1rem;
+    height: 4.5rem;
+}
